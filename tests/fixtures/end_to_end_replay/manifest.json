@@ -1,0 +1,17 @@
+{
+  "frame_sha256": {
+    "fallback_fold_low_confidence": "173dcf3cc5e3e67b8e81006df23bdee71bca34c2dd74c716316fca1a827731ab",
+    "gate_blocked_ambiguous": "ef21d3ac274b6818e251f7a821151ea5ca6e3cfb5949213f2be829cb5642a342",
+    "nominal_raise": "173dcf3cc5e3e67b8e81006df23bdee71bca34c2dd74c716316fca1a827731ab",
+    "partial_no_buttons_fail_closed": "bbe1823e49eb8697e0ab4f5bcafe5f5b12753959941d55b6b4b5b4c92a8f1b21"
+  },
+  "scenario_count": 4,
+  "scenario_ids": [
+    "nominal_raise",
+    "fallback_fold_low_confidence",
+    "gate_blocked_ambiguous",
+    "partial_no_buttons_fail_closed"
+  ],
+  "schema_version": 1,
+  "suite_path": "tests/fixtures/end_to_end_replay/suite.json"
+}

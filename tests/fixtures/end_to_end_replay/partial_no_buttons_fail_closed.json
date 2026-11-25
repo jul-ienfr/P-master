@@ -1,0 +1,189 @@
+{
+  "action": {
+    "expected_backend_calls": [],
+    "forbidden_real_side_effects": [
+      "pyautogui",
+      "SendInput",
+      "network",
+      "os_system"
+    ],
+    "should_execute": false
+  },
+  "canonical_state": {
+    "action_points": {},
+    "action_regions": {},
+    "bb": 1.0,
+    "board_cards": [
+      "2c",
+      "7d",
+      "Ts"
+    ],
+    "button_seat_id": "seat_1",
+    "hero_cards": [
+      "Ah",
+      "Kd"
+    ],
+    "hero_seat_id": "seat_0",
+    "legal_actions": [
+      "FOLD",
+      "CALL",
+      "RAISE"
+    ],
+    "max_raise_to": 100.0,
+    "min_raise_to": 4.0,
+    "players": [
+      {
+        "confidence": 1.0,
+        "has_button": false,
+        "has_folded": false,
+        "is_active": true,
+        "is_hero": true,
+        "metadata": {},
+        "name": "Hero",
+        "seat_id": "seat_0",
+        "seat_index": 0,
+        "stack": 100.0
+      },
+      {
+        "confidence": 1.0,
+        "has_button": true,
+        "has_folded": false,
+        "is_active": true,
+        "is_hero": false,
+        "metadata": {},
+        "name": "VillainBTN",
+        "seat_id": "seat_1",
+        "seat_index": 1,
+        "stack": 90.0
+      },
+      {
+        "confidence": 1.0,
+        "has_button": false,
+        "has_folded": false,
+        "is_active": true,
+        "is_hero": false,
+        "metadata": {},
+        "name": "VillainBB",
+        "seat_id": "seat_2",
+        "seat_index": 2,
+        "stack": 110.0
+      }
+    ],
+    "pot": 12.5,
+    "spot_id": "replay:014:partial_no_buttons",
+    "street": "FLOP",
+    "to_call": 2.0
+  },
+  "decision": {
+    "expected_action": "RAISE",
+    "expected_action_kind": "raise",
+    "expected_amount_bb": 2.0,
+    "source": "plan: nominal decision, action layer must fail closed"
+  },
+  "frame": {
+    "detections": [
+      {
+        "bbox": [
+          280,
+          250,
+          320,
+          305
+        ],
+        "card": "Ah",
+        "confidence": 0.99,
+        "name": "hero_card"
+      },
+      {
+        "bbox": [
+          330,
+          250,
+          370,
+          305
+        ],
+        "card": "Kd",
+        "confidence": 0.99,
+        "name": "hero_card"
+      },
+      {
+        "bbox": [
+          180,
+          140,
+          220,
+          195
+        ],
+        "card": "2c",
+        "confidence": 0.99,
+        "name": "board_card"
+      },
+      {
+        "bbox": [
+          230,
+          140,
+          270,
+          195
+        ],
+        "card": "7d",
+        "confidence": 0.99,
+        "name": "board_card"
+      },
+      {
+        "bbox": [
+          280,
+          140,
+          320,
+          195
+        ],
+        "card": "Ts",
+        "confidence": 0.99,
+        "name": "board_card"
+      },
+      {
+        "bbox": [
+          300,
+          95,
+          360,
+          120
+        ],
+        "confidence": 0.99,
+        "name": "pot",
+        "value": 12.5
+      },
+      {
+        "bbox": [
+          290,
+          310,
+          350,
+          330
+        ],
+        "confidence": 0.95,
+        "name": "hero_stack",
+        "value": 100.0
+      },
+      {
+        "bbox": [
+          290,
+          292,
+          305,
+          307
+        ],
+        "confidence": 0.85,
+        "name": "active_player"
+      }
+    ],
+    "frame_id": "partial_no_action_buttons",
+    "frame_png_b64": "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TosILefu1lM3clpEaDl3t566kdMiQsu5u/UUgF+otFEFvJPTIkLLubv11I2cFhFazt2tp27ktIjQcu5uPQXgFyptVAHv5DT9R6ynbuQ0/Uesp27kNP1HrKcA/EKljSoAALBWaaMKAACsVdqoAgAAa5U2qgAAwFqljSoAALBWaaMKAACsVdqoAgAAa5U2qgAAwFqljSoAALBWaaMKAACsVdqoAgAAa5U2qgAAwFqljSoAALBWaaMKAACsVdqoAgAAa5U2qgAAwFqljSoAALBWaaMKAACsVdqoAgAAa5U2qgAAwFqljSoAALBWaaMKAACsVdqoAgAAa5U2qgAAwFqljSoAALBWaaMKAACsVdqoAgAAa5U2qgAAwFqljSoAALBWaaMKAACsVdqoAgAAa5U2qgAAwFqljSoAALBWaaMKAACsVdqoAgAAa5U2qgAAwFqljSoAALBWaaMKAACsVdqoAgAAa5U2qgAAwFqljSoAALBWaaMKAACsVdqoAgAAa5U2qgAAwFqljSoAALBWaaMKAACsVdqoAgAAa5U2qgAAwFqljSoAALBWaaMKAACsVdqoAgAAa5U2qgAAwFqljSoAALBWaaMKAACsVdqoAvCZnKb/iPXUjZym/4j1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaROid8zz3fdc/Xde1bZs+5u7WUzdyWkTom+u6tm3TH67rKi9657qubdv019zdegrAj0obVQA+k9MiQn+4rus8z33ft23TN8dxbC/6jLtbT93IaRGhb87zLKVs26ZvjuMopez7rneu63o+n/u+66+5u/UUgB+VNqoAfCanRYT+cByHXh6Ph745jmN70Wfc3XrqRk6LCH1zHMf2oi+ZuW3bvu+6cb08Hg/9NXe3ngLwo9JGFYDP5LSI0D9d13We577v53mamb45jmN70Wfc3XrqRk6LCH1zHMf2opfM3LZt33fdu14ej4f+mrtbTwH4UWmjCsBnclpE6J/O83w+n4/H4ziOUsq+7/pyHMe2bZKu6yqlSNr3Xf+eu1tP3chpEaFvjuPYXiRl5rZt+77rD9eLpPJyXdfj8dBfc3frKQA/Km1UAfhMTosI/dNxHNvLeZ7P5/PxeOjLcRx62bZN0vPl8XjoX3J366kbOS0i9M1xHNu2lVKO49i2bd93/eF62bZN0nVdz+ezlPJ4PPTX3N16CsCPShtVAD6T0yJC31zXdZ6nmeklM/d937ZNL8dxPJ9PM9OX4zgej4f+JXe3nrqR0yJC3xzHsW3beZ6Stm3b913/dL08Hg99uV4ej4f+mrtbTwH4UWmjCsBnclpE6JvjOEop+77r5TiOUsq+75Kez+d5ntuLvmTmvu/btunfcHfrqRs5LSL0zXEcz+dz27Z93zNz3/dt2/TNeZ6S9n3Xl+vl8Xjor7m79RSAH5U2qgB8JqdFhL7JTEmlFL08n09JZqaX4zi2F305jmN70b/h7tZTN3JaROib4zgkPR4PSdd1nedpZvrmOI7tRV+ul8fjob/m7tZTAH5U2qgC8JmcFhH6cp7n8/nctk3fXNe1vUg6jmN70ZfjOLYX/Rvubj11I6dFhL45jmN70ct5ns/n8/F46MtxHNuLvlwvj8dDf83dracA/Ki0UQXgMzktIvTlOI5Syr7v+uY8z+fz+Xg8JB3Hsb3oy3Ec24v+DXe3nrqR0yJC3xzHsb3oy3EcpZR93/Vynqekfd/15Xp5PB76a+5uPQXgR6WNKgCfyWkRoZfrus7zNDP903Vd53k+Ho9SynEc24u+HMexvejfcHfrqRs5LSL0zXEc24u+ycx937dt08txHJIej4ek67rO8yylPB4P/TV3t54C8KPSRhWAz+S0iNDLdV2Stm3TH87zLKVs23ae577v+uY8z33f9S+5u/XUjZwWEfrmPM9t20op+ub5fF7Xte+7vhzHoS/7vl/Xte+7/pq7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3JaRGg5d7eeupHTIkLLubv1FIAflTaqAHwmp0WElnN366kbOS0itJy7W08B+FFpowrAZ3Ka/iPWUzdymv4j1lMAflTaqAIAAGuVNqoAAMBapY0qAACwVmmjCgAArFXaqAIAAGuVNqoAAMBapY0qAACwVmmjCgAArFXaqAIAAGuVNqoAAMBapY0qAACwVmmjCgAArFXaqAIAAGuVNqoAAMBapY0qAACwVmmjCgAArFXaqAIAAGuVNqoAAMBapY0qAACwVmmjCgAArFXaqAIAAGuVNqoAAMBapY0qAACwVmmjCgAArFXaqAIAAGuVNqoAAMBapY0qAACwVmmjCgAArFXaqAIAAGuVNqoAAMBapY0qAACwVmmjCgAArFXaqAIAAGuVNqoAAMBapY0qAACwVmmjCgAArFXaqAIAAGuVNqoAAMBapY0qAACwVmmjCgAArFXaqAIAAGuVNqoAAMBapY0qAACwVmmjCgAArFXaqAIAAGuVNqoAAMBapY0qAACwVmmjCgAArFXaqAIAAGuVNqoAAMBapY0qAACwVmmjCgAArFXaqAIAAGuVNqoAAMBa/w8esGkPxkevlgAAAABJRU5ErkJggg==",
+    "frame_sha256": "bbe1823e49eb8697e0ab4f5bcafe5f5b12753959941d55b6b4b5b4c92a8f1b21",
+    "origin": "synthetic:missing action buttons for fail-closed case",
+    "shape": [
+      360,
+      640,
+      3
+    ]
+  },
+  "gate": {
+    "expected_allowed": true,
+    "expected_reason": "state_resolved_but_action_unavailable"
+  },
+  "kind": "partial",
+  "scenario_id": "partial_no_buttons_fail_closed"
+}
