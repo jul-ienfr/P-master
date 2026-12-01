@@ -209,32 +209,40 @@ class FramePipeline:
         except Exception:
             fast_lane_pot = None
         if fast_lane_pot is None:
-            amount_ocr = getattr(self, "amount_ocr", None)
-            if amount_ocr is not None:
+            # Fallback : on ne lit JAMAIS le pot sans validation (spec 017).
+            # Un second chemin brut `amount_ocr` existait ici et écrasait la
+            # valeur validée par une lecture sans consensus ni quarantaine :
+            # une valeur OCR erronée pouvait donc passer. Le repli passe
+            # désormais par le même NumericReader que le chemin principal.
+            numeric_reader = self._get_numeric_reader()
+            if numeric_reader is not None:
                 pot_focus_box = self._build_pot_text_focus_bbox(pot_box)
                 pot_crop = self._safe_crop(frame, pot_focus_box)
+                if pot_crop is None:
+                    pot_crop = self._safe_crop(frame, pot_box)
+                    pot_focus_box = pot_box
                 if pot_crop is not None:
                     try:
-                        value = amount_ocr.read_and_parse_amount(pot_crop)
-                        metadata = (
-                            dict(amount_ocr.get_metadata() or {})
-                            if hasattr(amount_ocr, "get_metadata")
-                            else {}
+                        result = numeric_reader.read_amount(
+                            "pot",
+                            pot_crop,
+                            previous_value=float(getattr(self, "last_pot_value", 0.0) or 0.0),
                         )
-                        confidence = float(metadata.get("selected_confidence", 0.0) or 0.0)
-                        if value is not None and confidence >= 0.9:
-                            fast_lane_pot = {
-                                "value": float(value),
-                                "observed_at_monotonic": time.monotonic(),
-                                "source_region": "fast_lane_geometry",
-                                "ocr_focus": "top_label",
-                                "ocr_bbox": list(pot_focus_box),
-                                "source_bbox": list(pot_box),
-                                "selected_text": str(metadata.get("selected_text", "") or ""),
-                                "selected_confidence": confidence,
-                            }
                     except Exception:
-                        fast_lane_pot = None
+                        result = None
+                    if result is not None and result.selected_value is not None:
+                        fast_lane_pot = {
+                            "value": float(result.selected_value),
+                            "observed_at_monotonic": time.monotonic(),
+                            "source_region": "fast_lane_geometry",
+                            "ocr_focus": "top_label",
+                            "ocr_bbox": list(pot_focus_box),
+                            "source_bbox": list(pot_box),
+                            "selected_text": str(
+                                getattr(result.evidence.selected_candidate, "raw_text", "") or ""
+                            ),
+                            "selected_confidence": float(result.evidence.confidence or 0.0),
+                        }
         if fast_lane_pot is None:
             return cached_state
         cached_state.metadata = dict(metadata)

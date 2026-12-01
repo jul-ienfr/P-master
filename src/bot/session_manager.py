@@ -65,6 +65,11 @@ class SessionManager:
     def update_bankroll(self, new_amount: float):
         self.current_bankroll = new_amount
 
+    def update_bankroll_from_state(self, current_bankroll: float, big_blind: float):
+        """Synchronise la bankroll et la blinde depuis l'état runtime."""
+        self.current_bankroll = current_bankroll
+        self.big_blind_amount = big_blind
+
     def record_hand(self):
         """Compte une main jouée (alimente le plafond journalier)."""
         self.hands_played += 1
@@ -90,22 +95,34 @@ class SessionManager:
             f"Stop-Win atteint (+{pl_in_buyins:.1f} Caves). Objectif rempli, on sécurise les gains."
         )
 
-    def check_safety_limits(self) -> bool:
+    def check_safety_limits(
+        self,
+        hours_played: float | None = None,
+        profit_loss_buyins: float | None = None,
+        hands_today: int | None = None,
+    ) -> bool:
         """
         Vérifie si les limites de sécurité ont été franchies.
         Retourne True s'il faut forcer l'arrêt du Bot.
+
+        Les trois mesures peuvent être fournies par l'appelant (runtime) ;
+        sinon elles sont lues sur l'état de session (comportement historique).
         """
         if not self.is_active:
             return True
 
-        time_played = datetime.now() - self.start_time
-        pl_in_buyins = self._profit_loss_buyins()
+        if hours_played is None:
+            time_played = datetime.now() - self.start_time
+            hours_played = time_played.total_seconds() / 3600.0
+        pl_in_buyins = (
+            self._profit_loss_buyins() if profit_loss_buyins is None else float(profit_loss_buyins)
+        )
 
         reason = bankroll.session_verdict(
             self.limits,
-            hours_played=time_played.total_seconds() / 3600.0,
+            hours_played=hours_played,
             profit_loss_buyins=pl_in_buyins,
-            hands_today=self.hands_played,
+            hands_today=self.hands_played if hands_today is None else int(hands_today),
         )
         if reason is None:
             return False

@@ -16,10 +16,11 @@ import sys
 
 
 def ensure_python_version() -> None:
-    """Bloque tout démarrage hors Python 3.11 (requirements.rst / smoke tests)."""
-    if sys.version_info[:2] != (3, 11):
+    """Bloque tout démarrage hors Python 3.11+ (requirements.rst / smoke tests)."""
+    # keep minimum Python version check per project requirements
+    if sys.version_info[:2] < (3, 11):  # noqa: UP036
         print(
-            "ERREUR: PokerMaster exige Python 3.11, trouvé "
+            "ERREUR: PokerMaster exige Python 3.11 ou supérieur, trouvé "
             f"{sys.version_info.major}.{sys.version_info.minor}.\n"
             "Corrigez avec : py -3.11 -m venv .venv puis "
             ".venv\\Scripts\\python -m pip install -r requirements\\legacy\\requirements_win.txt",
@@ -115,6 +116,7 @@ from src.bot.pixel_probe import FastPixelProbe
 from src.bot.players_builder import PlayersBuilderMixin
 from src.bot.runtime_types import CanonicalPlayer, CanonicalTableState
 from src.bot.sanity_checker import GateResult, SanityChecker
+from src.bot.session_manager import SessionManager
 from src.bot.state_resolver import StateResolverMixin
 from src.bot.table_tracker import TableTracker
 from src.data.database import DatabaseManager
@@ -273,7 +275,10 @@ class SuperBotController(
             persistence_path=db_cfg.get("observation_persistence_path"),
             persistence_enabled=bool(db_cfg.get("observation_persistence_enabled", True)),
         )
-        self.tracker = TableTracker(self.db)
+        # Disjoncteur de session (spec 016) : créé avant le tracker, qui
+        # alimente ``hands_played`` via ``record_hand`` en fin de main.
+        self.session_manager = SessionManager()
+        self.tracker = TableTracker(self.db, session_manager=self.session_manager, controller=self)
 
         runtime_cfg = self.config.get("runtime_history", {}) or {}
         self.runtime_session_id = self._build_runtime_session_id()
@@ -343,7 +348,12 @@ class SuperBotController(
 
         def _table_session_factory(candidate):
             session = default_session_factory(candidate, site_key=self.active_site)
-            session.runtime["tracker"] = TableTracker(self.db, table_id=session.table_id)
+            session.runtime["tracker"] = TableTracker(
+                self.db,
+                table_id=session.table_id,
+                session_manager=self.session_manager,
+                controller=self,
+            )
             return session
 
         self.table_manager = TableRuntimeManager(
@@ -403,7 +413,7 @@ class SuperBotController(
             publish_interval_s=self._runtime_state_publish_interval_s,
         )
         self.frame_pipeline = FramePipeline(self)
-        self.runtime_loop = RuntimeLoop(self)
+        self.runtime_loop = RuntimeLoop(self, session_manager=self.session_manager)
 
         from src.vision.quality_aggregator import VisionQualityAggregator
 
@@ -573,7 +583,11 @@ class SuperBotController(
     def _get_runtime_loop(self) -> RuntimeLoop:
         runtime_loop = getattr(self, "runtime_loop", None)
         if runtime_loop is None:
-            runtime_loop = RuntimeLoop(self)
+            session_manager = getattr(self, "session_manager", None)
+            if session_manager is None:
+                session_manager = SessionManager()
+                self.session_manager = session_manager
+            runtime_loop = RuntimeLoop(self, session_manager=session_manager)
             self.runtime_loop = runtime_loop
         return runtime_loop
 

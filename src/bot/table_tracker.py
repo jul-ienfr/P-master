@@ -62,9 +62,13 @@ class TableTracker:
     _STREET_ORDER = {state: index for index, state in enumerate(states)}
     _BOARD_STREET_BY_SIZE = {0: "PREFLOP", 3: "FLOP", 4: "TURN", 5: "RIVER"}
 
-    def __init__(self, db_manager, table_id: str = "Table_1"):
+    def __init__(
+        self, db_manager, table_id: str = "Table_1", session_manager=None, controller=None
+    ):
         self.db = db_manager
         self.table_id = str(table_id or "Table_1")
+        self.session_manager = session_manager
+        self.controller = controller
         self.sanity = SanityChecker()
         self._update_lock = asyncio.Lock()
 
@@ -145,6 +149,17 @@ class TableTracker:
             p.has_folded = False
             p.bet = 0.0
             p.starting_stack = p.current_stack  # Snapshot du stack en début de main
+
+        # Le pot lu à la main précédente ne doit pas servir de référence
+        # anti-chute sur la nouvelle main (spec 017) : sinon le validateur
+        # rejette le petit pot des blindes et le pot reste figé.
+        controller = getattr(self, "controller", None)
+        if controller is not None:
+            try:
+                controller.last_pot_value = 0.0
+                controller.last_pot_crop = None
+            except Exception:
+                pass
 
         logger.info(f"--- Nouvelle Main Détectée (État: {self.state}) ---")
 
@@ -730,12 +745,18 @@ class TableTracker:
             p.is_active = is_active
             p.has_folded = has_folded
 
-            # Validation du stack lu par l'OCR
-            stack_ocr_metadata = (
-                dict(((v_player.get("metadata") or {}).get("ocr") or {}).get("stack", {}) or {})
-                if isinstance(v_player.get("metadata"), dict)
-                else {}
+            # Validation du stack lu par l'OCR (spec 017).
+            # Le builder écrit metadata["stack_ocr"] ; le tracker lisait
+            # metadata["ocr"]["stack"], chemin jamais écrit, donc la
+            # quarantaine OCR était silencieusement ignorée. On lit la
+            # nouvelle clé en priorité et on garde l'ancienne en repli.
+            player_meta = (
+                v_player.get("metadata") if isinstance(v_player.get("metadata"), dict) else {}
             )
+            raw_stack_meta = player_meta.get("stack_ocr")
+            if not isinstance(raw_stack_meta, dict):
+                raw_stack_meta = (player_meta.get("ocr") or {}).get("stack") or {}
+            stack_ocr_metadata = dict(raw_stack_meta) if isinstance(raw_stack_meta, dict) else {}
             if p.starting_stack <= 0.0 and ocr_stack > 0.0:
                 p.starting_stack = ocr_stack
             if p.current_stack <= 0.0 and ocr_stack > 0.0:
@@ -930,6 +951,12 @@ class TableTracker:
         await self.db.update_player_action(player_name, action_data)
 
     async def _save_hand_history(self):
+        session_manager = getattr(self, "session_manager", None)
+        if session_manager is not None and len(self.hero_cards) == 2:
+            try:
+                session_manager.record_hand()
+            except Exception:
+                pass
         board_snapshot = self._reference_board()
         if not self.current_hand_actions and not self.observed_players_this_hand:
             return

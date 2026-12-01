@@ -4,6 +4,7 @@ import asyncio
 import logging
 import os
 import time
+from datetime import datetime
 
 import numpy as np
 
@@ -19,8 +20,9 @@ def _env_truthy(value) -> bool:
 
 
 class RuntimeLoop:
-    def __init__(self, controller) -> None:
+    def __init__(self, controller, session_manager=None) -> None:
         object.__setattr__(self, "controller", controller)
+        self.session_manager = session_manager
 
     def __setattr__(self, name: str, value) -> None:
         if name == "controller":
@@ -49,6 +51,141 @@ class RuntimeLoop:
         except Exception:
             pass
         await asyncio.sleep(pause_s)
+
+    def _sync_session_bankroll(self) -> None:
+        """Alimente le SessionManager depuis l'état réel de la table (spec 016).
+
+        La bankroll suivie est le stack du héros : c'est la seule grandeur
+        monétaire exposée par le runtime. Elle est initialisée au premier
+        stack observé, puis mise à jour à chaque frame ; la grosse blinde
+        vient de l'ActionController (résolution par site + titre de fenêtre).
+        """
+        session_manager = getattr(self, "session_manager", None)
+        if session_manager is None:
+            return
+        tracker = getattr(self, "tracker", None)
+        hero = None
+        if tracker is not None:
+            hero = next((p for p in tracker.players.values() if p.is_hero), None)
+        hero_stack = float(getattr(hero, "current_stack", 0.0) or 0.0)
+        if hero_stack <= 0.0:
+            return
+        try:
+            big_blind = int(
+                getattr(getattr(self, "action_controller", None), "resolve_big_blind", lambda: 0)()
+                or 0
+            )
+        except Exception:
+            big_blind = 0
+        if big_blind <= 0:
+            big_blind = 100  # repli neutre : 100 unités par cave
+        if session_manager.starting_bankroll <= 0.0:
+            session_manager.initialize_session(hero_stack, float(big_blind))
+            logger.info(
+                "SESSION | bankroll initialisée à %.2f (BB=%d, limites %.1fh / -%.1fBI / +%.1fBI)",
+                hero_stack,
+                big_blind,
+                session_manager.limits.max_hours,
+                session_manager.limits.stop_loss_buyins,
+                session_manager.limits.stop_win_buyins,
+            )
+        else:
+            session_manager.update_bankroll_from_state(hero_stack, float(big_blind))
+
+    def _current_effective_stack(self) -> float:
+        """Tapis effectif courant, avec repli sur le dernier état canonique résolu."""
+        tracker = getattr(self, "tracker", None)
+        try:
+            if tracker is not None:
+                stack = float(tracker.get_effective_stack() or 0.0)
+                if stack > 0.0:
+                    return stack
+        except Exception as exc:
+            logger.debug("Session limits: tapis effectif indisponible: %s", exc)
+
+        snapshot = getattr(self, "last_canonical_spot_snapshot", None) or {}
+        if not snapshot.get("hero_cards"):
+            return 0.0
+        try:
+            for player in snapshot.get("players") or ():
+                data = player if isinstance(player, dict) else dict(getattr(player, "__dict__", {}))
+                if data.get("is_hero"):
+                    return max(0.0, float(data.get("stack") or data.get("current_stack") or 0.0))
+        except Exception as exc:
+            logger.debug("Session limits: stack canonique indisponible: %s", exc)
+        return 0.0
+
+    def _hours_played(self) -> float:
+        session_manager = getattr(self, "session_manager", None)
+        start_time = getattr(session_manager, "start_time", None)
+        if start_time is None:
+            return 0.0
+        return max(0.0, (datetime.now() - start_time).total_seconds() / 3600.0)
+
+    def _check_session_limits(self) -> bool:
+        """Disjoncteur de session (durée, plafond de mains, stop-loss, stop-win).
+
+        Appelé après chaque main résolue ; ne bloque jamais la boucle de
+        décision. Renvoie True si la session vient d'être arrêtée.
+        """
+        session_manager = getattr(self, "session_manager", None)
+        if session_manager is None or not bool(getattr(session_manager, "is_active", True)):
+            return False
+
+        # Synchronise la bankroll de session depuis l'état réel (hors main :
+        # pendant une main, le stack affiché baisse avec les mises engagées et
+        # déclencherait un faux stop-loss).
+        snapshot = getattr(self, "last_tracker_snapshot", None) or {}
+        street = str(snapshot.get("street") or "").strip().upper()
+        if not street or street == "IDLE":
+            self._sync_session_bankroll()
+
+        effective_stack = self._current_effective_stack()
+        profit_loss_buyins = 0.0
+        profit_loss_fn = getattr(session_manager, "_profit_loss_buyins", None)
+        if callable(profit_loss_fn):
+            try:
+                profit_loss_buyins = float(profit_loss_fn())
+            except Exception as exc:
+                logger.debug("Session limits: profit/perte indisponible: %s", exc)
+                profit_loss_buyins = 0.0
+
+        try:
+            should_stop = bool(
+                session_manager.check_safety_limits(
+                    hours_played=self._hours_played(),
+                    profit_loss_buyins=profit_loss_buyins,
+                    hands_today=int(getattr(session_manager, "hands_played", 0) or 0),
+                )
+            )
+        except Exception as exc:
+            logger.error("Session limits: échec de la vérification: %s", exc)
+            return False
+
+        if not should_stop:
+            return False
+
+        reason = getattr(session_manager, "shutdown_reason", "") or "limite de session atteinte"
+        logger.info(
+            "SESSION DISSOLUÉE — %s (effective_stack=%.2f, P/L=%.2f caves)",
+            reason,
+            effective_stack,
+            profit_loss_buyins,
+        )
+        self._trigger_session_shutdown()
+        return True
+
+    def _trigger_session_shutdown(self) -> None:
+        session_manager = getattr(self, "session_manager", None)
+        reason = (
+            getattr(session_manager, "shutdown_reason", "unknown") if session_manager else "unknown"
+        )
+        logger.error("🛑 DISJONCTEUR DE SESSION activé : %s", reason)
+        self.is_running = False
+        try:
+            self._push_runtime_event("lifecycle", "session_stopped", reason=reason)
+        except Exception:
+            pass
 
     @staticmethod
     def _build_decision_spot_key(canonical_state, primary_villain, effective_stack) -> str:
@@ -411,12 +548,8 @@ class RuntimeLoop:
                                     decision_ms = float(last) if last is not None else 0.0
                                 else:
                                     decision_started_at = time.monotonic()
-                                    flow_result = await self._run_decision_gate_flow(
-                                        **flow_kwargs
-                                    )
-                                    decision_ms = (
-                                        time.monotonic() - decision_started_at
-                                    ) * 1000.0
+                                    flow_result = await self._run_decision_gate_flow(**flow_kwargs)
+                                    decision_ms = (time.monotonic() - decision_started_at) * 1000.0
                                     await self._handle_decision_flow_result(flow_result)
                             else:
                                 self._clear_live_decision_summary(canonical_state)
@@ -451,6 +584,10 @@ class RuntimeLoop:
 
                     self._set_loop_stage("publish_state", publish=True)
                     self._publish_runtime_bridge_state()
+                    # Disjoncteur de session : après une main résolue uniquement,
+                    # et sans bloquer la boucle décisionnelle.
+                    if actionable_spot:
+                        self._check_session_limits()
                     await asyncio.sleep(self._get_live_loop_sleep_interval(actionable_spot))
 
                 except Exception as loop_err:
@@ -473,7 +610,9 @@ class RuntimeLoop:
                         loop_stage,
                     )
                     if loop_traceback:
-                        logger.debug("loop_error traceback (stage=%s):\n%s", loop_stage, loop_traceback)
+                        logger.debug(
+                            "loop_error traceback (stage=%s):\n%s", loop_stage, loop_traceback
+                        )
                     self._push_incident(
                         "loop_error",
                         severity="error",

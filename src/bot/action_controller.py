@@ -1,6 +1,7 @@
 import asyncio
 import ctypes
 import ctypes.wintypes
+import json
 import logging
 import math
 import os
@@ -248,6 +249,7 @@ class ActionController:
         self.window_title_keywords = window_title_keywords
         self.hwnd = None
         self.window_title = ""
+        self.current_big_blind = 0
         self.profile = humanization or HumanizationProfile()
         self.backend = input_backend or Win32Backend()
         self.site_profiles = dict(site_profiles or {})
@@ -260,6 +262,47 @@ class ActionController:
     @staticmethod
     def _build_profile_matchers(site_profiles: dict[str, Any]) -> list[dict[str, Any]]:
         return build_site_profile_matchers(site_profiles)
+
+    def resolve_big_blind(self, fallback: int = 0) -> int:
+        """Résout la grosse blinde de la table active (spec 016).
+
+        Même source que le dimensionnement des mises : registre d'adaptateurs
+        par site, puis surcharge ``bot.site_profiles``, puis regex de limite
+        sur le titre de fenêtre. Ne lève jamais : renvoie ``fallback`` si rien
+        n'est résolu.
+        """
+        bb_size = int(self.current_big_blind or 0) or int(fallback or 0)
+        active_regex = r"\d+[/,](\d+)\b"
+        if self.window_title:
+            site_key = resolve_site_from_title(self.window_title)
+            if site_key:
+                try:
+                    profile = get_active_adapter(site_key).window_profile
+                    bb_size = int(profile.default_bb)
+                    active_regex = profile.stake_regex or active_regex
+                except Exception:
+                    pass
+            try:
+                config_path = os.path.join(
+                    os.path.dirname(os.path.dirname(os.path.dirname(__file__))),
+                    "config.json",
+                )
+                with open(config_path) as handle:
+                    cfg = json.load(handle)
+                for site_name, profile in (cfg.get("bot", {}).get("site_profiles") or {}).items():
+                    if site_name.lower() in self.window_title.lower():
+                        bb_size = int(profile.get("default_bb", bb_size))
+                        active_regex = profile.get("stake_regex", active_regex)
+                        break
+            except Exception:
+                pass
+            match = re.search(active_regex, self.window_title)
+            if match:
+                try:
+                    bb_size = int(match.group(1))
+                except ValueError:
+                    pass
+        return int(bb_size)
 
     @property
     def click_strategy(self) -> ForegroundClickStrategy | GhostClickStrategy:
@@ -1008,6 +1051,8 @@ class ActionController:
                         f"Correction Sizing: {target_amount} est inférieur à 1 BB ({bb_size}). Forcé à 3 BB."
                     )
                     target_amount = float(3 * bb_size)
+
+                self.current_big_blind = int(bb_size)
 
                 # Formatage du nombre (Entier si Play Money, Décimal sinon)
                 if bb_size >= 10:
