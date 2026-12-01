@@ -24,7 +24,7 @@
 - [x] T011 `ruff check` sur les six fichiers modifiés : vert.
 - [x] T012 `pytest tests/test_bankroll.py tests/test_table_tracker.py tests/test_runtime_loop.py tests/test_runtime_loop_branches.py tests/test_frame_pipeline.py` : 74 passés.
 - [x] T013 Non-régression des seuils historiques (4 h, −3 BI, +10 BI) : couverte par `tests/test_bankroll.py::test_default_limits_preserve_session_manager_behaviour`.
-- [ ] T014 Test dédié du déclenchement par la boucle (SessionManager simulé → `is_running` faux, `shutdown_reason` renseigné) — **reste ouvert**.
+- [x] T014 Test dédié du déclenchement par la boucle : `tests/test_runtime_session_limits.py`, 5 tests (amorçage bankroll/BB, stop-loss, durée, silence sous seuils, absence de SessionManager). Le test a révélé un défaut réel : le contrôle était placé en fin d'itération, donc jamais atteint quand la boucle faisait `continue` (debounce, frame stale). **Corrigé** : le disjoncteur est évalué en tête de boucle.
 
 ## Critère de fin
 
@@ -32,4 +32,4 @@
 - [x] Après chaque itération, les limites sont évaluées sur des valeurs réelles (stack héros, BB résolue, mains comptées).
 - [x] Une limite franchie arrête la boucle proprement.
 - [x] `ruff` vert, tests des modules touchés verts.
-- [ ] Test de bout en bout du déclencheur (T014).
+- [x] Test de bout en bout du déclencheur (T014) : 5 tests, dont stop-loss et durée.

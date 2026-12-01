@@ -1,6 +1,6 @@
 ## Spec 017 — OCR hybride vraiment fonctionnel
 
-**Statut** : Livrée (01/12/2026) — `tasks.md` 8/10 tâches cochées, T009/T010 (tests dédiés) restent ouverts.
+**Statut** : Livrée (01/12/2026) — `tasks.md` 10/10 tâches cochées, tests de non-régression livrés.
 
 ### Contexte
 Le pipeline OCR hybride (`src/vision/`, `src/runtime/frame_pipeline.py`) dispose de `NumericReader` (chemin validé + consensus + quarantaine) et d'un second chemin via `amount_ocr` (ancien lecteur brut). Cependant, **le chemin fallback via `amount_ocr` contourne le `NumericValidator`** : il lit la valeur brute et la valide seulement optionnellement via `NumericValidator.validate_pot` (lignes 175-185 de `frame_pipeline.py`), ce qui signifie qu'une valeur OCR erronée peut traverser sans filtrage adéquat. De plus, la config peut avoir `amount_ocr` absent alors que `NumericReader` n'est pas initialisé de façon fiable.

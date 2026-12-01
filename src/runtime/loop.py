@@ -283,6 +283,12 @@ class RuntimeLoop:
                     loop_started_at = time.monotonic()
                     self._set_loop_stage("process_bridge_commands", publish=True)
                     self._process_bridge_commands()
+                    # Disjoncteur de session (spec 016) : contrôlé en TÊTE de
+                    # boucle, entre deux frames, pour qu'une limite de durée ou
+                    # de mains s'applique aussi quand aucune main n'aboutit
+                    # (debounce, frame stale, pause opérateur).
+                    if self._check_session_limits():
+                        break
                     if self._operator_action_mode() == "paused":
                         self._set_loop_stage("paused", publish=True)
                         # Reset de la dérive de fatigue pendant la pause opérateur.
@@ -584,10 +590,9 @@ class RuntimeLoop:
 
                     self._set_loop_stage("publish_state", publish=True)
                     self._publish_runtime_bridge_state()
-                    # Disjoncteur de session : après une main résolue uniquement,
-                    # et sans bloquer la boucle décisionnelle.
-                    if actionable_spot:
-                        self._check_session_limits()
+                    # Le disjoncteur est contrôlé en tête de boucle (spec 016) :
+                    # une seule vérification par itération suffit, et il couvre
+                    # aussi les itérations sans main résolue.
                     await asyncio.sleep(self._get_live_loop_sleep_interval(actionable_spot))
 
                 except Exception as loop_err:

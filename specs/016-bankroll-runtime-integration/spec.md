@@ -1,6 +1,6 @@
 ## Spec 016 — Bankroll runtime integration
 
-**Statut** : Livrée (01/12/2026) — `tasks.md` 13/14 tâches cochées, T014 (test du déclencheur) reste ouvert. Suite complète : 1 447 passés.
+**Statut** : Livrée (01/12/2026) — `tasks.md` 14/14 tâches cochées. Le contrôle est passé en tête de boucle : une limite s'applique aussi quand aucune main n'aboutit.
 
 ### Contexte
 Le `SessionManager` (`src/bot/session_manager.py`) et les seuils de bankroll (spec 004) existent et sont testés, mais **aucun module `src/` ne les appelle** dans la boucle runtime. Il n'y a pas de stop-loss, stop-win, plafond de durée ni plafond journalier qui soit appliqué par la boucle de décision. Le moteur Python `session_verdict` est identique au Rust mais inutilisé en production.

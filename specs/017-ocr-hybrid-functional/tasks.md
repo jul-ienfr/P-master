@@ -19,8 +19,8 @@
 
 - [x] T007 `ruff check src/runtime/frame_pipeline.py src/bot/table_tracker.py` : vert.
 - [x] T008 `pytest tests/test_frame_pipeline.py tests/test_table_tracker.py` : vert (les deux chemins de pot restent couverts).
-- [ ] T009 Test dédié : une lecture sous le seuil de confiance ne doit pas écraser le pot validé (chemin fallback). — **reste ouvert**.
-- [ ] T010 Test dédié : changement de main → `last_pot_value` remis à zéro. — **reste ouvert**.
+- [x] T009 Test dédié : `tests/test_ocr_pot_pipeline.py` — une valeur que le validateur rejette (chute > 50 %) n'est pas promue par le repli ; une valeur plausible passe par `NumericReader` ; sans moteur, aucune valeur n'est fabriquée.
+- [x] T010 Test dédié : `reset_for_new_hand()` remet `last_pot_value` à 0 et vide le crop ; un petit pot de blindes est accepté après reset et rejeté sans reset.
 
 ## Critère de fin
 
@@ -28,4 +28,4 @@
 - [x] Le pot n'est plus figé sur la main précédente.
 - [x] La quarantaine de stack OCR est consommée par le tracker.
 - [x] `ruff` et tests des modules touchés verts.
-- [ ] Tests de non-régression dédiés (T009, T010).
+- [x] Tests de non-régression dédiés (T009, T010) : 5 tests.
