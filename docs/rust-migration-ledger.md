@@ -20,18 +20,19 @@ sur rejeux → suppression de l'ancien chemin.
 | Arbre et abstraction de mises | `src/action_tree.rs`, `src/bet_size.rs` | Production | |
 | Rake dans l'arbre | `src/gto_api.rs`, `src/tree.rs` | Production | C20 |
 | MES / exploitabilité | `src/utility.rs` | Production | |
+| Resserrement des ranges | `src/range_update.rs` | Production | Spec `019` — combo_strength, classification d'action, resserrement par rue. Parité prouvée sur 1 868 cas (`tests/fixtures/strategy_parity_corpus.json`) ; repli Python conservé et identique, falsifié (modifier un coefficient fait échouer le test) |
+| Politique d'action | `src/action_policy.rs` | Production | Spec `019` — normalisation solveur (protection all-in) et sélection GTO/exploitation EV. Parité prouvée sur 108 normalisations + 1 560 sélections ; l'override RL reste en Python (dépend de l'état du `DecisionMaker`) |
 | API V2 et bindings | `src/v2_api.rs`, `python_bindings/` | Production | |
 
 ## À porter en priorité
 
 | Composant | Langage actuel | Cible | Priorité | Spec | Critère de sortie |
 |---|---|---|---|---|---|
-| État canonique et validateurs | Python dispersé | Rust | P1 | `007` | Un seul `CanonicalState`, tests de propriété |
-| Orchestrateur de politique | Python | Rust | P1 | `007` | Sélection d'action unique, testée sur rejeux |
+| État canonique et validateurs | Python dispersé | Rust | P1 | `020` (à écrire) | Un seul `CanonicalState`, tests de propriété. **Non portable en l'état** : la logique est entremêlée à la machine à états et aux E/S du tracker (2 258 lignes) ; exige une refonte des frontières avant tout portage |
 | Journal de décision structuré | Python | Rust | P1 | `008` | Schéma versionné, corrélation `spot_id` — *schéma versionné et registre de versions livrés côté Python le 20/11/2026 (spec `008`) : bloc `versions` par décision, `KNOWN_SCHEMA_VERSIONS` rend un journal antérieur lisible, `stages_ms` par étage. Le portage Rust n'est pas engagé : la valeur attendue (schéma stable, journal lisible dans le temps) est acquise sans lui.* |
 | Post-traitement vision | Python | Rust | P2 | `005`, `007`, `010` | Fusion OCR et machine à états testées ; le format de montants par site est déclaré une seule fois (adaptateur) ; le choix des moteurs est une politique par site (un principal + un fallback), pas un calcul |
 | Encodage/validation d'actions plateforme | Python | Rust | P2 | `005` | Contrat par site livré (`site_adapter.py` + `action_limits.py`) ; portage Rust des limites non engagé |
-| Cache de spots | Python | Rust ou partagé | P2 | `007` | Clé versionnée, parité |
+| Cache de spots | Python | **Reste en Python** | — | — | Clé = SHA-256 d'un `json.dumps(sort_keys=True, default=str)` : la reproduire en Rust impose de répliquer le formatage JSON et les arrondis flottants, pour ~20 µs. Risque de parité silencieuse sans gain mesurable |
 
 ## À garder en Python
 

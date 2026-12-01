@@ -84,6 +84,17 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
+
+def _native_strategy_available() -> bool:
+    """Le binding expose-t-il les fonctions de stratégie de la spec 019 ?"""
+    return bool(
+        RUST_SOLVER_AVAILABLE
+        and postflop_solver_py is not None
+        and hasattr(postflop_solver_py, "strategy_normalize_action")
+        and hasattr(postflop_solver_py, "strategy_select_action")
+    )
+
+
 # Mapping des actions possibles
 ACTION_MAP = {
     "FOLD": 0,
@@ -544,7 +555,9 @@ class DecisionMaker:
         resolved_solver_backend = (
             postflop_solver_py
             if solver_backend is _DEFAULT_DEPENDENCY and RUST_SOLVER_AVAILABLE
-            else None if solver_backend is _DEFAULT_DEPENDENCY else solver_backend
+            else None
+            if solver_backend is _DEFAULT_DEPENDENCY
+            else solver_backend
         )
         self.solver_backend = resolved_solver_backend
         self._solver_backend_explicit = solver_backend is not _DEFAULT_DEPENDENCY
@@ -1404,6 +1417,28 @@ class DecisionMaker:
         deviation_cap = float(structured_profile.get("deviation_cap", 0.0) or 0.0)
         exploit_confidence = float(structured_profile.get("exploit_confidence", 0.0) or 0.0)
 
+        # Spec 019 : la déviation EV est calculée en Rust ; le corps Python
+        # ci-dessous est le repli, prouvé identique par le corpus de parité.
+        # L'override RL reste ici : il dépend de l'état du DecisionMaker.
+        if _native_strategy_available():
+            try:
+                ev_pairs = (
+                    [(str(name), float(value)) for name, value in ev_by_action.items()]
+                    if ev_by_action
+                    else None
+                )
+                return tuple(  # type: ignore[return-value]
+                    postflop_solver_py.strategy_select_action(  # type: ignore[union-attr]
+                        list(legal_actions),
+                        str(gto_action),
+                        deviation_cap,
+                        exploit_confidence,
+                        ev_pairs,
+                    )
+                )
+            except Exception as exc:  # pragma: no cover - défense en profondeur
+                logging.warning("Sélection native indisponible, repli Python : %s", exc)
+
         if deviation_cap < 0.08:
             return gto_action, "GTO_RUST"
 
@@ -1855,6 +1890,15 @@ class DecisionMaker:
         return list(dict.fromkeys(normalized))
 
     def _normalize_solver_action(self, action_name: str | None, legal_actions: list[str]) -> str:
+        # Spec 019 : le calcul vit en Rust ; le corps Python ci-dessous est le
+        # repli, prouvé identique par `tests/test_strategy_parity.py`.
+        if _native_strategy_available():
+            try:
+                return postflop_solver_py.strategy_normalize_action(  # type: ignore[union-attr]
+                    action_name, list(legal_actions)
+                )
+            except Exception as exc:  # pragma: no cover - défense en profondeur
+                logging.warning("Normalisation native indisponible, repli Python : %s", exc)
         normalized = _normalize_action_name(action_name)
         normalized_legal_actions = self._normalize_runtime_actions(legal_actions)
         # allin_* ne doit JAMAIS être traduit en FOLD : toute variante d'all-in
@@ -2520,7 +2564,9 @@ class DecisionMaker:
         action = (
             "FOLD"
             if "FOLD" in normalized_legal_actions
-            else normalized_legal_actions[0] if normalized_legal_actions else "CHECK"
+            else normalized_legal_actions[0]
+            if normalized_legal_actions
+            else "CHECK"
         )
         return {
             "action": action,

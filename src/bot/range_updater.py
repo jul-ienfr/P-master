@@ -7,7 +7,18 @@ injectée au solveur via la range villain (équivalent node-locking côté runti
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass, field
+
+logger = logging.getLogger(__name__)
+
+try:  # spec 019 — le calcul vit en Rust ; repli Python conservé ci-dessous
+    import postflop_solver_py as _native
+
+    NATIVE_RANGE_UPDATE_AVAILABLE = hasattr(_native, "strategy_update_range")
+except ImportError:  # pragma: no cover - dépend du build maturin
+    _native = None
+    NATIVE_RANGE_UPDATE_AVAILABLE = False
 
 _RANKS = "23456789TJQKA"
 _CHEN_POINTS = {"A": 10.0, "K": 8.0, "Q": 7.0, "J": 6.0}
@@ -80,7 +91,41 @@ class BayesianRangeUpdater:
         Les entrées de ``action_history`` sont des dicts avec ``action`` (et
         optionnellement ``street``/``player``). Seules les actions passives ou
         agressives modifient les poids ; les checks/folds n'élargissent pas.
+
+        Le calcul est délégué au Rust (spec 019) quand il est disponible ; le
+        repli Python ci-dessous est **prouvé identique** par
+        ``tests/test_strategy_parity.py``.
         """
+        actions = [
+            str(entry.get("action") or "")
+            for entry in (action_history or [])
+            if isinstance(entry, dict)
+        ]
+        if NATIVE_RANGE_UPDATE_AVAILABLE:
+            try:
+                return _native.strategy_update_range(
+                    str(base_range or ""),
+                    actions,
+                    street,
+                    board_texture,
+                    float(self.min_weight),
+                    bool(self.board_tightening),
+                )
+            except Exception as exc:  # pragma: no cover - défense en profondeur
+                logger.warning("range_update natif indisponible, repli Python : %s", exc)
+        return self._update_python(
+            base_range, action_history, street=street, board_texture=board_texture
+        )
+
+    def _update_python(
+        self,
+        base_range: str,
+        action_history: list[dict] | None,
+        *,
+        street: int | None = None,
+        board_texture: str | None = None,
+    ) -> str:
+        """Repli Python — sémantique identique au module Rust."""
         weights: dict[str, float] = dict.fromkeys(expand_range_items(base_range), 1.0)
         self.observations = []
 
@@ -102,6 +147,8 @@ class BayesianRangeUpdater:
                     weights[item] *= _PASSIVE_WEIGHTS[strength]
                 elif kind == "weak_passive":
                     weights[item] *= _WEAK_PASSIVE_WEIGHTS[strength]
+
+        self._append_observations(action_history)
 
         # Resserrement supplémentaire par street : plus on avance, moins les mains
         # faibles survivent chez un joueur qui reste dans le coup.
@@ -133,3 +180,16 @@ class BayesianRangeUpdater:
         if action.startswith("CHECK") or action.startswith("LIMP"):
             return "weak_passive"
         return None  # FOLD et actions inconnues : pas de mise à jour
+
+    def _append_observations(self, action_history: list[dict] | None) -> None:
+        """Alimente ``observations`` (trace d'audit), indépendamment du calcul."""
+        for entry in action_history or []:
+            if not isinstance(entry, dict):
+                continue
+            action = str(entry.get("action") or "").strip().upper()
+            if not action:
+                continue
+            kind = self._classify(action)
+            if kind is None:
+                continue
+            self.observations.append({"action": action, "kind": kind})

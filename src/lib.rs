@@ -59,6 +59,7 @@ mod alloc;
 #[cfg(feature = "bincode")]
 mod file;
 
+pub mod action_policy;
 mod action_tree;
 mod api_utils;
 mod atomic_float;
@@ -75,6 +76,7 @@ mod interface;
 mod multiway;
 mod mutex_like;
 mod range;
+pub mod range_update;
 mod sliceop;
 mod solver;
 mod utility;
@@ -85,6 +87,10 @@ pub use file::*;
 
 pub mod gto_api;
 
+pub use action_policy::{
+    normalize_action_name, normalize_runtime_actions, normalize_solver_action, select_action,
+    ActionSelection, ExploitProfile, MIN_DEVIATION_CAP,
+};
 pub use action_tree::*;
 pub use bankroll::{
     assess, assess_cash, bankroll_for_target_ror, decide_move, kelly_fraction, norm_cdf,
@@ -116,6 +122,9 @@ pub use multiway::{
 };
 pub use mutex_like::*;
 pub use range::*;
+pub use range_update::{
+    classify_action, combo_strength, expand_range_items, update_range, RangeUpdateConfig,
+};
 pub use solver::*;
 pub use utility::*;
 pub use v2_api::*;

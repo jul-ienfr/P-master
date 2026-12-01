@@ -2,17 +2,19 @@ use postflop_solver::{
     assess_cash as assess_cash_native, bankroll_for_target_ror as bankroll_for_target_ror_native,
     evaluate_equity as evaluate_equity_native, kelly_fraction as kelly_fraction_native,
     llm_assist_stub_response, measure_best_response_gap as measure_best_response_gap_native,
+    normalize_solver_action as normalize_solver_action_native,
     probability_of_profit_cash as probability_of_profit_cash_native,
     probability_of_profit_mtt as probability_of_profit_mtt_native,
     range_relative_strength as range_relative_strength_native, risk_band as risk_band_native,
     risk_of_ruin_cash as risk_of_ruin_cash_native, risk_of_ruin_mtt as risk_of_ruin_mtt_native,
-    session_verdict as session_verdict_native, solve_spot as solve_spot_native,
-    solve_spot_v2 as solve_spot_v2_native, ActionOptionV2, BestResponseRequest, BetSizeSpec,
+    select_action as select_action_native, session_verdict as session_verdict_native,
+    solve_spot as solve_spot_native, solve_spot_v2 as solve_spot_v2_native,
+    update_range as update_range_native, ActionOptionV2, BestResponseRequest, BetSizeSpec,
     CachePolicy, CacheTier, DecisionWarning, EquityMode, EquityRequest, EquityResponse,
-    LlmAssistResponse, LlmAssistTask, LlmConfig, LlmContextScope, LlmPrivacyMode, LlmProviderMode,
-    RangeModelVersion, RangeStrengthRequest, RangeStrengthResponse, RiskBand, SessionLimits,
-    SessionVerdict, SolveActionV2, SolveRequest, SolveRequestV2, SolveResponse, SolveResponseV2,
-    StopReason, TreePresetId, WinnerTypeDetail,
+    ExploitProfile, LlmAssistResponse, LlmAssistTask, LlmConfig, LlmContextScope, LlmPrivacyMode,
+    LlmProviderMode, RangeModelVersion, RangeStrengthRequest, RangeStrengthResponse, RangeUpdateConfig,
+    RiskBand, SessionLimits, SessionVerdict, SolveActionV2, SolveRequest, SolveRequestV2,
+    SolveResponse, SolveResponseV2, StopReason, TreePresetId, WinnerTypeDetail,
 };
 use pyo3::exceptions::{PyRuntimeError, PyValueError};
 use pyo3::prelude::*;
@@ -856,10 +858,65 @@ fn session_verdict(
     )
 }
 
+/// Reserrement bayésien des ranges villain (spec 019).
+#[pyfunction]
+#[pyo3(signature = (base_range, action_history, street=None, board_texture=None, min_weight=0.35, board_tightening=true))]
+fn strategy_update_range(
+    base_range: &str,
+    action_history: Vec<String>,
+    street: Option<i64>,
+    board_texture: Option<String>,
+    min_weight: f64,
+    board_tightening: bool,
+) -> PyResult<String> {
+    let config = RangeUpdateConfig {
+        min_weight,
+        board_tightening,
+    };
+    Ok(update_range_native(
+        base_range,
+        &action_history,
+        street.map(|value| value as i32),
+        board_texture.as_deref(),
+        config,
+    ))
+}
+
+/// Normalisation d'une action solveur vers une action légale (spec 019).
+#[pyfunction]
+fn strategy_normalize_action(
+    action_name: Option<String>,
+    legal_actions: Vec<String>,
+) -> PyResult<String> {
+    Ok(normalize_solver_action_native(
+        action_name.as_deref(),
+        &legal_actions,
+    ))
+}
+
+/// Sélection GTO / exploitation (spec 019) : renvoie `(action, source)`.
+#[pyfunction]
+#[pyo3(signature = (legal_actions, gto_action, deviation_cap, exploit_confidence, ev_by_action))]
+fn strategy_select_action(
+    legal_actions: Vec<String>,
+    gto_action: &str,
+    deviation_cap: f64,
+    exploit_confidence: f64,
+    ev_by_action: Option<Vec<(String, f64)>>,
+) -> PyResult<(String, String)> {
+    let profile = ExploitProfile::from_values(Some(deviation_cap), Some(exploit_confidence));
+    let selection = select_action_native(
+        &legal_actions,
+        gto_action,
+        profile,
+        ev_by_action.as_deref(),
+    );
+    Ok((selection.action, selection.source.to_string()))
+}
+
 #[pymodule]
 fn postflop_solver_py(_py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
-    m.add_function(wrap_pyfunction!(solve_spot, m)?)?;
-    m.add_function(wrap_pyfunction!(evaluate_equity, m)?)?;
+    m.add_function(wrap_pyfunction!(solve_spot, m)?)?;    m.add_function(wrap_pyfunction!(evaluate_equity, m)?)?;
     m.add_function(wrap_pyfunction!(range_relative_strength, m)?)?;
     m.add_function(wrap_pyfunction!(solve_spot_v2, m)?)?;
     m.add_function(wrap_pyfunction!(measure_best_response_gap, m)?)?;
@@ -874,5 +931,8 @@ fn postflop_solver_py(_py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> 
     m.add_function(wrap_pyfunction!(risk_band, m)?)?;
     m.add_function(wrap_pyfunction!(assess_cash, m)?)?;
     m.add_function(wrap_pyfunction!(session_verdict, m)?)?;
+    m.add_function(wrap_pyfunction!(strategy_update_range, m)?)?;
+    m.add_function(wrap_pyfunction!(strategy_normalize_action, m)?)?;
+    m.add_function(wrap_pyfunction!(strategy_select_action, m)?)?;
     Ok(())
 }
