@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-20
 
-**Status**: En cours
+**Status**: Livrée (20/11/2026) — statut corrigé le 2026-12-01 (spec `015`) : `tasks.md` 31/31 cochées, `src/vision/ocr_policy.py` et `src/vision/vision_benchmark.py` présents, suite verte. Reste ouvert : aucune capture réelle committée, donc la précision par site reste à mesurer.
 
 **Input**: Audit du 17/11/2026, constat F-08 (« Vision non prouvée par site ») et cible §3.1 : « un moteur OCR principal + un fallback maximum, un jeu de fixtures par site/theme, un score de confiance calibré, et un adaptateur de site comme contrat testé. »
 

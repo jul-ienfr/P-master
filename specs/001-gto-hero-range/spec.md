@@ -17,7 +17,7 @@ Le solveur V2 distingue deux entrées :
 
 Le runtime actuel passe la même valeur aux deux champs (`src/bot/decision_maker.py:653-672`). La range héros est donc réduite à un combo. Le CFR calcule alors un équilibre conditionné sur une information que le villain ne possède pas dans la vraie partie. Toutes les fréquences et tous les EV sont biaisés.
 
-Cette spec corrige uniquement ce défaut. Elle ne traite pas le multiway (spec `002`) ni la preuve de performance (spec `003`).
+Cette spec corrige uniquement ce défaut. Elle ne traite pas le multiway (spec `002`) ni la preuve de performance (spec `011`).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -128,6 +128,6 @@ En tant qu'opérateur, je veux que la correction ne fasse pas exploser la latenc
 ## Hors périmètre
 
 - Le multiway (spec `002`).
-- La preuve statistique de winrate (spec `003`).
+- La preuve statistique de winrate (spec `011`).
 - La migration Rust de l'orchestrateur (spec `007`).
 - Les changements d'interface utilisateur.

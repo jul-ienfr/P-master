@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-20
 
-**Status**: En cours
+**Status**: Livrée (20/11/2026) — statut corrigé le 2026-12-01 (spec `015`) : `tasks.md` 23/23 cochées, `tests/test_stage_timing.py` + `tests/test_slo_evaluation.py` + `tests/test_decision_log.py` = 37 verts. Reste ouvert : collecte SLO sur une campagne réelle.
 
 **Input**: Audit du 17/11/2026 §3.8 (« Observabilité ») et constat F-10 (« Pas de traces/SLO complets », P1). Correctif attendu : « tracing `spot_id`, métriques par étage, SLO et alertes ». L'audit §3.4 ajoute : « le taux de fallback n'est pas un SLO bloquant ».
 

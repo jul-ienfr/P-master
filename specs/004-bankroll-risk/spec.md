@@ -142,7 +142,7 @@ En tant qu'opérateur, je veux connaître ma probabilité d'être profitable apr
 
 - Les formules du doc sont la source de vérité ; en cas de désaccord, le doc est relu avant le code.
 - `f32` suffit pour les valeurs de bankroll (précision bien au-delà des seuils de décision) ; `f64` est utilisé pour `Φ`.
-- Le winrate et l'écart-type proviennent de mesures existantes (spec `003`) ; cette spec ne les produit pas.
+- Le winrate et l'écart-type proviennent de mesures existantes (spec `011`) ; cette spec ne les produit pas.
 - L'échelle de limites (blindes) est fournie par l'appelant ; cette spec ne code pas de table de limites par site.
 - Le journal d'audit réutilise l'infrastructure de journalisation existante.
 
@@ -159,7 +159,7 @@ En tant qu'opérateur, je veux connaître ma probabilité d'être profitable apr
 
 ## Hors périmètre
 
-- La production du winrate et de l'écart-type (spec `003`).
+- La production du winrate et de l'écart-type (spec `011`).
 - L'ICM/PKO et les structures de tournoi complexes (C23/C24).
 - Le Kelly multi-limites / le portefeuille de limites.
 - La table des limites par site (relève du contrat `PlatformAdapter`, §3.6).

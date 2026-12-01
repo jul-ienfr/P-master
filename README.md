@@ -22,7 +22,9 @@ Recent architecture additions in this tree:
 
 Documentation layout: `docs/` holds the current V2 documentation (French markdown). `doc/` is legacy V1 material (working plans and media assets referenced by the archived `archive/readme.rst`); do not add new documents there.
 
-The desktop bot ships with bundled table profiles for PokerStars, PartyPoker and GGPoker, and its built-in table mapper can be used to add rooms such as Winamax, WPT Global, iPoker-style tables and CoinPoker.
+**Where the project actually stands** (measured 2026-12-01, with the command behind every figure): [`docs/ETAT_DES_LIEUX_2026-12-01.md`](docs/ETAT_DES_LIEUX_2026-12-01.md). Plans kept outside the repository (`.kilo/plans/`, gitignored) are tracked in [`docs/PLANS_REGISTRY.md`](docs/PLANS_REGISTRY.md).
+
+The desktop bot ships with bundled table profiles for PokerStars and PartyPoker, and its built-in table mapper can be used to add rooms such as Winamax, WPT Global, iPoker-style tables and CoinPoker. The site adapters registered in the modern runtime (`src/vision/site_adapter.py`) are **PokerStars and Winamax**; `bot.site_profiles` in `config.json` carries both.
 
 There are now two ways to connect the solver core to Python:
 
@@ -366,7 +368,10 @@ captures de tables tierces et des pseudos de joueurs (voir
 
 ## Known limits
 
-- OCR, Qt, and TensorFlow are still heavy local dependencies.
-- Card recognition still relies on template matching / card-specific recognition, not generic OCR.
-- Multi-way postflop solving is not fully handled by the Rust solver path.
+Current state of the project, measured 2026-12-01: [`docs/ETAT_DES_LIEUX_2026-12-01.md`](docs/ETAT_DES_LIEUX_2026-12-01.md).
+
+- The vision stack is heavy locally: `torch`, `ultralytics`, `onnxruntime-gpu` and `rapidocr` dominate the install. There is no Qt and no TensorFlow dependency.
+- Card recognition is hybrid: YOLO detection with a template-matching fallback per card, and RapidOCR (plus an optional Tesseract/Doctr fallback) for numeric fields — not generic OCR. Every pot read goes through `NumericReader` (validator, consensus, quarantine); no raw OCR path can override a validated value (spec 017).
+- Multi-way postflop is handled by a separate sampled MCCFR solver for 3–6 players (`src/multiway.rs`), not by the heads-up DCFR core; its responses are labelled `sampled=true` and `converged=false`, and 4+ way with an unsupported state falls back explicitly.
+- **Session and bankroll limits are enforced at runtime** (spec 016): `SessionManager` is instantiated by the controller, fed the hero stack and the resolved big blind each loop iteration, and checked after every frame; stop-loss (−3 buy-ins), stop-win (+10), session duration (4 h) and the optional daily hand cap stop the loop cleanly through `is_running = False` with a `session_stopped` runtime event. The bankroll tracked is the **hero stack**, not an account balance: the runtime has no account-balance source.
 - The website defaults to the local runtime API (`http://127.0.0.1:8005`); legacy analytics views that have no local endpoint show a dismissible "not available in local mode" banner instead of data.

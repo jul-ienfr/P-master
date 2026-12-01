@@ -15,7 +15,7 @@ sur rejeux → suppression de l'ancien chemin.
 |---|---|---|---|
 | Solveur DCFR HU | `src/solver.rs` | Production | Budget mural, finalisation réservée |
 | Solveur MCCFR multiway 3–6 | `src/multiway.rs` | Production | Spec `002` — branché au runtime, backend `multiway_mccfr`, réponses `sampled=true` et `converged=false` |
-| Bankroll et risque | `src/bankroll.rs` | Production | Spec `004` — RoR, P(profit), Kelly, bankroll cible, move-up/down, limites de session ; 16 tests contre les formes fermées de `docs/probabilites.md` §2/§6 ; exposé par PyO3, `src/bot/session_manager.py` ne garde que l'horloge et les messages |
+| Bankroll et risque | `src/bankroll.rs` | Production | Spec `004` — RoR, P(profit), Kelly, bankroll cible, move-up/down, limites de session ; 16 tests contre les formes fermées de `docs/probabilites.md` §2/§6 ; exposé par PyO3, `src/bot/session_manager.py` ne garde que l'horloge et les messages. **Branché au runtime le 2026-12-01 (spec `016`)** : `SessionManager` instancié dans `src/main.py`, alimenté par `RuntimeLoop._sync_session_bankroll` (stack héros + BB résolue) et vérifié par `_check_session_limits` après chaque frame ; `record_hand` alimenté par `TableTracker._save_hand_history`. La « bankroll » suivie est le stack du héros, faute de source de solde de compte |
 | Équité et évaluation | `src/equity.rs`, `src/ev.rs` | Production | |
 | Arbre et abstraction de mises | `src/action_tree.rs`, `src/bet_size.rs` | Production | |
 | Rake dans l'arbre | `src/gto_api.rs`, `src/tree.rs` | Production | C20 |

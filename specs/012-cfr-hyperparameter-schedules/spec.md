@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-20
 
-**Status**: Draft
+**Status**: Livrée (20/11/2026) — statut corrigé le 2026-12-01 (spec `015`) : `tasks.md` 37/37 cochées, `DiscountSchedule` dans `src/solver.rs`, artefact daté `research/results/cfr_schedule_benchmark.json`. La mesure tranche négativement (HS-DCFR gagne 6 couples sur 16) : l'adoption en production reste ouverte.
 
 **Input**: Audit du 17/11/2026, constat F-12 (« HS-PCFR/EMD/FGS/PKO absents », correctif attendu « expérimenter C16/C25/C23/C24 derrière des flags »), traçabilité C16 marquée « Absent » (`docs/etudes.md`, `docs/AUDIT_COMPLET_2026-11-17.md` §5). Feuille de route Sprint 3 : « Expérience HS-PCFR sur un sous-ensemble de spots. → reste à faire (C16). »
 

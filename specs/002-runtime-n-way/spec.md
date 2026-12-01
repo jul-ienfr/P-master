@@ -134,6 +134,6 @@ En tant qu'opérateur, je veux savoir quand une réponse est échantillonnée, n
 ## Hors périmètre
 
 - La correction de la range héros (spec `001`), qui doit être livrée avant.
-- La preuve de winrate (spec `003`).
+- La preuve de winrate (spec `011`).
 - Le support des tournois PKO/ICM multiway.
 - L'optimisation Rust du MCCFR au-delà des besoins du budget.

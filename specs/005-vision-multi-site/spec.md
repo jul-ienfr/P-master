@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-20
 
-**Status**: En cours
+**Status**: Livrée (20/11/2026) — statut corrigé le 2026-12-01 (spec `015`) : `tasks.md` 33/33 cochées, `SITE_ADAPTERS` (PokerStars, Winamax) et `src/vision/action_limits.py` présents, 21 tests de registre verts. Reste ouvert : captures réelles multi-salles, non fournies.
 
 **Input**: Audit du 17/11/2026, constat F-06 (« Winamax absent du runtime moderne ») et cible §3.6 : « un contrat `PlatformAdapter` (capture, calibration, décodage d'état, encodage d'action, limites) avec une implémentation PokerStars et une implémentation Winamax, testées sur des fixtures. » Registre de migration §7, ligne `005` : « Encodage/validation d'actions plateforme ».
 

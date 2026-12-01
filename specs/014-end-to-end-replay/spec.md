@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-20
 
-**Status**: En cours
+**Status**: Livrée (20/11/2026) — statut corrigé le 2026-12-01 (spec `015`) : 10 tests verts en 32,3 s, 4 scénarios + `suite.json`, commit `f1197c3` **non poussé** à la date du document. Reste ouvert : pousser le commit et confirmer la CI distante.
 
 **Input**: Audit du 17/11/2026 — §3.4 (« Aucun test end-to-end « capture → action » sur un rejeu complet n'est évident dans la CI »), §6.3 (« Il manque un test end-to-end « capture → état → décision → action » et un test de non-régression de performance en CI »), Sprint 4 (« Tests end-to-end sur rejeux ») ; constitution §VI (« test d'intégration sur un état réel rejoué »).
 

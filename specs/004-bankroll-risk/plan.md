@@ -96,7 +96,7 @@ docs/rust-migration-ledger.md      # statut Python → Rust
 | Erreur d'unités (bb ↔ BI) | Conversion centralisée dans `risk_of_ruin_cash`/`_mtt`, testée contre les tables du doc |
 | Approximation de `Φ` trop grossière | Erreur bornée à 1,5·10⁻⁷, testée ; suffisant pour des probabilités affichées à 1 % |
 | Régression de comportement de session | Défauts identiques à `session_manager.py`, test de non-régression dédié |
-| Winrate d'entrée irréaliste | Le moteur ne juge pas la qualité de l'entrée ; la spec `003` la produit, le doc la borne |
+| Winrate d'entrée irréaliste | Le moteur ne juge pas la qualité de l'entrée ; la spec `011` la produit, le doc la borne |
 | Dérive des formules vs doc | Chaque valeur tabulée du doc est un test ; un écart fait échouer la CI |
 
 ## Portes de qualité

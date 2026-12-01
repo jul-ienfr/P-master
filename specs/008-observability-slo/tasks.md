@@ -45,8 +45,12 @@
 
 ## Critère de fin
 
-- [ ] Une décision du chemin instrumenté porte `stages_ms` avec les étages traversés, sans clé ajoutée au payload comparé par les rejeux.
-- [ ] Le résumé d'un journal rapporte les percentiles par étage et reste valide sans `stages_ms`.
-- [ ] Un SLO franchi produit une alerte nommée ; des métriques dans les cibles n'en produisent aucune ; un effectif insuffisant donne `insufficient_data`.
-- [ ] Chaque enregistrement porte un bloc `versions` ; un schéma antérieur connu est accepté et signalé, un schéma inconnu reste une erreur.
-- [ ] Le gate go-live reste inchangé ; `pytest`, `ruff`, `cargo test` et `cargo fmt` verts.
+- [x] Une décision du chemin instrumenté porte `stages_ms` avec les étages traversés, sans clé ajoutée au payload comparé par les rejeux.
+- [x] Le résumé d'un journal rapporte les percentiles par étage et reste valide sans `stages_ms`.
+- [x] Un SLO franchi produit une alerte nommée ; des métriques dans les cibles n'en produisent aucune ; un effectif insuffisant donne `insufficient_data`.
+- [x] Chaque enregistrement porte un bloc `versions` ; un schéma antérieur connu est accepté et signalé, un schéma inconnu reste une erreur.
+- [x] Le gate go-live reste inchangé ; `pytest`, `ruff`, `cargo test` et `cargo fmt` verts.
+
+## Clôture (2026-12-01, spec `015`)
+
+Les cinq critères ci-dessus n'étaient pas cochés alors que T001–T023 l'étaient tous. Vérification du 2026-12-01 : `pytest tests/test_stage_timing.py tests/test_slo_evaluation.py tests/test_decision_log.py -q` → **37 passés en 0,81 s**. Les cinq critères sont donc atteints et cochés. Reste ouvert, hors périmètre de `008` : collecte SLO sur une campagne réelle de 30 sessions.
