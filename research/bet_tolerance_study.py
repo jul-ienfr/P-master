@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Étude de calibration de la quantification des mises (Phase 0.7.2).
 
 Entrées :

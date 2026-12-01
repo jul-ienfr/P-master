@@ -1,6 +1,5 @@
-import re
 
-with open("src/bot/sanity_checker.py", "r", encoding="utf-8") as f:
+with open("src/bot/sanity_checker.py", encoding="utf-8") as f:
     content = f.read()
 
 # 1. Fix max pot allowed

@@ -1,6 +1,6 @@
 import re
 
-with open("src/bot/action_controller.py", "r", encoding="utf-8") as f:
+with open("src/bot/action_controller.py", encoding="utf-8") as f:
     content = f.read()
 
 # On cible précisément le bloc tel qu'il est défini actuellement
@@ -13,7 +13,7 @@ match = pattern.search(content)
 
 if match:
     old_block = match.group(1)
-    
+
     new_block = """elif action_name == "ALL_IN" or "RAISE" in action_name or "BET" in action_name:
             text_box_coords = coords_mapping.get("BET_BOX")
             bet_btn_coords = coords_mapping.get("BET_BTN")
@@ -34,7 +34,7 @@ if match:
                 # Focus sur la zone de texte avec léger jitter
                 box_jitter_x = random.randint(-4, 4) if attempt_idx > 0 else 0
                 box_jitter_y = random.randint(-4, 4) if attempt_idx > 0 else 0
-                
+
                 clicked = await self.click_at(text_box_coords[0] + box_jitter_x, text_box_coords[1] + box_jitter_y, double_click=True)
                 if not clicked:
                     logger.error("CLICK_RESULT | action=%s status=failed reason=bet_box_click_failed", action_name)
@@ -42,10 +42,10 @@ if match:
 
                 # 2. Frappe du montant
                 await self.send_text(amount_to_bet)
-                
+
                 # Petit délai humain de réflexion entre la saisie et la validation par clic
                 await asyncio.sleep(random.uniform(0.12, 0.28))
-                
+
                 # 3. Vérification JIT imminente finale (juste avant de cliquer sur 'Miser')
                 if jit_check is not None:
                     is_valid = await jit_check()
@@ -54,7 +54,7 @@ if match:
 
                 btn_jitter_x = random.randint(-3, 3) if attempt_idx > 0 else 0
                 btn_jitter_y = random.randint(-3, 3) if attempt_idx > 0 else 0
-                
+
                 clicked_btn = await self.click_at(bet_btn_coords[0] + btn_jitter_x, bet_btn_coords[1] + btn_jitter_y)
                 if clicked_btn:
                     logger.info(f"-> Action exécutée : {action_name} ({amount_to_bet})")
@@ -72,11 +72,11 @@ if match:
                     "target": tuple(bet_btn_coords),
                     "bet_size": amount_to_bet,
                 }
-                
+
             return await self._execute_with_retry(_attempt_full_bet_sequence)"""
-            
+
     content = content.replace(old_block, new_block)
-    
+
     with open("src/bot/action_controller.py", "w", encoding="utf-8") as f:
         f.write(content)
     print("Action controller updated successfully!")

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 import json
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -471,7 +471,7 @@ def _record_from_decision_fixture(payload: dict[str, Any], fixture_name: str) ->
         stack=float(request.get("effective_stack", 0.0) or 0.0),
         legal_actions=tuple(_normalize_action(item) for item in (request.get("legal_actions", []) or []) if _normalize_action(item)),
         hero_range=str(request.get("hero_range", "")),
-        villain_ranges=tuple(),
+        villain_ranges=(),
         state_confidence=float(request.get("state_confidence", 0.0) or 0.0),
         metadata={"fixture_name": fixture_name},
     )

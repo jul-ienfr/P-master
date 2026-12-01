@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 import time
-from typing import Any, Callable
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from typing import Any
 
 from poker.decisionmaker.oracle_backends import detect_oracle_backends, rank_showdown_hand
 from src.contracts.v2_contracts import BenchmarkResult, SolveRequestV2, SolveResponseV2
-
 
 SolverCallable = Callable[[SolveRequestV2], SolveResponseV2 | dict[str, Any]]
 

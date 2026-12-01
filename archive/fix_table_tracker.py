@@ -1,4 +1,4 @@
-with open("src/bot/table_tracker.py", "r", encoding="utf-8") as f:
+with open("src/bot/table_tracker.py", encoding="utf-8") as f:
     content = f.read()
 
 old_logic = "if pending is not None and abs(pending - clean_stack) < 0.1:"

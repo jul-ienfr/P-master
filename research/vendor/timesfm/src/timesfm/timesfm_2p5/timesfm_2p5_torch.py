@@ -18,7 +18,6 @@ import logging
 import math
 import os
 from pathlib import Path
-from typing import Optional, Sequence, Union
 
 import numpy as np
 import torch
@@ -249,7 +248,7 @@ class TimesFM_2p5_200M_torch(
   def __init__(
     self,
     torch_compile: bool = True,
-    config: Optional[dict] = None,
+    config: dict | None = None,
   ):
     self.model = TimesFM_2p5_200M_torch_module()
     self.torch_compile = torch_compile
@@ -261,12 +260,12 @@ class TimesFM_2p5_200M_torch(
     cls,
     *,
     model_id: str = DEFAULT_REPO_ID,
-    revision: Optional[str],
-    cache_dir: Optional[Union[str, Path]],
+    revision: str | None,
+    cache_dir: str | Path | None,
     force_download: bool = False,
     local_files_only: bool = False,
-    token: Optional[Union[str, bool]] = None,
-    config: Optional[dict] = None,
+    token: str | bool | None = None,
+    config: dict | None = None,
     **model_kwargs,
   ):
     model_file_path = ""
@@ -298,7 +297,7 @@ class TimesFM_2p5_200M_torch(
     )
     return instance
 
-  def _save_pretrained(self, save_directory: Union[str, Path]):
+  def _save_pretrained(self, save_directory: str | Path):
     if not os.path.exists(save_directory):
       os.makedirs(save_directory)
 

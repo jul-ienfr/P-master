@@ -1,8 +1,9 @@
-import subprocess
-import time
-import sys
+import json
 import logging
-import threading
+import subprocess
+import sys
+import time
+
 import pyautogui
 
 try:
@@ -14,8 +15,6 @@ except ImportError:
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - WATCHDOG - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
-import json
-
 # --- Configuration Fail-Safe ---
 MAX_RESTARTS = 5
 RESTART_DELAY_S = 3
@@ -23,7 +22,7 @@ RESTART_DELAY_S = 3
 # Lecture de la config pour trouver les coordonnees de Fallback (FOLD)
 SIT_OUT_COORDS = (556, 649)
 try:
-    with open("config.json", "r") as f:
+    with open("config.json") as f:
         conf = json.load(f)
         fold_coords = conf.get("fallback_coordinates", {}).get("FOLD")
         if fold_coords:
@@ -91,10 +90,10 @@ class Watchdog:
             if self.bot_process.poll() is not None:
                 exit_code = self.bot_process.returncode
                 logger.error(f"Le process bot s'est arrete avec le code {exit_code}")
-                
+
                 if exit_code != 0:
                     self.trigger_fail_safe()
-                    
+
                 if self.restart_count < MAX_RESTARTS and self.running:
                     self.restart_count += 1
                     logger.info(f"Redemarrage dans {RESTART_DELAY_S}s... (Tentative {self.restart_count}/{MAX_RESTARTS})")

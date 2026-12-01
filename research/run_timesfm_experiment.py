@@ -4,11 +4,19 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
-from research.timesfm_adapter import build_forecast_evaluation, forecast_runtime_metric, summarize_forecast_evaluations
-from research.timesfm_runtime_dataset import RuntimeMetricSeries, build_holdout_split, load_runtime_metric_series_map
+from research.timesfm_adapter import (
+  build_forecast_evaluation,
+  forecast_runtime_metric,
+  summarize_forecast_evaluations,
+)
+from research.timesfm_runtime_dataset import (
+  RuntimeMetricSeries,
+  build_holdout_split,
+  load_runtime_metric_series_map,
+)
 
 
 def _truncate_series(series: RuntimeMetricSeries, max_context: int | None, horizon: int) -> RuntimeMetricSeries:
@@ -27,7 +35,7 @@ def _truncate_series(series: RuntimeMetricSeries, max_context: int | None, horiz
 
 def _build_run_metadata(args, history_path: Path) -> dict:
   return {
-    "generated_at": datetime.now(timezone.utc).isoformat(),
+    "generated_at": datetime.now(UTC).isoformat(),
     "config": {
       "metric": str(args.metric),
       "horizon": int(args.horizon),

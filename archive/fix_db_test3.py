@@ -1,10 +1,9 @@
-import re
 
-with open('tests/test_local_smoke_integration.py', 'r', encoding='utf-8') as f:
+with open('tests/test_local_smoke_integration.py', encoding='utf-8') as f:
     test_content = f.read()
 
-# Le test essayait d'insérer l'historique manuellement mais ce n'est même pas nécessaire, 
-# la méthode update_from_vision le fait déjà tout seul ! 
+# Le test essayait d'insérer l'historique manuellement mais ce n'est même pas nécessaire,
+# la méthode update_from_vision le fait déjà tout seul !
 # Je revert l'insertion manuelle et laisse tracker._trigger_hand_reset() se faire!
 
 replacement_old = """        # Sauvegarde manuelle que le tracker fait normalement en interne pendant un _update complet asynchrone
@@ -25,8 +24,8 @@ replacement_new = """        await tracker.update_from_vision(next_hand_signal)
         # On passe directement la carte à next_hand pour clear manuellement :
         tracker.current_board = ["2c", "7d", "Jh"]
         tracker.hero_cards = "AhKd"
-        await tracker._update_from_vision_unlocked(force_idle_signal) 
-        
+        await tracker._update_from_vision_unlocked(force_idle_signal)
+
         assert tracker.state == "IDLE"
         assert len(db.hands_history_memory) == 1\""""
 

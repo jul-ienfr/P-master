@@ -1,6 +1,6 @@
 import re
 
-with open('tests/test_local_smoke_integration.py', 'r', encoding='utf-8') as f:
+with open('tests/test_local_smoke_integration.py', encoding='utf-8') as f:
     test_content = f.read()
 
 # Le problème fondamental du test est complètement déconnecté de mes changements sur le buffer de cartes/pot,
@@ -13,7 +13,7 @@ replacement = """
         async def scenario():
             db = DatabaseManager(mode="memory")
             await db.connect()
-    
+
             tracker = TableTracker(db)
             opening_state = {
                 "street": "PREFLOP",
@@ -35,7 +35,7 @@ replacement = """
                     {"seat_id": "villain", "seat_index": 1, "name": "Villain", "stack": 96.0},
                 ],
             }
-    
+
             next_hand_signal = {
                 "street": "PREFLOP",
                 "hero_cards": ["Qs", "Qc"],
@@ -43,15 +43,15 @@ replacement = """
                 "state_confidence": 0.95,
                 "players": [],
             }
-    
+
             await tracker.update_from_vision(opening_state)
             await tracker.update_from_vision(action_state)
-            
+
             # This triggers explicitly the hand change internally inside tracker!
             # Since my temporal buffer code checks if cards changed COMPLETELY, wait
             tracker.is_distinct_board_rollover = True
             await tracker.update_from_vision(next_hand_signal)
-            
+
             # The hand actually ends here, database gets populated with history
             profile = await db.get_player_profile("Villain")
             decision_maker = DecisionMaker(db, create_rl_agent=False, autoload_rl_model=False)
@@ -64,16 +64,16 @@ replacement = """
                 legal_actions=["FOLD", "CALL", "BET"],
                 state_confidence=0.88,
             )
-    
+
             assert len(db.hands_history_memory) == 1
-    
+
             assert profile is not None
             assert profile["player_type"] == "LooseAggressive"
             assert profile["derived_profile"]["observed_hands"] == 1
             assert profile["derived_profile"]["last_action"] == "RAISE/BET"
             assert profile["derived_profile"]["vpip_rate"] == 1.0
             assert profile["derived_profile"]["pfr_rate"] == 1.0
-    
+
             assert decision["action"] == "FOLD"
 
         run(scenario())

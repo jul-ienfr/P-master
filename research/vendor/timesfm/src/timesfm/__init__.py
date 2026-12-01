@@ -16,6 +16,8 @@
 
 from .configs import ForecastConfig
 
+__all__ = ["ForecastConfig"]
+
 try:
   from .timesfm_2p5 import timesfm_2p5_torch
   TimesFM_2p5_200M_torch = timesfm_2p5_torch.TimesFM_2p5_200M_torch

@@ -1,6 +1,5 @@
-import re
 
-with open("src/main.py", "r") as f:
+with open("src/main.py") as f:
     content = f.read()
 
 jit_func = """
@@ -14,7 +13,7 @@ jit_func = """
             frame = self.camera.get_latest_frame()
             if frame is None:
                 return False
-            
+
             visual_changed, _, changed_regions = self._detect_relevant_visual_change(frame)
             if visual_changed and "actions" in changed_regions:
                 return False
@@ -33,8 +32,8 @@ content = content.replace(
 old_call = "execution_result = await self.action_controller.execute_action(action_intent, dynamic_coords)"
 new_call = """try:
                     execution_result = await self.action_controller.execute_action(
-                        action_intent, 
-                        dynamic_coords, 
+                        action_intent,
+                        dynamic_coords,
                         jit_check=self._jit_action_validator
                     )
                 except Exception as jit_err:
@@ -49,7 +48,7 @@ new_call = """try:
                         execution_result = {"ok": False, "reason": "JIT Abort"}
                     else:
                         raise"""
-                        
+
 content = content.replace(old_call, new_call)
 
 with open("src/main.py", "w") as f:

@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import importlib
 import sys
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Mapping
 
-from .timesfm_runtime_dataset import RuntimeMetricHoldoutSplit, RuntimeMetricSeries, build_holdout_split
-
+from .timesfm_runtime_dataset import (
+  RuntimeMetricHoldoutSplit,
+  RuntimeMetricSeries,
+  build_holdout_split,
+)
 
 VENDORED_TIMESFM_SRC = Path(__file__).resolve().parent / "vendor" / "timesfm" / "src"
 
@@ -43,7 +46,7 @@ def _load_timesfm_module():
 def mean_absolute_error(actual: list[float], predicted: list[float]) -> float:
   if not actual:
     return 0.0
-  return sum(abs(lhs - rhs) for lhs, rhs in zip(actual, predicted)) / float(len(actual))
+  return sum(abs(lhs - rhs) for lhs, rhs in zip(actual, predicted, strict=False)) / float(len(actual))
 
 
 def relative_mae(actual: list[float], predicted: list[float]) -> float | None:
@@ -65,7 +68,7 @@ def quantile_range_coverage(actual: list[float], quantile_forecast: list[list[fl
 
   covered = 0
   eligible = 0
-  for actual_value, forecast_row in zip(actual, quantile_forecast):
+  for actual_value, forecast_row in zip(actual, quantile_forecast, strict=False):
     if not forecast_row:
       continue
     eligible += 1

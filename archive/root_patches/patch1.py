@@ -1,6 +1,5 @@
-import sys
 
-with open('src/bot/decision_maker.py', 'r', encoding='utf-8') as f:
+with open('src/bot/decision_maker.py', encoding='utf-8') as f:
     content = f.read()
 
 # 1. Update signature

@@ -1,5 +1,4 @@
-import sys
-with open('src/main.py', 'r', encoding='utf-8') as f:
+with open('src/main.py', encoding='utf-8') as f:
     text = f.read()
 
 text = text.replace('min_interval = 4.0', 'min_interval = 60.0')

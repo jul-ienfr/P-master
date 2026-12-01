@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 import json
+from pathlib import Path
 from typing import Any
 
 from poker.decisionmaker.tree_presets import list_tree_presets
-
 
 _SOURCE_REPOSITORIES: tuple[dict[str, str], ...] = (
     {

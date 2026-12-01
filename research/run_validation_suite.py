@@ -2,29 +2,28 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict
-from dataclasses import replace
 import json
-from pathlib import Path
-from random import Random
 import subprocess
 import sys
+from dataclasses import asdict, replace
+from pathlib import Path
+from random import Random
 from typing import Any
-
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
 
 from poker.decisionmaker.oracle_backends import detect_oracle_backends, rank_showdown_hand
 from poker.decisionmaker.tree_presets import list_tree_presets
-from src.contracts.v2_contracts import (  # noqa: E402
+from research.validation import validate_replay_decision_suite
+from src.contracts.v2_contracts import (
     ActionEstimate,
     DecisionGateResult,
     DecisionSnapshot,
     ReplayRecord,
     build_mock_replay_record,
 )
-from research.validation import validate_replay_decision_suite  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 
 def _build_gate_metadata(
@@ -49,7 +48,7 @@ JS_ORACLE_COMPARE = ROOT / "research" / "oracle_randomized_compare.js"
 
 
 def _json_default(value: Any) -> Any:
-    if hasattr(value, "to_dict") and callable(getattr(value, "to_dict")):
+    if hasattr(value, "to_dict") and callable(value.to_dict):
         return value.to_dict()
     try:
         return asdict(value)

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -149,8 +150,6 @@ def estimate_local_best_response(
     conservé pour compat). Quand ``solver_gap_fn`` est fournie (voir
     ``research.best_response``), le gap est mesuré via la MES du solveur natif.
     """
-    from collections.abc import Callable  # noqa: F401  (annotation différée)
-
     best_response_gap = 0.0
     evaluated_records = 0
     solver_records = 0

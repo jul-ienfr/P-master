@@ -1,5 +1,5 @@
 file_path = "tests/test_table_tracker.py"
-with open(file_path, "r", encoding="utf-8") as f:
+with open(file_path, encoding="utf-8") as f:
     content = f.read()
 
 old_assertion = "assert tracker.state_confidence == 0.765"

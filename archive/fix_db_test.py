@@ -1,6 +1,5 @@
-import re
 
-with open('tests/test_local_smoke_integration.py', 'r', encoding='utf-8') as f:
+with open('tests/test_local_smoke_integration.py', encoding='utf-8') as f:
     test_content = f.read()
 
 # L'historique n'est pas dumpé dans le mode manuel car db.save_hand_history

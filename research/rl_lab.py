@@ -8,13 +8,6 @@ from pathlib import Path
 from typing import Any
 
 from poker.decisionmaker.tree_presets import list_tree_presets
-from src.contracts.v2_contracts import (
-    ActionEstimate,
-    DecisionGateResult,
-    DecisionSnapshot,
-    ReplayRecord,
-    build_mock_replay_record,
-)
 from research.challengers import challenger_payload
 from research.self_play import (
     BestAlternativePolicy,
@@ -23,6 +16,13 @@ from research.self_play import (
     StaticActionPolicy,
     estimate_local_best_response,
     run_head_to_head,
+)
+from src.contracts.v2_contracts import (
+    ActionEstimate,
+    DecisionGateResult,
+    DecisionSnapshot,
+    ReplayRecord,
+    build_mock_replay_record,
 )
 
 ROOT = Path(__file__).resolve().parents[1]

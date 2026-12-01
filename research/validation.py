@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
-from typing import Any, Callable
 import statistics
 import time
+from collections.abc import Callable
+from typing import Any
 
+from research.benchmark_harness import BenchmarkHarness, HandRankCase, SolverProbe
 from src.contracts.v2_contracts import (
     BenchmarkResult,
     DecisionSnapshot,
@@ -13,8 +15,6 @@ from src.contracts.v2_contracts import (
     SolveRequestV2,
     SpotSnapshot,
 )
-from research.benchmark_harness import BenchmarkHarness, HandRankCase, SolverProbe
-
 
 DecisionRunner = Callable[[SpotSnapshot], DecisionSnapshot | dict[str, Any]]
 
@@ -276,7 +276,7 @@ def validate_replay_decision_suite(
                     "fallback_used": used_fallback,
                     "cache_hit": cache_hit,
                     "decision_confidence": float(decision.confidence or 0.0),
-                    "incidents": list(tuple(decision.warnings or ())),
+                    "incidents": list(decision.warnings or ()),
                 }
             )
 

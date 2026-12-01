@@ -1,7 +1,6 @@
 import logging
-import sys
-from src.main import run_bot
 
+from src.main import run_bot
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger("MainLoop")

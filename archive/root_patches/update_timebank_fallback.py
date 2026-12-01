@@ -1,7 +1,7 @@
 import re
 
 # On ouvre avec windows-1252/latin-1 au cas où
-with open("src/main.py", "r", encoding="latin-1") as f:
+with open("src/main.py", encoding="latin-1") as f:
     content = f.read()
 
 # 1. Mise à jour de _read_action_button_text
@@ -62,7 +62,7 @@ content = re.sub(classify_old, classify_new, content)
 slot_old = r"""        if slot_key == "CALL":"""
 slot_new = """        if any(token in normalized_text for token in ("time", "temps", "bank", "banque")):
             return "time_bank_button"
-            
+
         if slot_key == "CALL":"""
 content = content.replace(slot_old, slot_new)
 
@@ -74,7 +74,7 @@ loop_old = r"""                    detector_started_at = time.monotonic\(\)
 
 loop_new = """                    detector_started_at = time.monotonic()
                     state = await self._process_frame(frame)
-                    
+
                     # --- INTERCEPTION JIT: TIME BANK ---
                     time_bank_btn = next((b for b in state.action_buttons if b.class_name == "time_bank_button"), None)
                     if time_bank_btn:
@@ -83,7 +83,7 @@ loop_new = """                    detector_started_at = time.monotonic()
                         await asyncio.sleep(0.5)
                         continue
                     # ------------------------------------
-                    
+
                     detector_ms = (time.monotonic() - detector_started_at) * 1000.0
                     self._set_loop_stage("convert_state", publish=True)"""
 content = re.sub(loop_old, loop_new, content)

@@ -16,7 +16,8 @@
 
 import collections
 import dataclasses
-from typing import Any, Callable, Sequence
+from collections.abc import Callable, Sequence
+from typing import Any
 
 import numpy as np
 
@@ -252,7 +253,7 @@ class TimesFM_2p5:
         continue
       for covariate_name, covariate_values in covariates.items():
         for input_len, train_len, covariate_value in zip(
-          input_lens, train_lens, covariate_values
+          input_lens, train_lens, covariate_values, strict=False
         ):
           train_covariates[covariate_name].append(
             covariate_value[(input_len - train_len) : input_len]
@@ -269,7 +270,7 @@ class TimesFM_2p5:
           np.array(input_ts)[-train_len:]
           - point_output[: -self.forecast_config.max_horizon][-train_len:]
         )
-        for input_ts, point_output, train_len in zip(inputs, point_outputs, train_lens)
+        for input_ts, point_output, train_len in zip(inputs, point_outputs, train_lens, strict=False)
       ]
       per_instance_stats = None
       if normalize_xreg_target_per_input:
@@ -298,19 +299,19 @@ class TimesFM_2p5:
       xregs = np.array(xregs)
       new_point_outputs = [
         (point_output[-self.forecast_config.max_horizon :][:test_len] + xreg)
-        for point_output, test_len, xreg in zip(point_outputs, test_lens, xregs)
+        for point_output, test_len, xreg in zip(point_outputs, test_lens, xregs, strict=False)
       ]
       new_quantile_outputs = [
         (
           quantile_output[-self.forecast_config.max_horizon :][:test_len]
           + xreg[..., None]
         )
-        for quantile_output, test_len, xreg in zip(quantile_outputs, test_lens, xregs)
+        for quantile_output, test_len, xreg in zip(quantile_outputs, test_lens, xregs, strict=False)
       ]
     else:
       targets = [
         np.array(input_ts)[-train_len:]
-        for input_ts, train_len in zip(inputs, train_lens)
+        for input_ts, train_len in zip(inputs, train_lens, strict=False)
       ]
       per_instance_stats = None
       if normalize_xreg_target_per_input:
@@ -338,19 +339,19 @@ class TimesFM_2p5:
         horizon=self.forecast_config.max_horizon,
         inputs=[
           target - xreg_on_context
-          for target, xreg_on_context in zip(targets, xregs_on_context)
+          for target, xreg_on_context in zip(targets, xregs_on_context, strict=False)
         ],
       )
       new_point_outputs = [
         (point_output[-self.forecast_config.max_horizon :][:test_len] + xreg)
-        for point_output, test_len, xreg in zip(point_outputs, test_lens, xregs)
+        for point_output, test_len, xreg in zip(point_outputs, test_lens, xregs, strict=False)
       ]
       new_quantile_outputs = [
         (
           quantile_output[-self.forecast_config.max_horizon :][:test_len]
           + xreg[..., None]
         )
-        for quantile_output, test_len, xreg in zip(quantile_outputs, test_lens, xregs)
+        for quantile_output, test_len, xreg in zip(quantile_outputs, test_lens, xregs, strict=False)
       ]
       if normalize_xreg_target_per_input:
         new_point_outputs = xreg_lib.renormalize(new_point_outputs, per_instance_stats)

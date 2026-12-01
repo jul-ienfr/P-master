@@ -1,12 +1,11 @@
 ﻿import asyncio
+import ctypes
 import logging
 import random
+
 import win32api
 import win32con
 import win32gui
-import math
-import ctypes
-from typing import List, Optional, Tuple
 
 from src.bot.sanity_checker import ActionIntent
 
@@ -25,14 +24,14 @@ except Exception as e:
     logger.warning(f"Impossible de d├®finir le DPI Awareness: {e}")
 
 
-def _parse_window_title_keywords(raw_value: str) -> List[str]:
+def _parse_window_title_keywords(raw_value: str) -> list[str]:
     tokens = str(raw_value or "").replace(",", "|").replace(";", "|").split("|")
     return [token.strip() for token in tokens if token and token.strip()]
 
 class ActionController:
     """
     Contr├┤leur d'actions con├ºu pour fonctionner DEPUIS l'h├┤te vers une Machine Virtuelle (VM)
-    ou DANS une VM. Il simule des mouvements de souris humains (courbes de B├®zier) pour 
+    ou DANS une VM. Il simule des mouvements de souris humains (courbes de B├®zier) pour
     d├®jouer l'analyse heuristique des anti-cheats.
     """
     def __init__(self, window_title_keywords: str = "VirtualBox"):
@@ -41,8 +40,8 @@ class ActionController:
         self.window_title = ""
         self._find_window()
 
-    def _candidate_windows(self) -> List[Tuple[int, str, Tuple[int, int, int, int]]]:
-        candidates: List[Tuple[int, str, Tuple[int, int, int, int]]] = []
+    def _candidate_windows(self) -> list[tuple[int, str, tuple[int, int, int, int]]]:
+        candidates: list[tuple[int, str, tuple[int, int, int, int]]] = []
 
         def enum_windows_callback(hwnd, context):
             if not win32gui.IsWindowVisible(hwnd):
@@ -62,7 +61,7 @@ class ActionController:
         return candidates
 
     @staticmethod
-    def _score_window_title(title: str, keywords: List[str]) -> int:
+    def _score_window_title(title: str, keywords: list[str]) -> int:
         normalized_title = title.lower()
         score = sum(3 for keyword in keywords if keyword.lower() in normalized_title)
         if "lobby" in normalized_title:
@@ -71,8 +70,8 @@ class ActionController:
 
     def _select_best_window(
         self,
-        keywords: List[str],
-    ) -> Optional[Tuple[int, str, Tuple[int, int, int, int]]]:
+        keywords: list[str],
+    ) -> tuple[int, str, tuple[int, int, int, int]] | None:
         if not keywords:
             return None
 
@@ -120,7 +119,7 @@ class ActionController:
         self._find_window()
         return self.hwnd
 
-    def get_window_rect(self, refresh: bool = False) -> Optional[Tuple[int, int, int, int]]:
+    def get_window_rect(self, refresh: bool = False) -> tuple[int, int, int, int] | None:
         if refresh or not self.hwnd:
             self._find_window()
         if not self.hwnd:
@@ -132,7 +131,7 @@ class ActionController:
             self.window_title = ""
             return None
 
-    def get_client_rect(self, refresh: bool = False) -> Optional[Tuple[int, int, int, int]]:
+    def get_client_rect(self, refresh: bool = False) -> tuple[int, int, int, int] | None:
         if refresh or not self.hwnd:
             self._find_window()
         if not self.hwnd:
@@ -146,7 +145,7 @@ class ActionController:
             self.window_title = ""
             return None
 
-    def _get_client_origin(self) -> Optional[Tuple[int, int]]:
+    def _get_client_origin(self) -> tuple[int, int] | None:
         if not self.hwnd:
             return None
         try:
@@ -155,7 +154,7 @@ class ActionController:
             return None
 
     @staticmethod
-    def _get_foreground_window() -> Optional[int]:
+    def _get_foreground_window() -> int | None:
         try:
             hwnd = int(win32gui.GetForegroundWindow())
         except Exception:
@@ -168,7 +167,7 @@ class ActionController:
 
         target_hwnd = int(self.hwnd)
         foreground_before = self._get_foreground_window()
-        attached_threads: List[int] = []
+        attached_threads: list[int] = []
         user32 = getattr(getattr(ctypes, "windll", None), "user32", None)
         kernel32 = getattr(getattr(ctypes, "windll", None), "kernel32", None)
         current_thread_id = 0
@@ -279,9 +278,10 @@ class ActionController:
         G├®n├¿re un mouvement de souris fluide entre deux points (approximation B├®zier/Ease-out)
         au lieu d'une t├®l├®portation robotique. Asynchrone pour ne pas bloquer l'event loop.
         """
-        steps = int(duration * 60) # 60 Hz
-        if steps == 0: steps = 1
-        
+        steps = int(duration * 60)  # 60 Hz
+        if steps == 0:
+            steps = 1
+
         # Ajout d'un l├®ger over-shoot al├®atoire pour simuler l'imperfection humaine
         control_x = (start_x + target_x) / 2 + random.randint(-50, 50)
         control_y = (start_y + target_y) / 2 + random.randint(-50, 50)
@@ -291,7 +291,7 @@ class ActionController:
             # Formule de B├®zier quadratique
             x = int((1 - t)**2 * start_x + 2 * (1 - t) * t * control_x + t**2 * target_x)
             y = int((1 - t)**2 * start_y + 2 * (1 - t) * t * control_y + t**2 * target_y)
-            
+
             # D├®placer physiquement la souris
             win32api.SetCursorPos((x, y))
             await asyncio.sleep(duration / steps)
@@ -301,7 +301,7 @@ class ActionController:
         Effectue un clic PHYSIQUE (Hardware simulation) aux coordonn├®es absolues de l'├®cran.
         Recommand├® si le bot tourne sur l'h├┤te et cible la fen├¬tre de la VM.
         """
-        # Si on vise une fen├¬tre sp├®cifique (VM), on d├®cale les coordonn├®es relatives 
+        # Si on vise une fen├¬tre sp├®cifique (VM), on d├®cale les coordonn├®es relatives
         # par rapport au coin de la fen├¬tre de la VM.
         if self.hwnd:
             client_origin = self._get_client_origin()
@@ -329,10 +329,10 @@ class ActionController:
             self.hwnd,
             self.window_title,
         )
-            
+
         # Obtenir la position actuelle pour d├®marrer le mouvement
         current_x, current_y = win32api.GetCursorPos()
-        
+
         # Mouvement humain
         await self._human_mouse_move(current_x, current_y, target_x, target_y, duration=random.uniform(MIN_MOVE_DURATION_S, MAX_MOVE_DURATION_S))
 
@@ -343,13 +343,13 @@ class ActionController:
         win32api.mouse_event(win32con.MOUSEEVENTF_LEFTDOWN, target_x, target_y, 0, 0)
         await asyncio.sleep(random.uniform(0.02, 0.05)) # Dur├®e de la pression du clic
         win32api.mouse_event(win32con.MOUSEEVENTF_LEFTUP, target_x, target_y, 0, 0)
-        
+
         if double_click:
             await asyncio.sleep(random.uniform(0.03, 0.06))
             win32api.mouse_event(win32con.MOUSEEVENTF_LEFTDOWN, target_x, target_y, 0, 0)
             await asyncio.sleep(random.uniform(0.02, 0.05))
             win32api.mouse_event(win32con.MOUSEEVENTF_LEFTUP, target_x, target_y, 0, 0)
-            
+
         logger.debug(f"Clic physique g├®n├®r├® en ({target_x}, {target_y})")
         return True
 
@@ -378,12 +378,12 @@ class ActionController:
             action_intent.bet_size,
             sorted(key for key, value in (coords_mapping or {}).items() if value),
         )
-        
+
         # D├®lai de r├®flexion humain avant de jouer (tr├¿s important pour les anti-cheats)
         think_time = random.uniform(MIN_THINK_TIME_S, MAX_THINK_TIME_S)
         logger.info(f"Bot en r├®flexion ({think_time:.2f}s)...")
         await asyncio.sleep(think_time)
-        
+
         if action_name == "FOLD":
             coords = coords_mapping.get("FOLD")
             if coords:
@@ -395,7 +395,7 @@ class ActionController:
                 return {"ok": False, "action": "FOLD", "reason": "fold_click_failed", "target": tuple(coords)}
             logger.warning("CLICK_RESULT | action=FOLD status=skipped reason=missing_fold_coords")
             return {"ok": False, "action": "FOLD", "reason": "missing_fold_coords"}
-                
+
         elif action_name == "CALL" or action_name == "CHECK":
             coords = coords_mapping.get("CALL")
             if coords:
@@ -407,7 +407,7 @@ class ActionController:
                 return {"ok": False, "action": action_name, "reason": "call_click_failed", "target": tuple(coords)}
             logger.warning("CLICK_RESULT | action=%s status=skipped reason=missing_call_coords", action_name)
             return {"ok": False, "action": action_name, "reason": "missing_call_coords"}
-                
+
         elif action_name == "ALL_IN" or "RAISE" in action_name or "BET" in action_name:
             text_box_coords = coords_mapping.get("BET_BOX")
             if text_box_coords:
@@ -415,10 +415,10 @@ class ActionController:
                 if not clicked:
                     logger.error("CLICK_RESULT | action=%s status=failed reason=bet_box_click_failed", action_name)
                     return {"ok": False, "action": action_name, "reason": "bet_box_click_failed"}
-                
+
                 amount_to_bet = str(action_intent.bet_size if action_intent.bet_size is not None else 5.50)
                 await self.send_text(amount_to_bet)
-                
+
                 bet_btn_coords = coords_mapping.get("BET_BTN")
                 if bet_btn_coords:
                     await asyncio.sleep(random.uniform(0.08, 0.16))

@@ -1,6 +1,5 @@
-﻿import sys
-
-with open('src/vision/detector.py', 'r', encoding='utf-8') as f:
+﻿
+with open('src/vision/detector.py', encoding='utf-8') as f:
     content = f.read()
 
 old_code = '''        yolo_state = self._run_yolo_detection(frame, conf_threshold)

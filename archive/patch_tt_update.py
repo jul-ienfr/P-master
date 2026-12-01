@@ -1,6 +1,6 @@
 import re
 
-with open('src/bot/table_tracker.py', 'r', encoding='utf-8') as f:
+with open('src/bot/table_tracker.py', encoding='utf-8') as f:
     content = f.read()
 
 
@@ -12,7 +12,7 @@ content = re.sub(
 )
 
 # POT CATCHUP: Insert catch-up logic right after verified_pot = ...
-# Search for the block starting with: verified_pot = self.sanity.validate_pot_evolution... 
+# Search for the block starting with: verified_pot = self.sanity.validate_pot_evolution...
 
 pot_catchup_code = """
         # --- POT CATCH-UP MECHANISM (RELIABILITY UPDATE) ---

@@ -1,6 +1,6 @@
 import re
 
-with open("c:/Users/julie/Desktop/Poker-master/src/bot/sanity_checker.py", "r") as f:
+with open("c:/Users/julie/Desktop/Poker-master/src/bot/sanity_checker.py") as f:
     content = f.read()
 
 # 1. Fix validate_pot_evolution
