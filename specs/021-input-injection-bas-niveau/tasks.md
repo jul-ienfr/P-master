@@ -76,7 +76,7 @@
 - [x] T045 `docs/input-injection.md` : installation, calibration, arrêt d'urgence, diagnostic, retour arrière.
 - [x] T046 `config.example.json` : `bot.input.*` documenté. `config.json` local inchangé (défaut `win32`), donc aucune synchronisation nécessaire.
 - [x] T047 `docs/PLANS_REGISTRY.md` : spec 021 inscrite en « Partiel » avec sa preuve et ce qui reste ; le codec n'est pas passé en Rust (aucune ligne).
-- [x] T048 Commit et push ; CI verte (suite `hil` exclue par défaut).
+- [x] T048 Commit et push ; CI verte (suite `hil` exclue par défaut). *vérifiée sur `b6eac70` : Python CI, Rust et Refonte V2 vertes ; 6 commits poussés.*
 
 ## Critère de fin
 
@@ -85,4 +85,4 @@
 - [x] Un seul chemin d'injection actif par configuration, fail-closed, sans fallback.
 - [x] `pytest -m "not hil"` vert sans matériel ; `hil` requiert la carte.
 - [x] Docs et `config.example.json` décrivent l'état réel.
-- [ ] CI verte sur le commit poussé.
+- [x] CI verte sur le commit poussé. *Python CI, Rust et Refonte V2 vertes sur `b6eac70`.*
