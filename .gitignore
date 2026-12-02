@@ -40,6 +40,16 @@ __pycache__/
 /models/*.engine
 /models/cache/
 
+# Artefacts d'entraînement et de sortie jetables (régénérés par les scripts).
+# Les fichiers restent sur le disque ; seul le suivi git est retiré. `models/preflop`
+# est conservé : le runtime le lit au démarrage (config `preflop.solutions_path`).
+/runs/
+/dataset/*dry_run*
+/dataset/runtime_observation
+/models/yolo26n.pt
+/models/pokerstars_6max_yolo.onnx
+/models/backup_before_zones_dry_run_*/
+
 # Phase 0 — secrets & runtime artefacts (ne jamais committer)
 config.local.json
 .env

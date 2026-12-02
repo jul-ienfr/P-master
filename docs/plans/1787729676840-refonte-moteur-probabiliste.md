@@ -74,7 +74,7 @@ Le noyau est un solveur **DCFR** complet et solide (`src/solver.rs:11-105`, node
 ## Risques & mitigations
 
 - **Perf multiway** : explosion mémoire (mains^N). Mitigé par caps + fallback HU (phase 3, étape 14).
-- **Régression clics live** : chaque phase validée en shadow mode (`doc/SHADOW_MODE_PROCEDURE.md`) avant activation ; gates sanity inchangées.
+- **Régression clics live** : chaque phase validée en shadow mode (`archive/doc/SHADOW_MODE_PROCEDURE.md`) avant activation ; gates sanity inchangées.
 - **Timebank** : budgets temps stricts conservés (1s solve), cache disque preflop pour le mode défaut.
 - **Compat Python 3.11 / wheelhouse** : recompiler `postflop_solver_py` (maturin) après chaque changement Rust.
 
