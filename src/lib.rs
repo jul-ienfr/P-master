@@ -79,6 +79,7 @@ mod range;
 pub mod range_update;
 mod sliceop;
 mod solver;
+pub mod state_validation;
 mod utility;
 mod v2_api;
 
@@ -126,5 +127,11 @@ pub use range_update::{
     classify_action, combo_strength, expand_range_items, update_range, RangeUpdateConfig,
 };
 pub use solver::*;
+pub use state_validation::{
+    evaluate_action_gate, is_possible_board_reset, is_possible_new_hand_pot,
+    is_same_hand_board_transition, is_suspect_stack_drop, required_coordinates_for_action,
+    requires_multiframe_street_confirmation, validate_board_cards, validate_state, GateInput,
+    GATE_BLOCKING_CODES,
+};
 pub use utility::*;
 pub use v2_api::*;

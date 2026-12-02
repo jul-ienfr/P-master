@@ -16,6 +16,17 @@ use postflop_solver::{
     RangeUpdateConfig, RiskBand, SessionLimits, SessionVerdict, SolveActionV2, SolveRequest,
     SolveRequestV2, SolveResponse, SolveResponseV2, StopReason, TreePresetId, WinnerTypeDetail,
 };
+use postflop_solver::{
+    evaluate_action_gate as evaluate_action_gate_native,
+    is_possible_board_reset as is_possible_board_reset_native,
+    is_possible_new_hand_pot as is_possible_new_hand_pot_native,
+    is_same_hand_board_transition as is_same_hand_board_transition_native,
+    is_suspect_stack_drop as is_suspect_stack_drop_native,
+    required_coordinates_for_action as required_coordinates_for_action_native,
+    requires_multiframe_street_confirmation as requires_multiframe_street_confirmation_native,
+    validate_board_cards as validate_board_cards_native, validate_state as validate_state_native,
+    GateInput,
+};
 use pyo3::exceptions::{PyRuntimeError, PyValueError};
 use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyList};
@@ -910,6 +921,134 @@ fn strategy_select_action(
     Ok((selection.action, selection.source.to_string()))
 }
 
+/// Porte d'action : renvoie les codes de motif, dans l'ordre (spec 020).
+#[pyfunction]
+#[pyo3(signature = (action, bet_size, hero_cards_count, board, pot, street, legal_actions, in_hand, state_confidence, max_pot_allowed, present_coords))]
+#[allow(clippy::too_many_arguments)]
+fn strategy_action_gate(
+    action: &str,
+    bet_size: Option<f64>,
+    hero_cards_count: usize,
+    board: Vec<String>,
+    pot: Option<f64>,
+    street: &str,
+    legal_actions: Vec<String>,
+    in_hand: bool,
+    state_confidence: f64,
+    max_pot_allowed: f64,
+    present_coords: Vec<String>,
+) -> PyResult<Vec<String>> {
+    Ok(evaluate_action_gate_native(&GateInput {
+        action,
+        bet_size,
+        hero_cards_count,
+        board: &board,
+        pot,
+        street,
+        legal_actions: &legal_actions,
+        in_hand,
+        state_confidence,
+        max_pot_allowed,
+        present_coords: &present_coords,
+    }))
+}
+
+/// Classification d'un état canonique : `[label, motif, motif, ...]` (spec 020).
+#[pyfunction]
+#[pyo3(signature = (board_len, street, hero_cards_count, pot, legal_action_count, action_buttons_count, state_confidence))]
+#[allow(clippy::too_many_arguments)]
+fn strategy_validate_state(
+    board_len: usize,
+    street: &str,
+    hero_cards_count: usize,
+    pot: f64,
+    legal_action_count: usize,
+    action_buttons_count: usize,
+    state_confidence: f64,
+) -> PyResult<Vec<String>> {
+    let (label, reasons) = validate_state_native(
+        board_len,
+        street,
+        hero_cards_count,
+        pot,
+        legal_action_count,
+        action_buttons_count,
+        state_confidence,
+    );
+    let mut out = vec![label];
+    out.extend(reasons);
+    Ok(out)
+}
+
+/// `.pot` chute sous 5 au changement de main (spec 020).
+#[pyfunction]
+fn strategy_is_possible_new_hand_pot(old_pot: f64, new_ocr_pot: f64) -> PyResult<bool> {
+    Ok(is_possible_new_hand_pot_native(old_pot, new_ocr_pot))
+}
+
+/// Le board a raccourci : réinitialisation possible (spec 020).
+#[pyfunction]
+fn strategy_is_possible_board_reset(
+    old_board: Vec<String>,
+    new_board: Vec<String>,
+) -> PyResult<bool> {
+    Ok(is_possible_board_reset_native(&old_board, &new_board))
+}
+
+/// Les deux boards ne diffèrent que d'une carte (spec 020).
+#[pyfunction]
+fn strategy_is_same_hand_board_transition(
+    old_board: Vec<String>,
+    new_board: Vec<String>,
+) -> PyResult<bool> {
+    Ok(is_same_hand_board_transition_native(&old_board, &new_board))
+}
+
+/// Promotion de rue exigeant une confirmation multi-frame (spec 020).
+#[pyfunction]
+fn strategy_requires_multiframe_confirm(
+    current_street: &str,
+    candidate_street: &str,
+    current_board: Vec<String>,
+    new_board: Vec<String>,
+) -> PyResult<bool> {
+    Ok(requires_multiframe_street_confirmation_native(
+        current_street,
+        candidate_street,
+        &current_board,
+        &new_board,
+    ))
+}
+
+/// Chute de stack assez grande pour exiger une seconde frame (spec 020).
+#[pyfunction]
+fn strategy_is_suspect_stack_drop(
+    current_stack: f64,
+    clean_stack: f64,
+    pot: f64,
+) -> PyResult<bool> {
+    Ok(is_suspect_stack_drop_native(
+        current_stack,
+        clean_stack,
+        pot,
+    ))
+}
+
+/// Filtre les cartes fantômes selon la rue (spec 020).
+#[pyfunction]
+fn strategy_validate_board_cards(stage: &str, cards: Vec<String>) -> PyResult<Vec<String>> {
+    Ok(validate_board_cards_native(stage, &cards))
+}
+
+/// Coordonnées requises par action (spec 020).
+#[pyfunction]
+fn strategy_required_coordinates(action_name: &str) -> PyResult<Vec<String>> {
+    Ok(required_coordinates_for_action_native(action_name)
+        .into_iter()
+        .map(str::to_string)
+        .collect())
+}
+
 #[pymodule]
 fn postflop_solver_py(_py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(solve_spot, m)?)?;
@@ -931,5 +1070,14 @@ fn postflop_solver_py(_py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> 
     m.add_function(wrap_pyfunction!(strategy_update_range, m)?)?;
     m.add_function(wrap_pyfunction!(strategy_normalize_action, m)?)?;
     m.add_function(wrap_pyfunction!(strategy_select_action, m)?)?;
+    m.add_function(wrap_pyfunction!(strategy_action_gate, m)?)?;
+    m.add_function(wrap_pyfunction!(strategy_validate_state, m)?)?;
+    m.add_function(wrap_pyfunction!(strategy_is_possible_new_hand_pot, m)?)?;
+    m.add_function(wrap_pyfunction!(strategy_is_possible_board_reset, m)?)?;
+    m.add_function(wrap_pyfunction!(strategy_is_same_hand_board_transition, m)?)?;
+    m.add_function(wrap_pyfunction!(strategy_requires_multiframe_confirm, m)?)?;
+    m.add_function(wrap_pyfunction!(strategy_is_suspect_stack_drop, m)?)?;
+    m.add_function(wrap_pyfunction!(strategy_validate_board_cards, m)?)?;
+    m.add_function(wrap_pyfunction!(strategy_required_coordinates, m)?)?;
     Ok(())
 }

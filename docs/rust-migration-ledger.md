@@ -20,6 +20,7 @@ sur rejeux → suppression de l'ancien chemin.
 | Arbre et abstraction de mises | `src/action_tree.rs`, `src/bet_size.rs` | Production | |
 | Rake dans l'arbre | `src/gto_api.rs`, `src/tree.rs` | Production | C20 |
 | MES / exploitabilité | `src/utility.rs` | Production | |
+| Validation d'état et porte d'action | `src/state_validation.rs` | Production | Spec `020` — `evaluate_action_gate`, `PokerStateValidator.validate` et sept règles pures du `SanityChecker`. Le Rust renvoie des **codes de motif** ; le Python garde les messages, les contextes, le journal et le callback. Parité prouvée sur 1 193 cas (`tests/fixtures/state_parity_corpus.json`), falsification rejouée (seuil 0,45 → 0,46 → 2 échecs nommés) |
 | Resserrement des ranges | `src/range_update.rs` | Production | Spec `019` — combo_strength, classification d'action, resserrement par rue. Parité prouvée sur 1 868 cas (`tests/fixtures/strategy_parity_corpus.json`) ; repli Python conservé et identique, falsifié (modifier un coefficient fait échouer le test) |
 | Politique d'action | `src/action_policy.rs` | Production | Spec `019` — normalisation solveur (protection all-in) et sélection GTO/exploitation EV. Parité prouvée sur 108 normalisations + 1 560 sélections ; l'override RL reste en Python (dépend de l'état du `DecisionMaker`) |
 | API V2 et bindings | `src/v2_api.rs`, `python_bindings/` | Production | |
@@ -28,7 +29,8 @@ sur rejeux → suppression de l'ancien chemin.
 
 | Composant | Langage actuel | Cible | Priorité | Spec | Critère de sortie |
 |---|---|---|---|---|---|
-| État canonique et validateurs | Python dispersé | Rust | P1 | `020` (à écrire) | Un seul `CanonicalState`, tests de propriété. **Non portable en l'état** : la logique est entremêlée à la machine à états et aux E/S du tracker (2 258 lignes) ; exige une refonte des frontières avant tout portage |
+| Assemblage d'état et machine à états | `state_resolver.py`, `table_tracker.py` | **Reste en Python** | — | — | Assemblages et machine à états avec lissage et E/S : pas un calcul. La **décision** de validation est en Rust (`state_validation.rs`) |
+| Réconciliation de pot et quarantaine de stack | `validate_pot_evolution`, `validate_stack_read` | **Reste en Python** | — | — | Portent un état mutable (`_pot_discrepancy_count`, `_stack_ocr_quarantine_until`) et une horloge ; les porter exige de descendre cet état en Rust, autre chantier |
 | Journal de décision structuré | Python | Rust | P1 | `008` | Schéma versionné, corrélation `spot_id` — *schéma versionné et registre de versions livrés côté Python le 20/11/2026 (spec `008`) : bloc `versions` par décision, `KNOWN_SCHEMA_VERSIONS` rend un journal antérieur lisible, `stages_ms` par étage. Le portage Rust n'est pas engagé : la valeur attendue (schéma stable, journal lisible dans le temps) est acquise sans lui.* |
 | Post-traitement vision | Python | Rust | P2 | `005`, `007`, `010` | Fusion OCR et machine à états testées ; le format de montants par site est déclaré une seule fois (adaptateur) ; le choix des moteurs est une politique par site (un principal + un fallback), pas un calcul |
 | Encodage/validation d'actions plateforme | Python | Rust | P2 | `005` | Contrat par site livré (`site_adapter.py` + `action_limits.py`) ; portage Rust des limites non engagé |

@@ -5,6 +5,47 @@ from typing import Any
 
 logger = logging.getLogger("SanityChecker")
 
+try:  # spec 020 - la décision de sûreté vit en Rust ; repli Python conservé
+    import postflop_solver_py as _native_state
+
+    _NATIVE_STATE_AVAILABLE = hasattr(_native_state, "strategy_action_gate")
+except ImportError:  # pragma: no cover - dépend du build maturin
+    _native_state = None
+    _NATIVE_STATE_AVAILABLE = False
+
+
+def _native_state_validation_available() -> bool:
+    return _NATIVE_STATE_AVAILABLE and _native_state is not None
+
+
+def _coerce_optional_float(value: Any):
+    """Traduit une valeur non numérique en ``None`` (pot illisible)."""
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+_GATE_MESSAGES = {
+    "LOW_STATE_CONFIDENCE": "La confiance globale de l'etat live est trop faible.",
+    "NOT_IN_HAND": "Aucune main active n'est confirmée.",
+    "HERO_CARDS_UNCERTAIN": "Le bot ne confirme pas exactement deux cartes hero.",
+    "BOARD_UNCERTAIN": "Le board lu est incoherent pour une street valide.",
+    "STATE_INCOHERENT": "La street du tracker ne correspond pas au board observe.",
+    "POT_UNCERTAIN": "Le pot courant est absent ou hors bornes de securite.",
+    "MISSING_POSTFLOP_POT": "Board detecte sans pot fiable.",
+    "ILLEGAL_ACTION": "L'action demandee n'appartient pas aux actions autorisees.",
+    "BET_SIZE_MISSING": "Une action de mise exige un montant explicite.",
+    "MISSING_COORDINATES": "Les coordonnees d'execution live sont incompletes.",
+}
+
+_GATE_BLOCKING_CODES = {
+    "STATE_INCOHERENT",
+    "ILLEGAL_ACTION",
+    "MISSING_COORDINATES",
+    "NOT_IN_HAND",
+}
+
 
 @dataclass(frozen=True)
 class ActionIntent:
@@ -150,6 +191,20 @@ class SanityChecker:
         self._stack_ocr_warning_last_at.pop(key, None)
 
     def is_possible_new_hand_pot(self, old_pot: float, new_ocr_pot: float) -> bool:
+        if _native_state_validation_available():
+            try:
+                return bool(
+                    _native_state.strategy_is_possible_new_hand_pot(
+                        _coerce_optional_float(old_pot) or 0.0,
+                        _coerce_optional_float(new_ocr_pot) or 0.0,
+                    )
+                )
+            except Exception as exc:  # pragma: no cover
+                logger.warning("Natif is_possible_new_hand_pot indisponible : %s", exc)
+        return self._is_possible_new_hand_pot_python(old_pot, new_ocr_pot)
+
+    def _is_possible_new_hand_pot_python(self, old_pot: float, new_ocr_pot: float) -> bool:
+        """Repli Python — sémantique identique au module Rust."""
         try:
             old_pot = float(old_pot or 0.0)
         except (TypeError, ValueError):
@@ -167,9 +222,39 @@ class SanityChecker:
         return new_ocr_pot <= 5.0
 
     def is_possible_board_reset(self, old_board: list[str], new_board: list[str]) -> bool:
+        if _native_state_validation_available():
+            try:
+                return bool(
+                    _native_state.strategy_is_possible_board_reset(
+                        [str(c) for c in (old_board or [])],
+                        [str(c) for c in (new_board or [])],
+                    )
+                )
+            except Exception as exc:  # pragma: no cover
+                logger.warning("Natif is_possible_board_reset indisponible : %s", exc)
+        return self._is_possible_board_reset_python(old_board, new_board)
+
+    def _is_possible_board_reset_python(self, old_board: list[str], new_board: list[str]) -> bool:
+        """Repli Python — sémantique identique au module Rust."""
         return len(old_board or []) > 0 and len(new_board or []) < len(old_board or [])
 
     def is_same_hand_board_transition(self, old_board: list[str], new_board: list[str]) -> bool:
+        if _native_state_validation_available():
+            try:
+                return bool(
+                    _native_state.strategy_is_same_hand_board_transition(
+                        [str(c) for c in (old_board or [])],
+                        [str(c) for c in (new_board or [])],
+                    )
+                )
+            except Exception as exc:  # pragma: no cover
+                logger.warning("Natif is_same_hand_board_transition indisponible : %s", exc)
+        return self._is_same_hand_board_transition_python(old_board, new_board)
+
+    def _is_same_hand_board_transition_python(
+        self, old_board: list[str], new_board: list[str]
+    ) -> bool:
+        """Repli Python — sémantique identique au module Rust."""
         old_board = list(old_board or [])
         new_board = list(new_board or [])
 
@@ -188,6 +273,34 @@ class SanityChecker:
         current_board: list[str],
         new_board: list[str],
     ) -> bool:
+        current_street = str(current_street or "IDLE")
+        current_board = list(current_board or [])
+        new_board = list(new_board or [])
+
+        if _native_state_validation_available():
+            try:
+                return bool(
+                    _native_state.strategy_requires_multiframe_confirm(
+                        current_street,
+                        str(candidate_street),
+                        [str(c) for c in current_board],
+                        [str(c) for c in new_board],
+                    )
+                )
+            except Exception as exc:  # pragma: no cover
+                logger.warning("Natif requires_multiframe indisponible : %s", exc)
+        return self._requires_multiframe_python(
+            current_street, candidate_street, current_board, new_board
+        )
+
+    def _requires_multiframe_python(
+        self,
+        current_street: str,
+        candidate_street: str,
+        current_board: list[str],
+        new_board: list[str],
+    ) -> bool:
+        """Repli Python — sémantique identique au module Rust."""
         expected_board_size = {"FLOP": 3, "TURN": 4, "RIVER": 5}
         current_street = str(current_street or "IDLE")
         candidate_street = str(candidate_street or current_street)
@@ -212,168 +325,49 @@ class SanityChecker:
         coords_mapping: dict[str, Any] | None,
         on_failure=None,
     ) -> GateResult:
-        reasons: list[GateReason] = []
+        """Décide si une action live peut partir (fail-closed).
+
+        La décision est calculée en Rust (spec 020) ; le Python garde les
+        messages, les contextes, le journal et le callback.
+        """
         tracker_state = tracker_state or {}
         coords_mapping = coords_mapping or {}
-
-        hero_cards = tracker_state.get("hero_cards") or []
-        board = tracker_state.get("board") or []
-        pot = tracker_state.get("pot", 0.0)
-        street = tracker_state.get("street", "IDLE")
-        legal_actions = [
-            str(action).upper() for action in (tracker_state.get("legal_actions") or [])
-        ]
-        in_hand = bool(tracker_state.get("in_hand", False))
         state_confidence = float(tracker_state.get("state_confidence", 0.0) or 0.0)
 
-        if state_confidence < 0.45:
-            reasons.append(
-                GateReason(
-                    code="LOW_STATE_CONFIDENCE",
-                    message="La confiance globale de l'etat live est trop faible.",
-                    context={"state_confidence": state_confidence},
-                )
-            )
-
-        if not in_hand:
-            reasons.append(
-                GateReason(
-                    code="NOT_IN_HAND",
-                    message="Aucune main active n'est confirmée.",
-                    context={"street": street},
-                )
-            )
-
-        if len(hero_cards) != 2:
-            reasons.append(
-                GateReason(
-                    code="HERO_CARDS_UNCERTAIN",
-                    message="Le bot ne confirme pas exactement deux cartes hero.",
-                    context={"hero_cards_count": len(hero_cards)},
-                )
-            )
-
-        if len(board) not in (0, 3, 4, 5):
-            reasons.append(
-                GateReason(
-                    code="BOARD_UNCERTAIN",
-                    message="Le board lu est incoherent pour une street valide.",
-                    context={"board_count": len(board), "board": board},
-                )
-            )
-
-        expected_street_by_board = {0: "PREFLOP", 3: "FLOP", 4: "TURN", 5: "RIVER"}
-        expected_street = expected_street_by_board.get(len(board))
-        if in_hand and expected_street and street not in (expected_street, "SHOWDOWN"):
-            reasons.append(
-                GateReason(
-                    code="STATE_INCOHERENT",
-                    message="La street du tracker ne correspond pas au board observe.",
-                    context={
-                        "street": street,
-                        "expected_street": expected_street,
-                        "board_count": len(board),
-                    },
-                )
-            )
-
-        try:
-            numeric_pot = float(pot)
-        except (TypeError, ValueError):
-            numeric_pot = -1.0
-
-        if numeric_pot < 0 or numeric_pot > self.max_pot_allowed:
-            reasons.append(
-                GateReason(
-                    code="POT_UNCERTAIN",
-                    message="Le pot courant est absent ou hors bornes de securite.",
-                    context={"pot": pot, "max_pot_allowed": self.max_pot_allowed},
-                )
-            )
-
-        if board and numeric_pot <= 0:
-            reasons.append(
-                GateReason(
-                    code="MISSING_POSTFLOP_POT",
-                    message="Board detecte sans pot fiable.",
-                    context={"board_count": len(board), "pot": pot},
-                )
-            )
-
-        if legal_actions:
-            base_actions = {
-                "RAISE_HALF": "RAISE",
-                "RAISE_POT": "RAISE",
-                "BET": "BET",
-                "ALL_IN": "ALL_IN",
-                "ALLIN": "ALL_IN",
-                "CALL": "CALL",
-                "CHECK": "CHECK",
-                "FOLD": "FOLD",
-                "RAISE": "RAISE",
-            }
-            action_name = str(action_intent.action or "").strip().upper()
-            # Variantes dimensionnées (ALLIN_75, BET_120, RAISE_2.5X, ...) ramenées
-            # à leur famille d'action avant le contrôle de légalité.
-            if action_name not in base_actions:
-                for family in ("ALL_IN", "ALLIN", "BET", "RAISE"):
-                    if action_name.startswith(family):
-                        action_name = "ALL_IN" if family in {"ALL_IN", "ALLIN"} else family
-                        break
-            action_base = base_actions.get(action_name, action_intent.action)
-            is_legal = (
-                any(action_base in legal for legal in legal_actions)
-                or action_intent.action in legal_actions
-            )
-            if not is_legal:
-                reasons.append(
-                    GateReason(
-                        code="ILLEGAL_ACTION",
-                        message="L'action demandee n'appartient pas aux actions autorisees.",
-                        context={"action": action_intent.action, "legal_actions": legal_actions},
+        codes = None
+        if _native_state_validation_available():
+            try:
+                codes = list(
+                    _native_state.strategy_action_gate(
+                        str(action_intent.action or ""),
+                        action_intent.bet_size,
+                        len(tracker_state.get("hero_cards") or []),
+                        [str(card) for card in (tracker_state.get("board") or [])],
+                        _coerce_optional_float(tracker_state.get("pot", 0.0)),
+                        str(tracker_state.get("street", "IDLE")),
+                        [
+                            str(action).upper()
+                            for action in (tracker_state.get("legal_actions") or [])
+                        ],
+                        bool(tracker_state.get("in_hand", False)),
+                        state_confidence,
+                        float(self.max_pot_allowed),
+                        [str(key) for key, value in coords_mapping.items() if value],
                     )
                 )
+            except Exception as exc:  # pragma: no cover - défense en profondeur
+                logger.warning("Porte d'action native indisponible, repli Python : %s", exc)
+                codes = None
+        if codes is None:
+            codes = self._gate_python(action_intent, tracker_state, coords_mapping)
 
-        aggressive_action = str(action_intent.action or "").strip().upper()
-        if aggressive_action.startswith("ALLIN") or aggressive_action.startswith("ALL_IN"):
-            aggressive_action = "ALL_IN"
-        elif aggressive_action.startswith("BET"):
-            aggressive_action = "BET"
-        elif aggressive_action.startswith("RAISE"):
-            aggressive_action = "RAISE"
-
-        if (
-            aggressive_action in {"BET", "RAISE", "RAISE_HALF", "RAISE_POT", "ALL_IN"}
-            and action_intent.bet_size is None
-        ):
-            reasons.append(
-                GateReason(
-                    code="BET_SIZE_MISSING",
-                    message="Une action de mise exige un montant explicite.",
-                    context={"action": action_intent.action},
-                )
-            )
-
-        required_coords = self._required_coordinates_for_action(action_intent.action)
-        missing_coords = [coord for coord in required_coords if not coords_mapping.get(coord)]
-        if missing_coords:
-            reasons.append(
-                GateReason(
-                    code="MISSING_COORDINATES",
-                    message="Les coordonnees d'execution live sont incompletes.",
-                    context={"action": action_intent.action, "missing": missing_coords},
-                )
-            )
+        reasons = self._build_gate_reasons(codes, action_intent, tracker_state, coords_mapping)
 
         if reasons:
             gate_result = GateResult(
                 allowed=False,
                 status="blocked"
-                if any(
-                    reason.code
-                    in {"STATE_INCOHERENT", "ILLEGAL_ACTION", "MISSING_COORDINATES", "NOT_IN_HAND"}
-                    for reason in reasons
-                )
+                if any(reason.code in _GATE_BLOCKING_CODES for reason in reasons)
                 else "uncertain",
                 reasons=reasons,
                 action_intent=action_intent,
@@ -399,7 +393,172 @@ class SanityChecker:
             confidence=state_confidence,
         )
 
+    def _gate_python(
+        self,
+        action_intent: ActionIntent,
+        tracker_state: dict[str, Any],
+        coords_mapping: dict[str, Any],
+    ) -> list:
+        """Repli Python de la porte — sémantique identique au module Rust."""
+        codes = []
+
+        hero_cards = tracker_state.get("hero_cards") or []
+        board = tracker_state.get("board") or []
+        pot = tracker_state.get("pot", 0.0)
+        street = tracker_state.get("street", "IDLE")
+        legal_actions = [
+            str(action).upper() for action in (tracker_state.get("legal_actions") or [])
+        ]
+        in_hand = bool(tracker_state.get("in_hand", False))
+        state_confidence = float(tracker_state.get("state_confidence", 0.0) or 0.0)
+
+        if state_confidence < 0.45:
+            codes.append("LOW_STATE_CONFIDENCE")
+
+        if not in_hand:
+            codes.append("NOT_IN_HAND")
+
+        if len(hero_cards) != 2:
+            codes.append("HERO_CARDS_UNCERTAIN")
+
+        if len(board) not in (0, 3, 4, 5):
+            codes.append("BOARD_UNCERTAIN")
+
+        expected_street_by_board = {0: "PREFLOP", 3: "FLOP", 4: "TURN", 5: "RIVER"}
+        expected_street = expected_street_by_board.get(len(board))
+        if in_hand and expected_street and street not in (expected_street, "SHOWDOWN"):
+            codes.append("STATE_INCOHERENT")
+
+        try:
+            numeric_pot = float(pot)
+        except (TypeError, ValueError):
+            numeric_pot = -1.0
+
+        if numeric_pot < 0 or numeric_pot > self.max_pot_allowed:
+            codes.append("POT_UNCERTAIN")
+
+        if board and numeric_pot <= 0:
+            codes.append("MISSING_POSTFLOP_POT")
+
+        if legal_actions:
+            base_actions = {
+                "RAISE_HALF": "RAISE",
+                "RAISE_POT": "RAISE",
+                "BET": "BET",
+                "ALL_IN": "ALL_IN",
+                "ALLIN": "ALL_IN",
+                "CALL": "CALL",
+                "CHECK": "CHECK",
+                "FOLD": "FOLD",
+                "RAISE": "RAISE",
+            }
+            action_name = str(action_intent.action or "").strip().upper()
+            if action_name not in base_actions:
+                for family in ("ALL_IN", "ALLIN", "BET", "RAISE"):
+                    if action_name.startswith(family):
+                        action_name = "ALL_IN" if family in {"ALL_IN", "ALLIN"} else family
+                        break
+            action_base = base_actions.get(action_name, action_intent.action)
+            is_legal = (
+                any(action_base in legal for legal in legal_actions)
+                or action_intent.action in legal_actions
+            )
+            if not is_legal:
+                codes.append("ILLEGAL_ACTION")
+
+        aggressive_action = str(action_intent.action or "").strip().upper()
+        if aggressive_action.startswith("ALLIN") or aggressive_action.startswith("ALL_IN"):
+            aggressive_action = "ALL_IN"
+        elif aggressive_action.startswith("BET"):
+            aggressive_action = "BET"
+        elif aggressive_action.startswith("RAISE"):
+            aggressive_action = "RAISE"
+
+        if (
+            aggressive_action in {"BET", "RAISE", "RAISE_HALF", "RAISE_POT", "ALL_IN"}
+            and action_intent.bet_size is None
+        ):
+            codes.append("BET_SIZE_MISSING")
+
+        required_coords = self._required_coordinates_for_action(action_intent.action)
+        missing_coords = [coord for coord in required_coords if not coords_mapping.get(coord)]
+        if missing_coords:
+            codes.append("MISSING_COORDINATES")
+
+        return codes
+
+    def _build_gate_reasons(
+        self,
+        codes,
+        action_intent: ActionIntent,
+        tracker_state: dict[str, Any],
+        coords_mapping: dict[str, Any],
+    ) -> list:
+        """Formate les motifs (messages et contextes) à partir des codes."""
+        hero_cards = tracker_state.get("hero_cards") or []
+        board = tracker_state.get("board") or []
+        pot = tracker_state.get("pot", 0.0)
+        street = tracker_state.get("street", "IDLE")
+        legal_actions = [
+            str(action).upper() for action in (tracker_state.get("legal_actions") or [])
+        ]
+
+        reasons = []
+        for code in codes:
+            if code == "LOW_STATE_CONFIDENCE":
+                context = {
+                    "state_confidence": float(tracker_state.get("state_confidence", 0.0) or 0.0)
+                }
+            elif code == "NOT_IN_HAND":
+                context = {"street": street}
+            elif code == "HERO_CARDS_UNCERTAIN":
+                context = {"hero_cards_count": len(hero_cards)}
+            elif code == "BOARD_UNCERTAIN":
+                context = {"board_count": len(board), "board": board}
+            elif code == "STATE_INCOHERENT":
+                expected_street = {0: "PREFLOP", 3: "FLOP", 4: "TURN", 5: "RIVER"}.get(len(board))
+                context = {
+                    "street": street,
+                    "expected_street": expected_street,
+                    "board_count": len(board),
+                }
+            elif code == "POT_UNCERTAIN":
+                context = {"pot": pot, "max_pot_allowed": self.max_pot_allowed}
+            elif code == "MISSING_POSTFLOP_POT":
+                context = {"board_count": len(board), "pot": pot}
+            elif code == "ILLEGAL_ACTION":
+                context = {"action": action_intent.action, "legal_actions": legal_actions}
+            elif code == "BET_SIZE_MISSING":
+                context = {"action": action_intent.action}
+            elif code == "MISSING_COORDINATES":
+                required_coords = self._required_coordinates_for_action(action_intent.action)
+                context = {
+                    "action": action_intent.action,
+                    "missing": [
+                        coord for coord in required_coords if not coords_mapping.get(coord)
+                    ],
+                }
+            else:
+                context = {}
+            reasons.append(
+                GateReason(
+                    code=code,
+                    message=_GATE_MESSAGES.get(code, code),
+                    context=context,
+                )
+            )
+        return reasons
+
     def _required_coordinates_for_action(self, action_name: str) -> list[str]:
+        if _native_state_validation_available():
+            try:
+                return list(_native_state.strategy_required_coordinates(str(action_name)))
+            except Exception as exc:  # pragma: no cover
+                logger.warning("Natif required_coordinates indisponible : %s", exc)
+        return self._required_coordinates_python(action_name)
+
+    def _required_coordinates_python(self, action_name: str) -> list[str]:
+        """Repli Python — sémantique identique au module Rust."""
         if action_name == "FOLD":
             return ["FOLD"]
         if action_name in {"CALL", "CHECK"}:
@@ -595,6 +754,21 @@ class SanityChecker:
         confirmation (i.e. seeing the same value on a second frame) before it
         is consumed as a bet.  Small / expected drops pass through immediately.
         """
+        if _native_state_validation_available():
+            try:
+                return bool(
+                    _native_state.strategy_is_suspect_stack_drop(
+                        float(current_stack), float(clean_stack), float(pot)
+                    )
+                )
+            except Exception as exc:  # pragma: no cover
+                logger.warning("Natif is_suspect_stack_drop indisponible : %s", exc)
+        return self._is_suspect_stack_drop_python(current_stack, clean_stack, pot)
+
+    def _is_suspect_stack_drop_python(
+        self, current_stack: float, clean_stack: float, pot: float
+    ) -> bool:
+        """Repli Python — sémantique identique au module Rust."""
         if current_stack <= 0.0 or clean_stack >= current_stack:
             return False
         amount_dropped = current_stack - clean_stack
@@ -608,6 +782,30 @@ class SanityChecker:
         """
         Filtre les cartes "fantômes" (erreurs YOLO ou animations) selon la street.
         """
+        result = None
+        if _native_state_validation_available():
+            try:
+                result = list(
+                    _native_state.strategy_validate_board_cards(
+                        str(current_stage), [str(c) for c in detected_cards]
+                    )
+                )
+            except Exception as exc:  # pragma: no cover
+                logger.warning("Natif validate_board_cards indisponible : %s", exc)
+                result = None
+        if result is None:
+            result = self._validate_board_cards_python(current_stage, detected_cards)
+        if len(result) != len(detected_cards) or (not result and detected_cards):
+            logger.debug(
+                "Frame instable (%s) : YOLO voit %d cartes, retenu %d.",
+                current_stage,
+                len(detected_cards),
+                len(result),
+            )
+        return result
+
+    def _validate_board_cards_python(self, current_stage: str, detected_cards: list) -> list:
+        """Repli Python — sémantique identique au module Rust."""
         num_cards = len(detected_cards)
 
         if current_stage in {"IDLE", "PREFLOP"} and num_cards not in (0, 3):

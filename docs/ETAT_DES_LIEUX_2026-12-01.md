@@ -39,6 +39,7 @@ Dernier commit poussé : `b33e9b6` — workflows Python CI, Rust, Refonte V2 ver
 | `016-bankroll-runtime-integration` | Livrée (01/12/2026) | `SessionManager` branché ; 74 tests des modules touchés | test dédié du déclencheur (T014) |
 | `017-ocr-hybrid-functional` | Livrée (01/12/2026) | fallback pot via `NumericReader`, reset pot par main, quarantaine stack consommée | tests dédiés (T009, T010) |
 | `019-strategy-core-to-rust` | Livrée (02/12/2026) | `src/range_update.rs`, `src/action_policy.rs`, 3 536 cas de parité (1 868 + 108 + 1 560), falsification rejouée | état canonique (spec `020` à écrire), vision, clé de cache |
+| `020-state-validators-to-rust` | Livrée (02/12/2026) | `src/state_validation.rs`, 1 193 cas de parité, falsification rejouée | réconciliation de pot et quarantaine de stack (état mutable) |
 
 Backlog sans spec écrite : `006` (profilage adaptatif), `007` (LLM coach), `009` (poker live caméras).
 

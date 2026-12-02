@@ -1,0 +1,7441 @@
+{
+ "gate": [
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": 0.0,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": 2.5,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CHECK",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CHECK",
+   "bet_size": 0.0,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CHECK",
+   "bet_size": 2.5,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "FOLD",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "MISSING_COORDINATES"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "FOLD",
+   "bet_size": 0.0,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "MISSING_COORDINATES"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "FOLD",
+   "bet_size": 2.5,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "MISSING_COORDINATES"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "BET",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION",
+    "BET_SIZE_MISSING",
+    "MISSING_COORDINATES"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "BET",
+   "bet_size": 0.0,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION",
+    "MISSING_COORDINATES"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "BET",
+   "bet_size": 2.5,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION",
+    "MISSING_COORDINATES"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "RAISE",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION",
+    "BET_SIZE_MISSING",
+    "MISSING_COORDINATES"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "RAISE",
+   "bet_size": 0.0,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION",
+    "MISSING_COORDINATES"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "RAISE",
+   "bet_size": 2.5,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION",
+    "MISSING_COORDINATES"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "ALLIN_50",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION",
+    "BET_SIZE_MISSING"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "ALLIN_50",
+   "bet_size": 0.0,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "ALLIN_50",
+   "bet_size": 2.5,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "RAISE_HALF",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION",
+    "BET_SIZE_MISSING",
+    "MISSING_COORDINATES"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "RAISE_HALF",
+   "bet_size": 0.0,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION",
+    "MISSING_COORDINATES"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "RAISE_HALF",
+   "bet_size": 2.5,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION",
+    "MISSING_COORDINATES"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "bet_75",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION",
+    "BET_SIZE_MISSING"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "bet_75",
+   "bet_size": 0.0,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "bet_75",
+   "bet_size": 2.5,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "",
+   "bet_size": 0.0,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "",
+   "bet_size": 2.5,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "HERO_CARDS_UNCERTAIN"
+   ],
+   "hero_cards": [],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "HERO_CARDS_UNCERTAIN"
+   ],
+   "hero_cards": [
+    "Ah"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [
+    "Ah",
+    "Kd",
+    "2c"
+   ],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "STATE_INCOHERENT"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [
+    "Ah",
+    "Kd",
+    "2c",
+    "7s"
+   ],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "STATE_INCOHERENT"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 0.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "POT_UNCERTAIN"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": -1.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "POT_UNCERTAIN"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 250000.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "POT_UNCERTAIN"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": null,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "STATE_INCOHERENT"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "FLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "STATE_INCOHERENT"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "TURN"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "STATE_INCOHERENT"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "IDLE"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CHECK",
+    "BET"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "FOLD",
+    "CALL",
+    "RAISE"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "ILLEGAL_ACTION"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "NOT_IN_HAND"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": false,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "LOW_STATE_CONFIDENCE"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.44,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.45,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [
+    "LOW_STATE_CONFIDENCE"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.0,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {},
+   "expected_codes": [
+    "MISSING_COORDINATES"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "BET_BOX": true,
+    "BET_BTN": true
+   },
+   "expected_codes": [
+    "MISSING_COORDINATES"
+   ],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action": "CALL",
+   "bet_size": null,
+   "board": [],
+   "coords": {
+    "CALL": true
+   },
+   "expected_codes": [],
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "in_hand": true,
+   "legal_actions": [
+    "CALL",
+    "FOLD"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  }
+ ],
+ "helpers": {
+  "board_cards": [
+   {
+    "cards": [],
+    "expected": [],
+    "stage": "IDLE"
+   },
+   {
+    "cards": [
+     "Ah"
+    ],
+    "expected": [],
+    "stage": "IDLE"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd"
+    ],
+    "expected": [],
+    "stage": "IDLE"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "expected": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "stage": "IDLE"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "expected": [],
+    "stage": "IDLE"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s",
+     "9d"
+    ],
+    "expected": [],
+    "stage": "IDLE"
+   },
+   {
+    "cards": [],
+    "expected": [],
+    "stage": "PREFLOP"
+   },
+   {
+    "cards": [
+     "Ah"
+    ],
+    "expected": [],
+    "stage": "PREFLOP"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd"
+    ],
+    "expected": [],
+    "stage": "PREFLOP"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "expected": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "stage": "PREFLOP"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "expected": [],
+    "stage": "PREFLOP"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s",
+     "9d"
+    ],
+    "expected": [],
+    "stage": "PREFLOP"
+   },
+   {
+    "cards": [],
+    "expected": [],
+    "stage": "FLOP"
+   },
+   {
+    "cards": [
+     "Ah"
+    ],
+    "expected": [
+     "Ah"
+    ],
+    "stage": "FLOP"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd"
+    ],
+    "expected": [
+     "Ah",
+     "Kd"
+    ],
+    "stage": "FLOP"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "expected": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "stage": "FLOP"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "expected": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "stage": "FLOP"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s",
+     "9d"
+    ],
+    "expected": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "stage": "FLOP"
+   },
+   {
+    "cards": [],
+    "expected": [],
+    "stage": "TURN"
+   },
+   {
+    "cards": [
+     "Ah"
+    ],
+    "expected": [
+     "Ah"
+    ],
+    "stage": "TURN"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd"
+    ],
+    "expected": [
+     "Ah",
+     "Kd"
+    ],
+    "stage": "TURN"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "expected": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "stage": "TURN"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "expected": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "stage": "TURN"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s",
+     "9d"
+    ],
+    "expected": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "stage": "TURN"
+   },
+   {
+    "cards": [],
+    "expected": [],
+    "stage": "RIVER"
+   },
+   {
+    "cards": [
+     "Ah"
+    ],
+    "expected": [
+     "Ah"
+    ],
+    "stage": "RIVER"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd"
+    ],
+    "expected": [
+     "Ah",
+     "Kd"
+    ],
+    "stage": "RIVER"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "expected": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "stage": "RIVER"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "expected": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "stage": "RIVER"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s",
+     "9d"
+    ],
+    "expected": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s",
+     "9d"
+    ],
+    "stage": "RIVER"
+   },
+   {
+    "cards": [],
+    "expected": [],
+    "stage": "SHOWDOWN"
+   },
+   {
+    "cards": [
+     "Ah"
+    ],
+    "expected": [
+     "Ah"
+    ],
+    "stage": "SHOWDOWN"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd"
+    ],
+    "expected": [
+     "Ah",
+     "Kd"
+    ],
+    "stage": "SHOWDOWN"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "expected": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "stage": "SHOWDOWN"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "expected": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "stage": "SHOWDOWN"
+   },
+   {
+    "cards": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s",
+     "9d"
+    ],
+    "expected": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s",
+     "9d"
+    ],
+    "stage": "SHOWDOWN"
+   }
+  ],
+  "board_reset": [
+   {
+    "expected": false,
+    "new_board": [],
+    "old_board": []
+   },
+   {
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ],
+    "old_board": []
+   },
+   {
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "old_board": []
+   },
+   {
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "old_board": []
+   },
+   {
+    "expected": true,
+    "new_board": [],
+    "old_board": [
+     "Ah"
+    ]
+   },
+   {
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ],
+    "old_board": [
+     "Ah"
+    ]
+   },
+   {
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "old_board": [
+     "Ah"
+    ]
+   },
+   {
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "old_board": [
+     "Ah"
+    ]
+   },
+   {
+    "expected": true,
+    "new_board": [],
+    "old_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "expected": true,
+    "new_board": [
+     "Ah"
+    ],
+    "old_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "old_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "old_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "expected": true,
+    "new_board": [],
+    "old_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "expected": true,
+    "new_board": [
+     "Ah"
+    ],
+    "old_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "expected": true,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "old_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "old_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   }
+  ],
+  "coords": [
+   {
+    "action": "FOLD",
+    "expected": [
+     "FOLD"
+    ]
+   },
+   {
+    "action": "CALL",
+    "expected": [
+     "CALL"
+    ]
+   },
+   {
+    "action": "CHECK",
+    "expected": [
+     "CALL"
+    ]
+   },
+   {
+    "action": "BET",
+    "expected": [
+     "BET_BOX",
+     "BET_BTN"
+    ]
+   },
+   {
+    "action": "RAISE",
+    "expected": [
+     "BET_BOX",
+     "BET_BTN"
+    ]
+   },
+   {
+    "action": "RAISE_HALF",
+    "expected": [
+     "BET_BOX",
+     "BET_BTN"
+    ]
+   },
+   {
+    "action": "RAISE_POT",
+    "expected": [
+     "BET_BOX",
+     "BET_BTN"
+    ]
+   },
+   {
+    "action": "ALL_IN",
+    "expected": [
+     "BET_BOX",
+     "BET_BTN"
+    ]
+   },
+   {
+    "action": "ALLIN_50",
+    "expected": []
+   },
+   {
+    "action": "",
+    "expected": []
+   },
+   {
+    "action": "call",
+    "expected": []
+   }
+  ],
+  "multiframe": [
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "IDLE",
+    "expected": true,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "IDLE",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "PREFLOP",
+    "expected": true,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "PREFLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "FLOP",
+    "expected": true,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "FLOP",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "TURN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "RIVER",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "FLOP",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "TURN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "RIVER",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": []
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "candidate_street": "SHOWDOWN",
+    "current_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "current_street": "SHOWDOWN",
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   }
+  ],
+  "new_hand_pot": [
+   {
+    "expected": false,
+    "new_pot": 0.0,
+    "old_pot": 0.0
+   },
+   {
+    "expected": false,
+    "new_pot": 3.0,
+    "old_pot": 0.0
+   },
+   {
+    "expected": false,
+    "new_pot": 5.0,
+    "old_pot": 0.0
+   },
+   {
+    "expected": false,
+    "new_pot": 6.0,
+    "old_pot": 0.0
+   },
+   {
+    "expected": false,
+    "new_pot": 100.0,
+    "old_pot": 0.0
+   },
+   {
+    "expected": false,
+    "new_pot": 0.0,
+    "old_pot": -1.0
+   },
+   {
+    "expected": false,
+    "new_pot": 3.0,
+    "old_pot": -1.0
+   },
+   {
+    "expected": false,
+    "new_pot": 5.0,
+    "old_pot": -1.0
+   },
+   {
+    "expected": false,
+    "new_pot": 6.0,
+    "old_pot": -1.0
+   },
+   {
+    "expected": false,
+    "new_pot": 100.0,
+    "old_pot": -1.0
+   },
+   {
+    "expected": true,
+    "new_pot": 0.0,
+    "old_pot": 100.0
+   },
+   {
+    "expected": true,
+    "new_pot": 3.0,
+    "old_pot": 100.0
+   },
+   {
+    "expected": true,
+    "new_pot": 5.0,
+    "old_pot": 100.0
+   },
+   {
+    "expected": false,
+    "new_pot": 6.0,
+    "old_pot": 100.0
+   },
+   {
+    "expected": false,
+    "new_pot": 100.0,
+    "old_pot": 100.0
+   },
+   {
+    "expected": true,
+    "new_pot": 0.0,
+    "old_pot": 5.0
+   },
+   {
+    "expected": true,
+    "new_pot": 3.0,
+    "old_pot": 5.0
+   },
+   {
+    "expected": false,
+    "new_pot": 5.0,
+    "old_pot": 5.0
+   },
+   {
+    "expected": false,
+    "new_pot": 6.0,
+    "old_pot": 5.0
+   },
+   {
+    "expected": false,
+    "new_pot": 100.0,
+    "old_pot": 5.0
+   }
+  ],
+  "same_hand": [
+   {
+    "expected": false,
+    "new_board": [],
+    "old_board": []
+   },
+   {
+    "expected": true,
+    "new_board": [
+     "Ah"
+    ],
+    "old_board": []
+   },
+   {
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "old_board": []
+   },
+   {
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "old_board": []
+   },
+   {
+    "expected": true,
+    "new_board": [],
+    "old_board": [
+     "Ah"
+    ]
+   },
+   {
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ],
+    "old_board": [
+     "Ah"
+    ]
+   },
+   {
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "old_board": [
+     "Ah"
+    ]
+   },
+   {
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "old_board": [
+     "Ah"
+    ]
+   },
+   {
+    "expected": false,
+    "new_board": [],
+    "old_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ],
+    "old_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "old_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "expected": true,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "old_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ]
+   },
+   {
+    "expected": false,
+    "new_board": [],
+    "old_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "expected": false,
+    "new_board": [
+     "Ah"
+    ],
+    "old_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "expected": true,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c"
+    ],
+    "old_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   },
+   {
+    "expected": false,
+    "new_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ],
+    "old_board": [
+     "Ah",
+     "Kd",
+     "2c",
+     "7s"
+    ]
+   }
+  ],
+  "stack_drop": [
+   {
+    "clean_stack": -5.0,
+    "current_stack": 0.0,
+    "expected": false,
+    "pot": 0.0
+   },
+   {
+    "clean_stack": -5.0,
+    "current_stack": 0.0,
+    "expected": false,
+    "pot": 10.0
+   },
+   {
+    "clean_stack": -5.0,
+    "current_stack": 0.0,
+    "expected": false,
+    "pot": 500.0
+   },
+   {
+    "clean_stack": 0.0,
+    "current_stack": 0.0,
+    "expected": false,
+    "pot": 0.0
+   },
+   {
+    "clean_stack": 0.0,
+    "current_stack": 0.0,
+    "expected": false,
+    "pot": 10.0
+   },
+   {
+    "clean_stack": 0.0,
+    "current_stack": 0.0,
+    "expected": false,
+    "pot": 500.0
+   },
+   {
+    "clean_stack": 50.0,
+    "current_stack": 0.0,
+    "expected": false,
+    "pot": 0.0
+   },
+   {
+    "clean_stack": 50.0,
+    "current_stack": 0.0,
+    "expected": false,
+    "pot": 10.0
+   },
+   {
+    "clean_stack": 50.0,
+    "current_stack": 0.0,
+    "expected": false,
+    "pot": 500.0
+   },
+   {
+    "clean_stack": 100.0,
+    "current_stack": 0.0,
+    "expected": false,
+    "pot": 0.0
+   },
+   {
+    "clean_stack": 100.0,
+    "current_stack": 0.0,
+    "expected": false,
+    "pot": 10.0
+   },
+   {
+    "clean_stack": 100.0,
+    "current_stack": 0.0,
+    "expected": false,
+    "pot": 500.0
+   },
+   {
+    "clean_stack": 200.0,
+    "current_stack": 0.0,
+    "expected": false,
+    "pot": 0.0
+   },
+   {
+    "clean_stack": 200.0,
+    "current_stack": 0.0,
+    "expected": false,
+    "pot": 10.0
+   },
+   {
+    "clean_stack": 200.0,
+    "current_stack": 0.0,
+    "expected": false,
+    "pot": 500.0
+   },
+   {
+    "clean_stack": -5.0,
+    "current_stack": 100.0,
+    "expected": true,
+    "pot": 0.0
+   },
+   {
+    "clean_stack": -5.0,
+    "current_stack": 100.0,
+    "expected": true,
+    "pot": 10.0
+   },
+   {
+    "clean_stack": -5.0,
+    "current_stack": 100.0,
+    "expected": true,
+    "pot": 500.0
+   },
+   {
+    "clean_stack": 0.0,
+    "current_stack": 100.0,
+    "expected": true,
+    "pot": 0.0
+   },
+   {
+    "clean_stack": 0.0,
+    "current_stack": 100.0,
+    "expected": true,
+    "pot": 10.0
+   },
+   {
+    "clean_stack": 0.0,
+    "current_stack": 100.0,
+    "expected": true,
+    "pot": 500.0
+   },
+   {
+    "clean_stack": 50.0,
+    "current_stack": 100.0,
+    "expected": true,
+    "pot": 0.0
+   },
+   {
+    "clean_stack": 50.0,
+    "current_stack": 100.0,
+    "expected": true,
+    "pot": 10.0
+   },
+   {
+    "clean_stack": 50.0,
+    "current_stack": 100.0,
+    "expected": false,
+    "pot": 500.0
+   },
+   {
+    "clean_stack": 100.0,
+    "current_stack": 100.0,
+    "expected": false,
+    "pot": 0.0
+   },
+   {
+    "clean_stack": 100.0,
+    "current_stack": 100.0,
+    "expected": false,
+    "pot": 10.0
+   },
+   {
+    "clean_stack": 100.0,
+    "current_stack": 100.0,
+    "expected": false,
+    "pot": 500.0
+   },
+   {
+    "clean_stack": 200.0,
+    "current_stack": 100.0,
+    "expected": false,
+    "pot": 0.0
+   },
+   {
+    "clean_stack": 200.0,
+    "current_stack": 100.0,
+    "expected": false,
+    "pot": 10.0
+   },
+   {
+    "clean_stack": 200.0,
+    "current_stack": 100.0,
+    "expected": false,
+    "pot": 500.0
+   },
+   {
+    "clean_stack": -5.0,
+    "current_stack": 1000.0,
+    "expected": true,
+    "pot": 0.0
+   },
+   {
+    "clean_stack": -5.0,
+    "current_stack": 1000.0,
+    "expected": true,
+    "pot": 10.0
+   },
+   {
+    "clean_stack": -5.0,
+    "current_stack": 1000.0,
+    "expected": true,
+    "pot": 500.0
+   },
+   {
+    "clean_stack": 0.0,
+    "current_stack": 1000.0,
+    "expected": true,
+    "pot": 0.0
+   },
+   {
+    "clean_stack": 0.0,
+    "current_stack": 1000.0,
+    "expected": true,
+    "pot": 10.0
+   },
+   {
+    "clean_stack": 0.0,
+    "current_stack": 1000.0,
+    "expected": true,
+    "pot": 500.0
+   },
+   {
+    "clean_stack": 50.0,
+    "current_stack": 1000.0,
+    "expected": true,
+    "pot": 0.0
+   },
+   {
+    "clean_stack": 50.0,
+    "current_stack": 1000.0,
+    "expected": true,
+    "pot": 10.0
+   },
+   {
+    "clean_stack": 50.0,
+    "current_stack": 1000.0,
+    "expected": true,
+    "pot": 500.0
+   },
+   {
+    "clean_stack": 100.0,
+    "current_stack": 1000.0,
+    "expected": true,
+    "pot": 0.0
+   },
+   {
+    "clean_stack": 100.0,
+    "current_stack": 1000.0,
+    "expected": true,
+    "pot": 10.0
+   },
+   {
+    "clean_stack": 100.0,
+    "current_stack": 1000.0,
+    "expected": true,
+    "pot": 500.0
+   },
+   {
+    "clean_stack": 200.0,
+    "current_stack": 1000.0,
+    "expected": true,
+    "pot": 0.0
+   },
+   {
+    "clean_stack": 200.0,
+    "current_stack": 1000.0,
+    "expected": true,
+    "pot": 10.0
+   },
+   {
+    "clean_stack": 200.0,
+    "current_stack": 1000.0,
+    "expected": true,
+    "pot": 500.0
+   }
+  ]
+ },
+ "kind": "state_parity_corpus",
+ "max_pot_allowed": 200000.0,
+ "schema_version": 1,
+ "validator": [
+  {
+   "action_buttons": [
+    "call_button"
+   ],
+   "board": [],
+   "expected_reasons": [],
+   "expected_state": "fully_valid",
+   "hero_cards": [
+    "Ah",
+    "Kd"
+   ],
+   "legal_actions": [
+    "CALL"
+   ],
+   "pot": 3.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action_buttons": [
+    "check_button"
+   ],
+   "board": [
+    "Ah",
+    "Kd",
+    "2c"
+   ],
+   "expected_reasons": [],
+   "expected_state": "fully_valid",
+   "hero_cards": [
+    "Qs",
+    "Qh"
+   ],
+   "legal_actions": [
+    "CHECK"
+   ],
+   "pot": 10.0,
+   "state_confidence": 0.9,
+   "street": "FLOP"
+  },
+  {
+   "action_buttons": [],
+   "board": [
+    "Ah",
+    "Kd"
+   ],
+   "expected_reasons": [
+    "board_count_invalid"
+   ],
+   "expected_state": "hard_invalid",
+   "hero_cards": [
+    "Qs",
+    "Qh"
+   ],
+   "legal_actions": [],
+   "pot": 10.0,
+   "state_confidence": 0.9,
+   "street": "FLOP"
+  },
+  {
+   "action_buttons": [],
+   "board": [
+    "Ah",
+    "Kd",
+    "2c"
+   ],
+   "expected_reasons": [
+    "street_board_mismatch"
+   ],
+   "expected_state": "hard_invalid",
+   "hero_cards": [
+    "Qs",
+    "Qh"
+   ],
+   "legal_actions": [],
+   "pot": 10.0,
+   "state_confidence": 0.9,
+   "street": "PREFLOP"
+  },
+  {
+   "action_buttons": [],
+   "board": [
+    "Ah",
+    "Kd",
+    "2c"
+   ],
+   "expected_reasons": [
+    "hero_cards_unconfirmed"
+   ],
+   "expected_state": "hard_invalid",
+   "hero_cards": [
+    "Qs"
+   ],
+   "legal_actions": [],
+   "pot": 10.0,
+   "state_confidence": 0.9,
+   "street": "FLOP"
+  },
+  {
+   "action_buttons": [],
+   "board": [
+    "Ah",
+    "Kd",
+    "2c"
+   ],
+   "expected_reasons": [
+    "missing_postflop_pot"
+   ],
+   "expected_state": "soft_invalid",
+   "hero_cards": [],
+   "legal_actions": [],
+   "pot": 0.0,
+   "state_confidence": 0.9,
+   "street": "FLOP"
+  },
+  {
+   "action_buttons": [],
+   "board": [
+    "Ah",
+    "Kd",
+    "2c"
+   ],
+   "expected_reasons": [
+    "missing_postflop_pot",
+    "negative_pot"
+   ],
+   "expected_state": "hard_invalid",
+   "hero_cards": [],
+   "legal_actions": [],
+   "pot": -5.0,
+   "state_confidence": 0.9,
+   "street": "FLOP"
+  },
+  {
+   "action_buttons": [],
+   "board": [],
+   "expected_reasons": [
+    "legal_actions_without_buttons"
+   ],
+   "expected_state": "soft_invalid",
+   "hero_cards": [],
+   "legal_actions": [
+    "CALL"
+   ],
+   "pot": 1.0,
+   "state_confidence": 0.9,
+   "street": "IDLE"
+  },
+  {
+   "action_buttons": [],
+   "board": [],
+   "expected_reasons": [],
+   "expected_state": "degraded_valid",
+   "hero_cards": [],
+   "legal_actions": [],
+   "pot": 1.0,
+   "state_confidence": 0.5,
+   "street": "PREFLOP"
+  },
+  {
+   "action_buttons": [],
+   "board": [
+    "Ah",
+    "Kd",
+    "2c"
+   ],
+   "expected_reasons": [],
+   "expected_state": "degraded_valid",
+   "hero_cards": [],
+   "legal_actions": [],
+   "pot": 10.0,
+   "state_confidence": 0.0,
+   "street": "FLOP"
+  }
+ ]
+}
