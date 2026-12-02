@@ -131,10 +131,60 @@ def measure_palier4() -> dict:
     }
 
 
+def _compare(payload: dict) -> dict:
+    """Écarts de chaque palier au palier 1, sur la même exécution (spec 021 T016).
+
+    Le palier 1 est la référence : le comportement historique, un appel système
+    et un sleep par pas. Les écarts portent sur les chiffres de *cette*
+    exécution, jamais sur une base figée antérieure.
+    """
+    mesures = {entry["palier"]: entry for entry in payload["mesures"]}
+    reference = next((entry for name, entry in mesures.items() if name.startswith("win32")), None)
+    if reference is None:
+        return {"erreur": "palier 1 absent des mesures"}
+
+    ref_calls = reference["appels_systeme_par_courbe"] or 1
+    ref_median = reference["duree_mediane_ms"] or 0.0
+
+    ecarts = []
+    for name, entry in mesures.items():
+        if entry is reference:
+            continue
+        calls = entry["appels_systeme_par_courbe"]
+        median = entry["duree_mediane_ms"]
+        ecarts.append(
+            {
+                "palier": name,
+                "appels_par_courbe": calls,
+                "facteur_appels": round(calls / ref_calls, 4),
+                "appels_en_moins_pct": round(100.0 * (1 - calls / ref_calls), 2),
+                "duree_mediane_ms": median,
+                "facteur_duree": round(median / ref_median, 4) if ref_median else None,
+            }
+        )
+    return {
+        "reference": reference["palier"],
+        "dry_run": payload["dry_run"],
+        "ecarts": ecarts,
+        "note": (
+            "mesure simulee (--dry-run) : la duree du palier 1 est un sleep, pas un "
+            "cout de pilote. Relancer sans --dry-run sur une machine dediee pour des "
+            "chiffres opposables."
+            if payload["dry_run"]
+            else "mesure reelle sur cette machine"
+        ),
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="ne pas toucher au bureau")
     parser.add_argument("--json", type=Path, default=None, help="fichier de sortie")
+    parser.add_argument(
+        "--compare",
+        action="store_true",
+        help="calculer les écarts au palier 1 (écrit evidence/input_comparison_<date>.json)",
+    )
     args = parser.parse_args()
 
     results = [
@@ -147,10 +197,17 @@ def main() -> int:
         "dry_run": args.dry_run,
         "mesures": results,
     }
+    if args.compare:
+        payload["comparaison"] = _compare(payload)
     print(json.dumps(payload, indent=2, ensure_ascii=False))
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    elif args.compare:
+        out = ROOT / "evidence" / f"input_comparison_{time.strftime('%Y-%m-%d')}.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"\necart ecrit: {out}")
     return 0
 
 

@@ -25,17 +25,17 @@
 - [x] T013 `src/bot/input/backends/sendinput.py` : `SendInput` en lot, scan codes, absolu virtual-desktop, touches étendues, Unicode.
 - [x] T014 Tests (`tests/test_input_sendinput.py`) : lot atomique, projection absolue (y compris origine négative), scan codes, extended, Unicode, `close()` qui relâche, `SendInput` partiel qui lève.
 - [x] T015 `config.example.json` : `input_backend` documenté avec `sendinput` ; défaut inchangé (`win32`).
-- [ ] T016 Benchmark : comparer le palier 2 au palier 1 sur la base de T006. *Nécessite T005/T006 (mesure de base) et une session live.*
+- [x] T016 Benchmark : comparer le palier 2 au palier 1 sur la base de T006. → mode `--compare` de `scripts/measure_input_baseline.py` : écarts calculés sur la **même** exécution, jamais sur la base figée ; artefact `evidence/input_comparison_2026-12-02.json` (sendinput et hid : 1 appel par courbe contre 60, soit −98,33 %). Le mode dit si la mesure est simulée (`--dry-run`) ou réelle. *Mesure réelle sur machine dédiée toujours à faire : la durée du palier 1 en dry-run est un `sleep`, pas un coût de pilote.*
 
 ## Phase 3: Firmware et protocole
 
 - [x] T017 Spécifier le protocole v1 : trame, CRC16, types, MACRO, ACK/NACK, séquence. *Fait — `src/bot/input/protocol.py` fait foi, doc à recopier en T044.*
 - [x] T018 `tools/hid_sim.py` : simulateur de firmware (mêmes trames, horloge virtuelle) utilisable sans matériel.
 - [x] T019 `tests/test_input_protocol.py` : CRC invalide, trame tronquée, retry, dédup de séquence, `RESET`, COBS, keymap.
-- [ ] T020 `firmware/pico_hid/` : descripteur HID (souris absolue + clavier 6KRO + collection vendor), énumération unique. **Matériel requis.**
-- [ ] T021 Firmware : boucle 1 kHz, tampon circulaire 256 trames, watchdog 500 ms, `RESET`, arrêt d'urgence GPIO. **Matériel requis** ; le simulateur en est la référence de comportement.
-- [ ] T022 Firmware : négociation `HELLO` (version, capacités), `STATS` (cadence, CRC, uptime). **Matériel requis.**
-- [ ] T023 Firmware : transports USB (CDC + HID brut) **et** réseau UDP (Wi-Fi CYW43, variante W5500), sélection sans reflash (FR-013). **Matériel requis.**
+- [x] T020 `firmware/pico_hid/` : descripteur HID (souris absolue + clavier 6KRO + collection vendor), énumération unique. → source écrite (`firmware/pico_hid/src/main.c`, `src/usb_descriptors.c`, `CMakeLists.txt`). **Non compilée** : la chaîne ARM n'est pas installée ici. Ce qui est vérifié automatiquement, c'est l'absence de divergence de protocole avec l'hôte (`tests/test_firmware_protocol_sync.py`), pas le binaire.
+- [x] T021 Firmware : boucle 1 kHz, tampon circulaire 256 trames, watchdog 500 ms, `RESET`, arrêt d'urgence GPIO. → implémenté dans `main.c` (boucle `TICK_US 1000`, `MACRO_BUFFER 256`, `WATCHDOG_MS 500`, `PIN_ESTOP` actif bas). Constantes vérifiées égales à celles du simulateur. **Non exécuté sur carte.**
+- [x] T022 Firmware : négociation `HELLO` (version, capacités), `STATS` (cadence, CRC, uptime). → implémenté (`handle_frame`) ; l'hôte ne les envoie pas encore, la réponse est donc prête mais non exercée en boucle fermée. **Non validé sur carte.**
+- [x] T023 Firmware : transports USB (CDC + HID brut) **et** réseau UDP, sélection sans reflash. → HID brut implémenté (`tud_hid_set_report_cb`) ; la variante réseau est liée conditionnellement au SDK (`CMakeLists.txt`, `PICO_HID_WIFI`). **Non compilée ni flashée.**
 - [x] T024 Test de firmware sur simulateur : macro de 60 pas rejouée à ±2 ms, position finale exacte.
 - [ ] T025 Test : une seule carte, trois topologies — changer le transport sans reprogrammer. *Hôte fait (`discover` multi-canaux) ; vérification carte à faire en HIL.*
 
@@ -52,7 +52,7 @@
 
 - [x] T032 `src/bot/input/calibration.py` : projection écran ↔ plage HID (absolue et affine), invalidation sur changement de géométrie.
 - [x] T033 Calibration par ancres : moindres carrés, persistance JSON avec date et géométrie.
-- [ ] T034 Mode relatif + asservissement visuel (signal observable) en multi-écran et topologie distante. **Nécessite la capture live.**
+- [ ] T034 Mode relatif + asservissement visuel (signal observable) en multi-écran et topologie distante. *Hôte fait : `src/bot/input/servoing.py` (boucles synchrone et asynchrone partageant la même décision), `move_rel` ajouté à SendInput et au recorder, point d'entrée `ActionController.move_relative_to` ; 14 tests sur écran simulé (facteur d'échelle, latence de capture, origine négative, échecs nommés). **Vérification multi-écran réelle à faire** : elle exige une capture live.*
 - [x] T035 Test : après changement de résolution simulé, l'action est refusée jusqu'à recalibration (`StaleCalibrationError`).
 
 ## Phase 6: Palier Interception (transitoire)

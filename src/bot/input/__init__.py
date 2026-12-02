@@ -21,6 +21,13 @@ from src.bot.input.contract import (
     validate_backend_name,
 )
 from src.bot.input.factory import build_backend
+from src.bot.input.servoing import (
+    RelativeServo,
+    ServoConfig,
+    ServoResult,
+    converged_within,
+    make_scaled_screen,
+)
 
 __all__ = [
     "BACKEND_HID",
@@ -35,9 +42,14 @@ __all__ = [
     "InputBackendError",
     "InputBackendV2",
     "RecorderBackend",
+    "RelativeServo",
     "SendInputBackend",
+    "ServoConfig",
+    "ServoResult",
     "Win32Backend",
     "build_backend",
+    "converged_within",
+    "make_scaled_screen",
     "normalize_backend_name",
     "validate_backend_name",
 ]

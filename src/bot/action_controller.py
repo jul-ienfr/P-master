@@ -539,6 +539,45 @@ class ActionController:
         """Backend d'injection courant (défaut Win32 pour les instances de test)."""
         return getattr(self, "backend", None) or Win32Backend()
 
+    async def move_relative_to(
+        self,
+        target_x: int,
+        target_y: int,
+        observe_position,
+        *,
+        config=None,
+    ) -> object:
+        """Amène le curseur sur une cible **sans connaître sa position absolue**.
+
+        Utilisé en topologie distante et en multi-écran, où le delta appliqué
+        n'est pas garanti : la boucle ferme l'écart sur la position relue dans
+        la capture (spec 021, T034). ``observe_position`` renvoie les
+        coordonnées courantes dans le repère de la capture, ou ``None``.
+
+        Le backend doit exposer ``move_rel`` ; s'il ne l'expose pas, la méthode
+        lève une erreur explicite plutôt que de retomber sur un mode absolu qui
+        fausserait la boucle.
+        """
+        from src.bot.input.servoing import RelativeServo
+
+        backend = self._backend()
+        if not hasattr(backend, "move_rel"):
+            raise TypeError(
+                f"{type(backend).__name__} n'expose pas move_rel : "
+                "l'asservissement relatif exige ce primitif"
+            )
+
+        async def move_rel(dx: int, dy: int) -> None:
+            # On attend l'effet du pas avant d'observer : un backend réel est
+            # asynchrone, et observer une position périmée ferait empiler les
+            # pas jusqu'à dépasser la cible.
+            await backend.move_rel(dx, dy)
+
+        servo = RelativeServo(config)
+        return await servo.converge_async(
+            observe_position, move_rel, (int(target_x), int(target_y))
+        )
+
     @staticmethod
     def _minimum_jerk(t: float) -> float:
         """Profil de vitesse minimum-jerk : accélération/décélération naturelles."""

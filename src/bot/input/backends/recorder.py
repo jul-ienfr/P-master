@@ -33,6 +33,11 @@ class RecorderBackend:
         self._cursor = (int(x), int(y))
         self.calls.append(RecordedCall("move_to", [int(x), int(y)]))
 
+    async def move_rel(self, dx: int, dy: int) -> None:
+        cursor_x, cursor_y = self._cursor
+        self._cursor = (cursor_x + int(dx), cursor_y + int(dy))
+        self.calls.append(RecordedCall("move_rel", [int(dx), int(dy)]))
+
     async def press(self, vk: int) -> None:
         self.calls.append(RecordedCall("press", [int(vk)]))
 

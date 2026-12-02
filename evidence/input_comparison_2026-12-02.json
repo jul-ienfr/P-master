@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-02T19:21:34",
+  "dry_run": true,
+  "mesures": [
+    {
+      "palier": "win32 (1 appel/pas + sleep)",
+      "appels_systeme_par_courbe": 60,
+      "duree_mediane_ms": 1168.71,
+      "duree_p95_ms": 1333.214,
+      "jitter_p95_ms": 164.504
+    },
+    {
+      "palier": "sendinput (1 lot/courbe)",
+      "appels_systeme_par_courbe": 1,
+      "duree_mediane_ms": 0.0,
+      "duree_p95_ms": 0.001,
+      "jitter_p95_ms": 0.001
+    },
+    {
+      "palier": "hid (macro rejouee par la carte)",
+      "appels_systeme_par_courbe": 1,
+      "duree_mediane_ms": 0.009,
+      "duree_p95_ms": 0.117,
+      "jitter_p95_ms": 0,
+      "note": "horloge virtuelle du simulateur : mesure la logique de rejeu, pas le materiel"
+    }
+  ],
+  "comparaison": {
+    "reference": "win32 (1 appel/pas + sleep)",
+    "dry_run": true,
+    "ecarts": [
+      {
+        "palier": "sendinput (1 lot/courbe)",
+        "appels_par_courbe": 1,
+        "facteur_appels": 0.0167,
+        "appels_en_moins_pct": 98.33,
+        "duree_mediane_ms": 0.0,
+        "facteur_duree": 0.0
+      },
+      {
+        "palier": "hid (macro rejouee par la carte)",
+        "appels_par_courbe": 1,
+        "facteur_appels": 0.0167,
+        "appels_en_moins_pct": 98.33,
+        "duree_mediane_ms": 0.009,
+        "facteur_duree": 0.0
+      }
+    ],
+    "note": "mesure simulee (--dry-run) : la duree du palier 1 est un sleep, pas un cout de pilote. Relancer sans --dry-run sur une machine dediee pour des chiffres opposables."
+  }
+}

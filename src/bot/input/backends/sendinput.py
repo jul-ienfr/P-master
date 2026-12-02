@@ -266,6 +266,17 @@ class SendInputBackend:
         self._cursor = (int(points[-1][0]), int(points[-1][1]))
         self._send(events)
 
+    async def move_rel(self, dx: int, dy: int) -> None:
+        """Déplacement **relatif** (sans ``MOUSEEVENTF_ABSOLUTE``).
+
+        Utilisé par l'asservissement (spec 021, T034) : le delta est appliqué
+        par le système, sans conversion en coordonnées absolues du bureau
+        virtuel — donc indépendant de la géométrie multi-écran.
+        """
+        cursor_x, cursor_y = self._cursor
+        self._cursor = (cursor_x + int(dx), cursor_y + int(dy))
+        self._send([self._mouse_event(MOUSEEVENTF_MOVE, int(dx), int(dy))])
+
     async def press(self, vk: int) -> None:
         self._keys_down.add(int(vk))
         self._send([self._key_event(vk, down=True)])

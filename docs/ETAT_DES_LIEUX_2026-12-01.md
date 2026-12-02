@@ -40,7 +40,7 @@ Dernier commit poussé : `b33e9b6` — workflows Python CI, Rust, Refonte V2 ver
 | `017-ocr-hybrid-functional` | Livrée (01/12/2026) | fallback pot via `NumericReader`, reset pot par main, quarantaine stack consommée | tests dédiés (T009, T010) |
 | `019-strategy-core-to-rust` | Livrée (02/12/2026) | `src/range_update.rs`, `src/action_policy.rs`, 3 536 cas de parité (1 868 + 108 + 1 560), falsification rejouée | état canonique (spec `020` à écrire), vision, clé de cache |
 | `020-state-validators-to-rust` | Livrée (02/12/2026) | `src/state_validation.rs`, 1 193 cas de parité, falsification rejouée | réconciliation de pot et quarantaine de stack (état mutable) |
-| `021-input-injection-bas-niveau` | Phases 1–8 livrées (02/12/2026) | 45/56 tâches, `src/bot/input/`, `evidence/input_baseline_2026-12-02.json` | D4 (conformité), firmware RP2040 (matériel), HIL |
+| `021-input-injection-bas-niveau` | Phases 1–8 livrées (02/12/2026) | 51/54 tâches, `src/bot/input/`, firmware `firmware/pico_hid/` (non compilé), `evidence/input_comparison_2026-12-02.json` | D4 (conformité), compilation/flash firmware, HIL, multi-écran réel |
 
 Backlog sans spec écrite : `006` (profilage adaptatif), `007` (LLM coach), `009` (poker live caméras).
 
