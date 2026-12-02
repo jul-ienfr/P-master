@@ -137,9 +137,7 @@ def test_cursor_already_on_target_never_null_movement():
     asyncio.run(controller._human_mouse_move(100, 100, 100, 100))
 
     assert backend.moves[-1] == (100, 100)
-    distances = [
-        max(abs(x - 100), abs(y - 100)) for x, y in backend.moves
-    ]
+    distances = [max(abs(x - 100), abs(y - 100)) for x, y in backend.moves]
     # divergence puis retour : au moins une position éloignée (> divergence min/2)
     assert max(distances) >= 10
     assert len(backend.moves) > 10
@@ -184,9 +182,7 @@ def test_send_text_handles_shift_state(monkeypatch, fast_sleep):
     # VkKeyScanEx renvoie le shift-state dans le high byte : le bug historique
     # masquait ce byte (& 0xFF) et cassait les caractères nécessitant Shift
     # (ex : séparateur décimal selon le layout).
-    install_fake_keyboard(
-        monkeypatch, vk_scan=lambda char: 0x131 if char == "," else ord(char)
-    )
+    install_fake_keyboard(monkeypatch, vk_scan=lambda char: 0x131 if char == "," else ord(char))
     key_events = install_fake_keyboard(
         monkeypatch, vk_scan=lambda char: 0x131 if char == "," else ord(char)
     )
@@ -276,15 +272,11 @@ def test_legacy_actions_keep_reasonable_think_times(fast_sleep, monkeypatch):
 
 
 def test_session_micro_pause_sampling():
-    always = HumanizationProfile(
-        seed=5, rhythm={"enabled": True, "micro_pause_probability": 1.0}
-    )
+    always = HumanizationProfile(seed=5, rhythm={"enabled": True, "micro_pause_probability": 1.0})
     pause = always.sample_session_micro_pause()
     assert pause is not None and 3.0 <= pause <= 15.0
 
-    never = HumanizationProfile(
-        seed=5, rhythm={"enabled": True, "micro_pause_probability": 0.0}
-    )
+    never = HumanizationProfile(seed=5, rhythm={"enabled": True, "micro_pause_probability": 0.0})
     assert never.sample_session_micro_pause() is None
 
     disabled = HumanizationProfile(rhythm={"enabled": False})
@@ -352,9 +344,21 @@ def test_default_backend_is_win32():
     assert hasattr(InputBackend, "type_char")
 
 
-def test_hid_backend_selection_raises_explicit_error():
+def test_hid_backend_accepted_by_profile_and_refused_without_channels():
+    """Spec 021 : 'hid' est un palier implémenté, le profil l'accepte donc ;
+    le refus fail-closed a lieu à la construction, faute de canal configuré."""
+    from src.bot.input import build_backend
+    from src.bot.input.contract import BackendUnavailableError
+
+    profile = HumanizationProfile.from_config({"input_backend": "hid"})
+    assert profile.input_backend == "hid"
+    with pytest.raises(BackendUnavailableError, match="aucun canal"):
+        build_backend(profile.input_backend, {})
+
+
+def test_interception_backend_selection_raises_explicit_error():
     with pytest.raises(ValueError, match="docs/hid_bridge.md"):
-        HumanizationProfile.from_config({"input_backend": "hid"})
+        HumanizationProfile.from_config({"input_backend": "interception"})
 
 
 def test_unknown_backend_rejected_no_silent_fallback():

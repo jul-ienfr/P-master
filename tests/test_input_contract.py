@@ -27,6 +27,7 @@ from src.bot.input import (
     InputBackend,
     InputBackendV2,
     Win32Backend,
+    build_backend,
     normalize_backend_name,
     validate_backend_name,
 )
@@ -51,7 +52,7 @@ def test_backend_names_are_case_and_space_insensitive():
     assert validate_backend_name(" WIN32 ") == BACKEND_WIN32
 
 
-@pytest.mark.parametrize("name", [BACKEND_INTERCEPTION, BACKEND_HID])
+@pytest.mark.parametrize("name", [BACKEND_INTERCEPTION])
 def test_unimplemented_backends_are_refused_without_fallback(name):
     with pytest.raises(ValueError) as excinfo:
         validate_backend_name(name)
@@ -69,8 +70,16 @@ def test_unknown_backend_lists_known_paliers():
         assert known in message
 
 
-def test_implemented_paliers_are_win32_and_sendinput():
-    assert IMPLEMENTED_BACKENDS == (BACKEND_WIN32, BACKEND_SENDINPUT)
+def test_implemented_paliers_are_win32_sendinput_and_hid():
+    assert IMPLEMENTED_BACKENDS == (BACKEND_WIN32, BACKEND_SENDINPUT, BACKEND_HID)
+
+
+def test_hid_accepted_by_validation_but_needs_channels_at_build():
+    """Le palier 'hid' est accepté par la validation, mais la fabrique refuse
+    sans canal configuré : jamais de découverte implicite."""
+    assert validate_backend_name(BACKEND_HID) == BACKEND_HID
+    with pytest.raises(Exception, match="aucun canal"):
+        build_backend(BACKEND_HID, {})
 
 
 # --- Contrats -----------------------------------------------------------------

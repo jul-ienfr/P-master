@@ -319,7 +319,9 @@ class SuperBotController(
         self.action_controller = ActionController(
             window_title_keywords=bot_cfg.get("window_title_keywords", "VirtualBox"),
             humanization=humanization_profile,
-            input_backend=build_backend(humanization_profile.input_backend),
+            input_backend=build_backend(
+                humanization_profile.input_backend, bot_cfg.get("input") or {}
+            ),
             site_profiles=bot_cfg.get("site_profiles", {}) or {},
             ghost_clicks_enabled=bool(bot_cfg.get("ghost_clicks_enabled", False)),
         )

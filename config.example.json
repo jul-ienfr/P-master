@@ -30,10 +30,9 @@
     "window_title_keywords": "NLHE|Hold'em No Limit|Connecté en tant que|PokerStars",
     "humanization": {
       "enabled": true,
-      "_comment_input_backend": "Palier d'injection : 'win32' (défaut, historique), 'sendinput' (lot atomique + scan codes), 'interception' et 'hid' pas encore implémentés — refusés au boot, jamais de repli. Voir docs/hid_bridge.md.",
+      "_comment_input_backend": "Palier d'injection : 'win32' (défaut, historique), 'sendinput' (lot atomique + scan codes), 'hid' (carte RP2040, voir bot.input), 'interception' pas encore implémenté — refusés au boot, jamais de repli. Voir docs/hid_bridge.md.",
       "input_backend": "win32",
-      "seed": null,
-      "mouse": {
+      "seed": null,      "mouse": {
         "speed_px_s": [800, 1500],
         "move_min_duration_s": 0.18,
         "move_max_duration_s": 0.85,
@@ -163,6 +162,15 @@
       }
     },
     "ghost_clicks_enabled": false,
+    "_comment_input": "Réglages du palier 'hid' uniquement (carte RP2040). Chaque canal listé est essayé dans l'ordre ; le premier qui répond au PING gagne. Aucun canal listé = refus au boot, jamais de découverte implicite. keymap : 'azerty' ou 'qwerty' (config/keymaps/). calibration_path : fichier écrit par la calibration par ancres.",
+    "input": {
+      "transport": "auto",
+      "serial_ports": [],
+      "hid_ids": [],
+      "udp_target": null,
+      "keymap": "azerty",
+      "calibration_path": null
+    },
     "active_learning_limits": {
       "max_images_per_session": 50,
       "min_interval_s": 30.0

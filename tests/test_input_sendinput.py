@@ -219,10 +219,14 @@ def test_factory_refuses_sendinput_when_unavailable(monkeypatch):
         build_backend(BACKEND_SENDINPUT)
 
 
-def test_factory_refuses_hid_and_interception():
-    for name in ("hid", "interception"):
-        with pytest.raises(ValueError, match="docs/hid_bridge.md"):
-            build_backend(name)
+def test_factory_refuses_interception():
+    with pytest.raises(ValueError, match="docs/hid_bridge.md"):
+        build_backend("interception")
+
+
+def test_factory_hid_without_channels_is_refused():
+    with pytest.raises(Exception, match="aucun canal"):
+        build_backend("hid", {})
 
 
 def test_factory_never_falls_back_to_win32():

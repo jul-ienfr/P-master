@@ -1,14 +1,17 @@
 # Pont HID — échelle des paliers d'injection d'entrées
 
-> **Statut (2026-12-02)** : paliers 1 (`win32`) et 2 (`sendinput`) implémentés ;
-> paliers 3 (`interception`) et 4 (`hid`) refusés au boot avec un message
-> explicite — jamais de fallback silencieux. Le plan complet (protocole,
-> firmware RP2040, calibration, arrêt d'urgence) est dans
+> **Statut (2026-12-02)** : paliers 1 (`win32`), 2 (`sendinput`) et 4 (`hid`)
+> implémentés côté logiciel (transport, protocole, calibration, keymap,
+> simulateur de firmware). Le **firmware C** de la carte reste à écrire
+> (Phase 3, tâches T020–T022). Le palier 3 (`interception`) est refusé au boot
+> avec un message explicite — jamais de fallback silencieux. Le plan complet
+> est dans
 > [`specs/021-input-injection-bas-niveau/`](../specs/021-input-injection-bas-niveau/plan.md).
 >
-> **Emplacement du code** : `src/bot/input/` (contrat, fabrique, backends).
-> `src/bot/action_controller.py` réexporte le contrat pour les call-sites
-> historiques ; il ne contient plus de d'appel Win32 direct.
+> **Emplacement du code** : `src/bot/input/` (contrat, fabrique, backends,
+> protocole, transport, calibration, keymap), `tools/hid_sim.py` (firmware
+> simulé). `src/bot/action_controller.py` réexporte le contrat pour les
+> call-sites historiques ; il ne contient plus d'appel Win32 direct.
 
 ## Échelle des paliers
 
@@ -18,7 +21,7 @@
 | 1 | `win32` | `SetCursorPos` / `mouse_event` / `keybd_event` | **implémenté**, défaut |
 | 2 | `sendinput` | `SendInput` en lot + scan codes + Unicode | **implémenté** |
 | 3 | `interception` | pilote filtre noyau | refusé au boot |
-| 4 | `hid` | périphérique USB réel (RP2040) | refusé au boot |
+| 4 | `hid` | périphérique USB réel (RP2040) | **implémenté** (firmware à écrire) |
 
 ## Contrat à respecter : `InputBackend`
 

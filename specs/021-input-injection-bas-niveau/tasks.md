@@ -29,31 +29,31 @@
 
 ## Phase 3: Firmware et protocole
 
-- [ ] T017 Spécifier le protocole v1 dans `docs/hid_bridge.md` : trame, CRC16, types, MACRO, ACK/NACK, séquence.
-- [ ] T018 `tools/hid_sim.py` : simulateur de firmware (mêmes trames, transport virtuel) utilisable sans matériel.
-- [ ] T019 `tests/test_input_protocol.py` (rouge puis vert) : CRC invalide, trame tronquée, retry, dédup de séquence, `RESET`.
-- [ ] T020 `firmware/pico_hid/` : descripteur HID (souris absolue + clavier 6KRO + collection vendor), énumération unique.
-- [ ] T021 Firmware : boucle 1 kHz, tampon circulaire 256 trames, watchdog 500 ms, `RESET`, arrêt d'urgence GPIO.
-- [ ] T022 Firmware : négociation `HELLO` (version, capacités), `STATS` (cadence, CRC, uptime).
-- [ ] T023 Firmware : transports USB (CDC + HID brut) **et** réseau UDP (Wi-Fi CYW43, variante W5500), sélection sans reflash (FR-013).
-- [ ] T024 Test de firmware sur simulateur : macro de 60 pas rejouée à ±2 ms, position finale exacte.
-- [ ] T025 Test : une seule carte, trois topologies — changer le transport (USB local, UDP VM, UDP distant) sans reprogrammer.
+- [x] T017 Spécifier le protocole v1 : trame, CRC16, types, MACRO, ACK/NACK, séquence. *Fait — `src/bot/input/protocol.py` fait foi, doc à recopier en T044.*
+- [x] T018 `tools/hid_sim.py` : simulateur de firmware (mêmes trames, horloge virtuelle) utilisable sans matériel.
+- [x] T019 `tests/test_input_protocol.py` : CRC invalide, trame tronquée, retry, dédup de séquence, `RESET`, COBS, keymap.
+- [ ] T020 `firmware/pico_hid/` : descripteur HID (souris absolue + clavier 6KRO + collection vendor), énumération unique. **Matériel requis.**
+- [ ] T021 Firmware : boucle 1 kHz, tampon circulaire 256 trames, watchdog 500 ms, `RESET`, arrêt d'urgence GPIO. **Matériel requis** ; le simulateur en est la référence de comportement.
+- [ ] T022 Firmware : négociation `HELLO` (version, capacités), `STATS` (cadence, CRC, uptime). **Matériel requis.**
+- [ ] T023 Firmware : transports USB (CDC + HID brut) **et** réseau UDP (Wi-Fi CYW43, variante W5500), sélection sans reflash (FR-013). **Matériel requis.**
+- [x] T024 Test de firmware sur simulateur : macro de 60 pas rejouée à ±2 ms, position finale exacte.
+- [ ] T025 Test : une seule carte, trois topologies — changer le transport sans reprogrammer. *Hôte fait (`discover` multi-canaux) ; vérification carte à faire en HIL.*
 
 ## Phase 4: Backend HID hôte
 
-- [ ] T026 `src/bot/input/transport.py` : série (COBS), HID brut (rapports 63 octets), réseau (UDP/TCP), avec reconnexion et découverte sur les trois canaux.
-- [ ] T027 `src/bot/input/backends/hid.py` : `move_abs`, `move_rel`, `button`, `key`, `type_text`, `flush`, `health`.
-- [ ] T028 `src/bot/input/keymap.py` + `config/keymaps/{azerty,qwerty}.json` : caractère → (usage, modificateurs), refus explicite si absent.
-- [ ] T029 Sélection de backend : `input_backend="hid"` instancie le backend au lieu de lever (le refus reste pour matériel absent).
-- [ ] T030 Tests : keymap AZERTY (chiffres et séparateur décimal), refus d'un caractère non mappé, `type_text` complet.
-- [ ] T031 Métriques : latence p50/p95/p99, taux NACK/CRC, état du périphérique dans l'observabilité existante.
+- [x] T026 `src/bot/input/transport.py` : série (COBS), HID brut (rapports 64 octets), UDP, découverte sur les trois canaux.
+- [x] T027 `src/bot/input/backends/hid.py` : `move_abs`, `move_rel`, `button`, `key`, `type_text`, `flush`, `health`, `close`.
+- [x] T028 `src/bot/input/keymap.py` + `config/keymaps/{azerty,qwerty}.json` : caractère → (usage, modificateurs), refus explicite si absent.
+- [x] T029 Sélection de backend : `input_backend="hid"` construit le backend ; refus sans canal configuré, jamais de découverte implicite.
+- [x] T030 Tests (`tests/test_input_hid.py`) : keymap AZERTY (chiffres, séparateur décimal), refus d'un caractère non mappé, `type_text` complet.
+- [x] T031 Métriques : latence p50/p95/p99, NACK, état du périphérique via `health()`.
 
 ## Phase 5: Calibration et asservissement
 
-- [ ] T032 `src/bot/input/calibration.py` : transformation écran ↔ plage HID, invalidation sur changement d'écran/résolution/DPI.
-- [ ] T033 Mode calibration manuel : trois ancres validées par l'opérateur, persistance avec date et écran.
-- [ ] T034 Mode relatif + asservissement visuel (signal observable : surbrillance de bouton), utilisé en multi-écran et en topologie distante.
-- [ ] T035 Test : après changement de résolution simulé, l'action est refusée jusqu'à recalibration.
+- [x] T032 `src/bot/input/calibration.py` : projection écran ↔ plage HID (absolue et affine), invalidation sur changement de géométrie.
+- [x] T033 Calibration par ancres : moindres carrés, persistance JSON avec date et géométrie.
+- [ ] T034 Mode relatif + asservissement visuel (signal observable) en multi-écran et topologie distante. **Nécessite la capture live.**
+- [x] T035 Test : après changement de résolution simulé, l'action est refusée jusqu'à recalibration (`StaleCalibrationError`).
 
 ## Phase 6: Palier Interception (transitoire)
 
