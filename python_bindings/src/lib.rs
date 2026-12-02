@@ -12,9 +12,9 @@ use postflop_solver::{
     update_range as update_range_native, ActionOptionV2, BestResponseRequest, BetSizeSpec,
     CachePolicy, CacheTier, DecisionWarning, EquityMode, EquityRequest, EquityResponse,
     ExploitProfile, LlmAssistResponse, LlmAssistTask, LlmConfig, LlmContextScope, LlmPrivacyMode,
-    LlmProviderMode, RangeModelVersion, RangeStrengthRequest, RangeStrengthResponse, RangeUpdateConfig,
-    RiskBand, SessionLimits, SessionVerdict, SolveActionV2, SolveRequest, SolveRequestV2,
-    SolveResponse, SolveResponseV2, StopReason, TreePresetId, WinnerTypeDetail,
+    LlmProviderMode, RangeModelVersion, RangeStrengthRequest, RangeStrengthResponse,
+    RangeUpdateConfig, RiskBand, SessionLimits, SessionVerdict, SolveActionV2, SolveRequest,
+    SolveRequestV2, SolveResponse, SolveResponseV2, StopReason, TreePresetId, WinnerTypeDetail,
 };
 use pyo3::exceptions::{PyRuntimeError, PyValueError};
 use pyo3::prelude::*;
@@ -905,18 +905,15 @@ fn strategy_select_action(
     ev_by_action: Option<Vec<(String, f64)>>,
 ) -> PyResult<(String, String)> {
     let profile = ExploitProfile::from_values(Some(deviation_cap), Some(exploit_confidence));
-    let selection = select_action_native(
-        &legal_actions,
-        gto_action,
-        profile,
-        ev_by_action.as_deref(),
-    );
+    let selection =
+        select_action_native(&legal_actions, gto_action, profile, ev_by_action.as_deref());
     Ok((selection.action, selection.source.to_string()))
 }
 
 #[pymodule]
 fn postflop_solver_py(_py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
-    m.add_function(wrap_pyfunction!(solve_spot, m)?)?;    m.add_function(wrap_pyfunction!(evaluate_equity, m)?)?;
+    m.add_function(wrap_pyfunction!(solve_spot, m)?)?;
+    m.add_function(wrap_pyfunction!(evaluate_equity, m)?)?;
     m.add_function(wrap_pyfunction!(range_relative_strength, m)?)?;
     m.add_function(wrap_pyfunction!(solve_spot_v2, m)?)?;
     m.add_function(wrap_pyfunction!(measure_best_response_gap, m)?)?;
