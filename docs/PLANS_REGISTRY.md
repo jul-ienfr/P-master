@@ -11,6 +11,12 @@
 | `1787955589521-audit-complet-solver-vision-web` | **Partiel** | Suivi interne daté 2026-09-03 (« ✅ pytest 1068 passed », `cargo test --workspace` vert) ; **antérieur** aux specs `001`–`014` ; ses constats ouverts (boucle solve-jusqu'à-convergence, équité multiway exhaustive) ne sont pas tous repris | À recaler contre l'état 2026-12-01 ou à clore |
 | `1788252732821-repo-hygiene-cleanup` | **Non exécuté** | `doc/` intact (19 fichiers), pas de `docs/assets/`, pas de `archive/doc/`, `.gitignore` sans `/logs/`, `/tmp_repro_test/`, `/runs/`, `models/` entier | Candidat à une spec `019-repo-hygiene` |
 
+## Specs en cours (hors plans historiques)
+
+| Spec | Statut | Preuve | Reste |
+|---|---|---|---|
+| `021-input-injection-bas-niveau` | **Partiel** (2026-12-02) | `src/bot/input/` (contrat, backends win32/sendinput/interception/hid, protocole, transport, calibration, keymap), `tools/hid_sim.py`, 81 tests d'entrée verts, `evidence/input_baseline_2026-12-02.json` | Firmware C RP2040 (T020–T023), HIL matériel (SC-001/SC-003), asservissement visuel multi-écran (T034), D4 conformité |
+
 ## Recommandation
 
 Deux actions, hors périmètre de la spec `015` :

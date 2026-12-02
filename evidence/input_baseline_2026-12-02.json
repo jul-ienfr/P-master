@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-02T13:21:15",
+  "dry_run": true,
+  "mesures": [
+    {
+      "palier": "win32 (1 appel/pas + sleep)",
+      "appels_systeme_par_courbe": 60,
+      "duree_mediane_ms": 1311.632,
+      "duree_p95_ms": 1337.61,
+      "jitter_p95_ms": 144.793
+    },
+    {
+      "palier": "sendinput (1 lot/courbe)",
+      "appels_systeme_par_courbe": 1,
+      "duree_mediane_ms": 0.0,
+      "duree_p95_ms": 0.001,
+      "jitter_p95_ms": 0.0
+    },
+    {
+      "palier": "hid (macro rejouee par la carte)",
+      "appels_systeme_par_courbe": 1,
+      "duree_mediane_ms": 0.009,
+      "duree_p95_ms": 0.127,
+      "jitter_p95_ms": 0,
+      "note": "horloge virtuelle du simulateur : mesure la logique de rejeu, pas le materiel"
+    }
+  ]
+}

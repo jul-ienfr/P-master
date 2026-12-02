@@ -52,13 +52,9 @@ def test_backend_names_are_case_and_space_insensitive():
     assert validate_backend_name(" WIN32 ") == BACKEND_WIN32
 
 
-@pytest.mark.parametrize("name", [BACKEND_INTERCEPTION])
-def test_unimplemented_backends_are_refused_without_fallback(name):
-    with pytest.raises(ValueError) as excinfo:
-        validate_backend_name(name)
-    message = str(excinfo.value)
-    assert name in message
-    assert "docs/hid_bridge.md" in message
+@pytest.mark.parametrize("name", KNOWN_BACKENDS)
+def test_every_known_palier_is_accepted_by_validation(name):
+    assert validate_backend_name(name) == name
 
 
 def test_unknown_backend_lists_known_paliers():
@@ -70,8 +66,13 @@ def test_unknown_backend_lists_known_paliers():
         assert known in message
 
 
-def test_implemented_paliers_are_win32_sendinput_and_hid():
-    assert IMPLEMENTED_BACKENDS == (BACKEND_WIN32, BACKEND_SENDINPUT, BACKEND_HID)
+def test_implemented_paliers_cover_the_whole_scale():
+    assert IMPLEMENTED_BACKENDS == (
+        BACKEND_WIN32,
+        BACKEND_SENDINPUT,
+        BACKEND_INTERCEPTION,
+        BACKEND_HID,
+    )
 
 
 def test_hid_accepted_by_validation_but_needs_channels_at_build():

@@ -219,8 +219,11 @@ def test_factory_refuses_sendinput_when_unavailable(monkeypatch):
         build_backend(BACKEND_SENDINPUT)
 
 
-def test_factory_refuses_interception():
-    with pytest.raises(ValueError, match="docs/hid_bridge.md"):
+def test_factory_interception_without_driver_is_refused(monkeypatch):
+    from src.bot.input.backends import interception as interception_module
+
+    monkeypatch.setattr(interception_module, "_load_dll", lambda: None)
+    with pytest.raises(BackendUnavailableError, match="install-interception"):
         build_backend("interception")
 
 
@@ -231,7 +234,7 @@ def test_factory_hid_without_channels_is_refused():
 
 def test_factory_never_falls_back_to_win32():
     with pytest.raises(ValueError):
-        build_backend("interception")
+        build_backend("serial-magic")
 
 
 def test_sendinput_backend_satisfies_v2_contract():

@@ -356,9 +356,18 @@ def test_hid_backend_accepted_by_profile_and_refused_without_channels():
         build_backend(profile.input_backend, {})
 
 
-def test_interception_backend_selection_raises_explicit_error():
-    with pytest.raises(ValueError, match="docs/hid_bridge.md"):
-        HumanizationProfile.from_config({"input_backend": "interception"})
+def test_interception_backend_accepted_by_profile_refused_without_driver(monkeypatch):
+    """Spec 021 : 'interception' est un palier implémenté (transitoire) ; le
+    refus fail-closed a lieu à la construction si le pilote est absent."""
+    from src.bot.input import build_backend
+    from src.bot.input.backends import interception as interception_module
+    from src.bot.input.contract import BackendUnavailableError
+
+    monkeypatch.setattr(interception_module, "_load_dll", lambda: None)
+    profile = HumanizationProfile.from_config({"input_backend": "interception"})
+    assert profile.input_backend == "interception"
+    with pytest.raises(BackendUnavailableError, match="install-interception"):
+        build_backend(profile.input_backend)
 
 
 def test_unknown_backend_rejected_no_silent_fallback():

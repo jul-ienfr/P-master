@@ -17,11 +17,13 @@ import logging
 from pathlib import Path
 
 from src.bot.input.backends.hid import HidBackend
+from src.bot.input.backends.interception import InterceptionBackend
 from src.bot.input.backends.sendinput import SendInputBackend
 from src.bot.input.backends.win32 import Win32Backend
 from src.bot.input.calibration import Calibration, ScreenGeometry
 from src.bot.input.contract import (
     BACKEND_HID,
+    BACKEND_INTERCEPTION,
     BACKEND_SENDINPUT,
     BACKEND_WIN32,
     BackendUnavailableError,
@@ -56,6 +58,15 @@ def build_backend(name: object = None, settings: dict | None = None) -> InputBac
             raise BackendUnavailableError(
                 "input_backend='sendinput' : user32.SendInput est indisponible "
                 "sur cette machine (Windows requis)."
+            )
+        return backend
+    if backend_name == BACKEND_INTERCEPTION:
+        backend = InterceptionBackend()
+        if not backend.available:
+            raise BackendUnavailableError(
+                "input_backend='interception' : pilote ou interception.dll introuvable. "
+                "Installer le pilote (install-interception.exe /install), redemarrer, "
+                "et placer interception.dll a cote de l'executable."
             )
         return backend
     if backend_name == BACKEND_HID:

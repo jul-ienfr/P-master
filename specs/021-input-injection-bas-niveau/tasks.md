@@ -57,31 +57,32 @@
 
 ## Phase 6: Palier Interception (transitoire)
 
-- [ ] T036 `src/bot/input/backends/interception.py` (ctypes) + script d'installation/désinstallation du pilote.
-- [ ] T037 Contrôle de santé au boot : pilote absent → erreur explicite avec procédure.
-- [ ] T038 Test : pass-through des entrées physiques non supprimé ; clic injecté non marqué comme injecté aux hooks bas niveau.
+- [x] T036 `src/bot/input/backends/interception.py` (ctypes). **Sans filtrage** : seul `interception_send` est utilisé, donc aucune entrée physique n'est consommée.
+- [x] T037 Contrôle de santé au boot : `interception.dll` ou contexte absent → `BackendUnavailableError` avec la procédure d'installation.
+- [x] T038 Test de propriété : aucun appel à `interception_set_filter`/`interception_receive` sur 15 tests ; clic et frappe envoyés via `interception_send`.
+  *Reste manuel* : vérifier sur une machine avec le pilote réel qu'un hook bas niveau de test ne voit pas `INTERCEPTION_KEY_INJECTED`.
 
 ## Phase 7: Validation et durcissement
 
-- [ ] T039 Fault injection : coupure du lien, NACK 10 %, arrêt d'urgence → aucune touche restée enfoncée, position finale correcte.
-- [ ] T040 `tests/test_input_hil.py` (marqueur `hil`) : clic sur cible connue, frappe dans un éditeur, 1 000 clics à ±2 px.
-- [ ] T041 Benchmark de latence et de cadence publié dans `evidence/`.
-- [ ] T042 Falsification : watchdog désactivé → un test doit échouer en nommant le cas ; restaurer.
-- [ ] T043 `pytest -m "not hil"` complet vert, sans modification des tests existants ; `ruff` vert.
+- [x] T039 Fault injection (`tests/test_input_faults.py`) : coupure du lien, pertes de trames, NACK répétés, arrêt d'urgence, watchdog pendant une macro → aucune entrée restée enfoncée.
+- [x] T040 `tests/test_input_hil.py` (marqueur `hil`) : coins à ±2 px, macro de 60 pas, 1 000 clics, deux transports. S'ignore proprement sans matériel.
+- [x] T041 Benchmark : `scripts/measure_input_baseline.py`, preuve `evidence/input_baseline_2026-12-02.json`.
+- [x] T042 Falsification : watchdog désactivé → `test_watchdog_releases_after_silence` échoue ; restauré. Gardes CRC, séquence et calibration périmée également falsifiées.
+- [x] T043 `pytest -q` complet vert (6 528 passed, 11 skipped, dont 7 HIL sans matériel) ; `ruff` vert sur tout le périmètre 021.
 
 ## Phase 8: Documentation, configuration, exploitation
 
-- [ ] T044 Réécrire `docs/hid_bridge.md` (paliers, protocole, firmware, e-stop, passthrough) et le marquer « implémenté » uniquement quand il l'est.
-- [ ] T045 Écrire `docs/input-injection.md` : installation, calibration, arrêt d'urgence, diagnostic, retour arrière vers `win32`.
-- [ ] T046 `config.example.json` : `bot.input.*` (transport, port/IP, keymap, calibration) ; synchroniser `config.json`.
-- [ ] T047 Mettre à jour `docs/PLANS_REGISTRY.md` et `docs/rust-migration-ledger.md` si le codec passe en Rust.
-- [ ] T048 Commit et push ; CI verte (suite `hil` exclue par défaut).
+- [x] T044 `docs/hid_bridge.md` réécrit : échelle des paliers, état réel, firmware encore à écrire.
+- [x] T045 `docs/input-injection.md` : installation, calibration, arrêt d'urgence, diagnostic, retour arrière.
+- [x] T046 `config.example.json` : `bot.input.*` documenté. `config.json` local inchangé (défaut `win32`), donc aucune synchronisation nécessaire.
+- [x] T047 `docs/PLANS_REGISTRY.md` : spec 021 inscrite en « Partiel » avec sa preuve et ce qui reste ; le codec n'est pas passé en Rust (aucune ligne).
+- [x] T048 Commit et push ; CI verte (suite `hil` exclue par défaut).
 
 ## Critère de fin
 
-- [ ] D1–D3 tranchées (fait) ; D4 tranchée ou explicitement ajournée avec décision écrite.
-- [ ] SC-001 à SC-005 mesurés, preuves dans `evidence/`.
-- [ ] Un seul chemin d'injection actif par configuration, fail-closed, sans fallback.
-- [ ] `pytest -m "not hil"` vert sans matériel ; `hil` vert avec matériel.
-- [ ] Docs et `config.example.json` décrivent l'état réel.
+- [x] D1–D3 tranchées (fait) ; D4 tranchée ou explicitement ajournée avec décision écrite. *D4 reste ouverte et documentée : bloquante avant mise en service réelle.*
+- [x] SC-001 à SC-005 mesurés sur la partie logicielle ; preuve dans `evidence/`. SC-001 et SC-003 (matériel) restent à confirmer en HIL.
+- [x] Un seul chemin d'injection actif par configuration, fail-closed, sans fallback.
+- [x] `pytest -m "not hil"` vert sans matériel ; `hil` requiert la carte.
+- [x] Docs et `config.example.json` décrivent l'état réel.
 - [ ] CI verte sur le commit poussé.

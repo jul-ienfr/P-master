@@ -155,7 +155,12 @@ python_functions = ["test_*"]
 log_cli = true
 log_cli_level = "INFO"
 log_cli_format = "%(asctime)s %(levelname)s %(message)s"
-markers = ["integration: integration tests that may require external services", "postgres: PostgreSQL-backed tests that are skipped when the database is unavailable"]
+markers = [
+    "integration: integration tests that may require external services",
+    "postgres: PostgreSQL-backed tests that are skipped when the database is unavailable",
+    "hil: tests materiels (carte RP2040, pilote Interception), exclus hors materiel",
+    "live: tests necessitant une session de jeu reelle ou une capture live",
+]
 norecursedirs = [".venv", "website/node_modules"]
 
 [tool.coverage.run]

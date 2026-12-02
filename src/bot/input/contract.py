@@ -7,7 +7,8 @@ Paliers, du plus haut au plus bas :
 - ``sendinput`` : ``SendInput`` en lot atomique avec scan codes — palier 2,
   implémenté (sans matériel) ;
 - ``interception`` : pilote filtre noyau (``kbdclass``/``mouclass``) —
-  palier 3, transitoire, **non implémenté** ;
+  palier 3, transitoire, **implémenté** (aucun filtrage, donc aucun risque de
+  bloquer les entrées physiques) ;
 - ``hid`` : périphérique USB réel (RP2040 + TinyUSB) — palier 4, **implémenté**
   (transport + protocole + calibration) ; voir ``docs/hid_bridge.md``.
 
@@ -33,7 +34,12 @@ BACKEND_HID = "hid"
 KNOWN_BACKENDS = (BACKEND_WIN32, BACKEND_SENDINPUT, BACKEND_INTERCEPTION, BACKEND_HID)
 
 #: Paliers dont l'implémentation existe. Les autres sont refusés au boot.
-IMPLEMENTED_BACKENDS = (BACKEND_WIN32, BACKEND_SENDINPUT, BACKEND_HID)
+IMPLEMENTED_BACKENDS = (
+    BACKEND_WIN32,
+    BACKEND_SENDINPUT,
+    BACKEND_INTERCEPTION,
+    BACKEND_HID,
+)
 
 STATUS_OK = "ok"
 STATUS_DEGRADED = "degraded"
