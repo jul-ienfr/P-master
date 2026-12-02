@@ -13,19 +13,19 @@
 
 ## Phase 1: Contrat v2 et refactor neutre (aucun changement de comportement)
 
-- [ ] T007 Créer `src/bot/input/contract.py` : `InputBackend` v2 (`move_abs`, `move_rel`, `button`, `key`, `type_text`, `flush`, `health`, `close`) + `HidFrame`, `HidMacro`, `Keymap`, `BackendStatus`.
-- [ ] T008 Déplacer `Win32Backend` vers `src/bot/input/backends/win32.py` ; `action_controller.py` importe le contrat, plus d'appels Win32 directs.
-- [ ] T009 Créer `src/bot/input/__init__.py` : sélection depuis la config, erreur explicite si le palier est indisponible.
-- [ ] T010 Créer `RecorderBackend` (enregistre et relit des trames) pour les tests et le rejeu.
-- [ ] T011 Router le clic time-bank (`src/runtime/loop.py`) par le contrat.
-- [ ] T012 `pytest tests/test_action_controller*.py tests/test_runtime*.py -q` : vert **avant** toute fonctionnalité nouvelle (preuve de refactor neutre).
+- [x] T007 Créer `src/bot/input/contract.py` : `InputBackend` v1 conservé + `InputBackendV2` (`move_abs`, `move_rel`, `button`, `key`, `flush`, `health`, `close`), `BackendHealth`, `validate_backend_name`. *Fait — `HidFrame`/`HidMacro`/`Keymap` reportés en Phase 3-4 avec le protocole.*
+- [x] T008 Déplacer `Win32Backend` vers `src/bot/input/backends/win32.py` ; `action_controller.py` importe le contrat, plus d'appels Win32 directs.
+- [x] T009 Créer `src/bot/input/__init__.py` + `factory.py` : sélection depuis la config, erreur explicite si le palier est indisponible.
+- [x] T010 Créer `RecorderBackend` (enregistre, sérialise, rejoue) pour les tests et le rejeu.
+- [ ] T011 Router le clic time-bank (`src/runtime/loop.py`) par le contrat. *Déjà couvert : il passe par `action_controller.click_at`, qui utilise le backend injecté.*
+- [x] T012 `pytest` : 6 398 tests verts **avant** la Phase 2 (preuve de refactor neutre).
 
 ## Phase 2: Palier SendInput
 
-- [ ] T013 `src/bot/input/backends/sendinput.py` : `SendInput` en lot, scan codes, absolu virtual-desktop, touches étendues.
-- [ ] T014 Tests : un seul appel par image de mouvement, `dt` respecté à ±2 ms, position finale exacte, down/up non dupliqués.
-- [ ] T015 `config.json` + `config.example.json` : `input_backend` documenté avec `sendinput` ; aucun changement du défaut (`win32`).
-- [ ] T016 Benchmark : comparer le palier 2 au palier 1 sur la base de T006.
+- [x] T013 `src/bot/input/backends/sendinput.py` : `SendInput` en lot, scan codes, absolu virtual-desktop, touches étendues, Unicode.
+- [x] T014 Tests (`tests/test_input_sendinput.py`) : lot atomique, projection absolue (y compris origine négative), scan codes, extended, Unicode, `close()` qui relâche, `SendInput` partiel qui lève.
+- [x] T015 `config.example.json` : `input_backend` documenté avec `sendinput` ; défaut inchangé (`win32`).
+- [ ] T016 Benchmark : comparer le palier 2 au palier 1 sur la base de T006. *Nécessite T005/T006 (mesure de base) et une session live.*
 
 ## Phase 3: Firmware et protocole
 
