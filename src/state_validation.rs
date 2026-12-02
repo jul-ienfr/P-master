@@ -358,55 +358,55 @@ mod tests {
 
     #[test]
     fn low_confidence_blocks() {
-        let codes = evaluate_action_gate(
-            "CALL",
-            None,
-            2,
-            &[],
-            Some(3.0),
-            "PREFLOP",
-            &strings(&["CALL"]),
-            true,
-            0.44,
-            200_000.0,
-            &strings(&["CALL"]),
-        );
+        let codes = evaluate_action_gate(&GateInput {
+            action: "CALL",
+            bet_size: None,
+            hero_cards_count: 2,
+            board: &[],
+            pot: Some(3.0),
+            street: "PREFLOP",
+            legal_actions: &strings(&["CALL"]),
+            in_hand: true,
+            state_confidence: 0.44,
+            max_pot_allowed: 200_000.0,
+            present_coords: &strings(&["CALL"]),
+        });
         assert_eq!(codes, vec!["LOW_STATE_CONFIDENCE"]);
     }
 
     #[test]
     fn bet_without_size_is_flagged() {
-        let codes = evaluate_action_gate(
-            "BET",
-            None,
-            2,
-            &[],
-            Some(3.0),
-            "PREFLOP",
-            &strings(&["BET"]),
-            true,
-            0.9,
-            200_000.0,
-            &strings(&["BET_BOX", "BET_BTN"]),
-        );
+        let codes = evaluate_action_gate(&GateInput {
+            action: "BET",
+            bet_size: None,
+            hero_cards_count: 2,
+            board: &[],
+            pot: Some(3.0),
+            street: "PREFLOP",
+            legal_actions: &strings(&["BET"]),
+            in_hand: true,
+            state_confidence: 0.9,
+            max_pot_allowed: 200_000.0,
+            present_coords: &strings(&["BET_BOX", "BET_BTN"]),
+        });
         assert_eq!(codes, vec!["BET_SIZE_MISSING"]);
     }
 
     #[test]
     fn missing_coordinates_are_flagged_once() {
-        let codes = evaluate_action_gate(
-            "BET",
-            Some(2.0),
-            2,
-            &[],
-            Some(3.0),
-            "PREFLOP",
-            &strings(&["BET"]),
-            true,
-            0.9,
-            200_000.0,
-            &strings(&["BET_BOX"]),
-        );
+        let codes = evaluate_action_gate(&GateInput {
+            action: "BET",
+            bet_size: Some(2.0),
+            hero_cards_count: 2,
+            board: &[],
+            pot: Some(3.0),
+            street: "PREFLOP",
+            legal_actions: &strings(&["BET"]),
+            in_hand: true,
+            state_confidence: 0.9,
+            max_pot_allowed: 200_000.0,
+            present_coords: &strings(&["BET_BOX"]),
+        });
         assert_eq!(codes, vec!["MISSING_COORDINATES"]);
     }
 
