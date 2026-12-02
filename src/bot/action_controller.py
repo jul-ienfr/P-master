@@ -6,7 +6,7 @@ import logging
 import math
 import os
 import re
-from typing import Any, Protocol
+from typing import Any
 
 import win32api
 import win32con
@@ -17,6 +17,10 @@ from src.bot.humanization import (
     ExecutionContext,
     HumanizationProfile,
     compute_think_time,
+)
+from src.bot.input.backends.win32 import Win32Backend
+from src.bot.input.contract import (
+    InputBackend,
 )
 from src.bot.sanity_checker import ActionIntent
 from src.vision.site_adapter import get_active_adapter, resolve_site_from_title
@@ -84,80 +88,14 @@ except Exception as e:
     logger.warning(f"Impossible de définir le DPI Awareness: {e}")
 
 
-class InputBackend(Protocol):
-    """Crochet d'extension d'injection d'entrées.
+"""Contrat d'injection d'entrées — déplacé vers ``src.bot.input.contract``.
 
-    Aujourd'hui : `Win32Backend` (SetCursorPos/mouse_event/keybd_event).
-    Demain : un pont série HID (Arduino Pro Micro / KMBox) — voir docs/hid_bridge.md.
-    Toute nouvelle implémentation n'a QUE ce contrat à respecter.
-    """
-
-    async def move_to(self, x: int, y: int) -> None:  # pragma: no cover - interface
-        raise NotImplementedError
-
-    async def press(self, vk: int) -> None:  # pragma: no cover - interface
-        raise NotImplementedError
-
-    async def release(self, vk: int) -> None:  # pragma: no cover - interface
-        raise NotImplementedError
-
-    async def type_char(self, ch: str) -> bool:  # pragma: no cover - interface
-        raise NotImplementedError
-
-
-class Win32Backend:
-    """Encapsulation des appels Win32 — déplacement pur, aucun changement de timing."""
-
-    async def move_to(self, x: int, y: int) -> None:
-        win32api.SetCursorPos((int(x), int(y)))
-
-    async def press(self, vk: int) -> None:
-        win32api.keybd_event(int(vk), 0, 0, 0)
-
-    async def release(self, vk: int) -> None:
-        win32api.keybd_event(int(vk), 0, win32con.KEYEVENTF_KEYUP, 0)
-
-    async def get_cursor_pos(self) -> tuple[int, int]:
-        return win32api.GetCursorPos()
-
-    async def mouse_down_abs(self, abs_x: int, abs_y: int) -> None:
-        win32api.mouse_event(
-            win32con.MOUSEEVENTF_ABSOLUTE | win32con.MOUSEEVENTF_LEFTDOWN,
-            int(abs_x),
-            int(abs_y),
-            0,
-            0,
-        )
-
-    async def mouse_up_abs(self, abs_x: int, abs_y: int) -> None:
-        win32api.mouse_event(
-            win32con.MOUSEEVENTF_ABSOLUTE | win32con.MOUSEEVENTF_LEFTUP,
-            int(abs_x),
-            int(abs_y),
-            0,
-            0,
-        )
-
-    async def type_char(self, ch: str) -> bool:
-        """Frappe complète d'un caractère, shift-state de VkKeyScanEx géré."""
-        try:
-            scan = int(win32api.VkKeyScanEx(ch, win32api.GetKeyboardLayout()))
-        except Exception:
-            scan = -1
-        if scan == -1:
-            logger.warning("SEND_TEXT | caractere non mappé sur ce layout : %r", ch)
-            return False
-        vk_code = scan & 0xFF
-        needs_shift = bool((scan >> 8) & 0x01)
-        if needs_shift:
-            await self.press(win32con.VK_SHIFT)
-        await self.press(vk_code)
-        # Maintien naturel minimal de la touche.
-        await asyncio.sleep(0.01)
-        await self.release(vk_code)
-        if needs_shift:
-            await self.release(win32con.VK_SHIFT)
-        return True
+L'import est conservé ici pour la compatibilité des call-sites et des tests
+historiques (``from src.bot.action_controller import InputBackend``).
+``Win32Backend`` provient de ``src.bot.input.backends.win32`` et résout ses
+appels Win32 à l'exécution, donc les mocks posés sur ce module continuent de
+s'appliquer.
+"""
 
 
 def _parse_window_title_keywords(raw_value: str) -> list[str]:

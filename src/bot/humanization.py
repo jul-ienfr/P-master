@@ -16,12 +16,26 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 
+from src.bot.input.contract import (
+    BACKEND_HID,
+    BACKEND_WIN32,
+    validate_backend_name,
+)
 from src.runtime.session import parse_bool_flag
 
 logger = logging.getLogger(__name__)
 
-BACKEND_WIN32 = "win32"
-BACKEND_HID = "hid"
+__all__ = [
+    "BACKEND_HID",
+    "BACKEND_WIN32",
+    "ExecutionContext",
+    "HumanizationProfile",
+    "MouseConfig",
+    "SessionRhythmConfig",
+    "ThinkTimeConfig",
+    "TypingConfig",
+    "compute_think_time",
+]
 
 
 def _as_float(
@@ -321,17 +335,7 @@ class HumanizationProfile:
         enabled_flag = parse_bool_flag(raw.get("enabled"))
         enabled = True if enabled_flag is None else enabled_flag
 
-        backend = str(raw.get("input_backend") or BACKEND_WIN32).strip().lower()
-        if backend == BACKEND_HID:
-            raise ValueError(
-                "bot.humanization.input_backend='hid' n'est pas encore implémenté : "
-                "voir docs/hid_bridge.md pour le pont HID matériel (Arduino Pro Micro / KMBox)."
-            )
-        if backend != BACKEND_WIN32:
-            raise ValueError(
-                f"bot.humanization.input_backend inconnu : '{backend}' "
-                f"(attendu : '{BACKEND_WIN32}' ou '{BACKEND_HID}')"
-            )
+        backend = validate_backend_name(raw.get("input_backend") or BACKEND_WIN32)
 
         seed_raw = raw.get("seed")
         seed: int | None = None
