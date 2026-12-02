@@ -8,8 +8,8 @@
 - [x] T002 ~~Trancher D2~~ **Fait 2026-12-02 : RP2040 + TinyUSB**, en variante Pico W pour le réseau.
 - [x] T003 ~~Trancher D3~~ **Fait 2026-12-02 : Interception inclus**, transitoire.
 - [ ] T004 Trancher D4 (conformité) : cadrer comme fidélité d'entrée, ou amender la constitution §VII par une décision écrite et datée. Non bloquant pour les Phases 1–2.
-- [ ] T005 Écrire `scripts/measure_input_baseline.py` : nombre d'appels système par clic, cadence réelle des pas, écart au `dt` prévu, latence down→up.
-- [ ] T006 Figer `evidence/input_baseline_<date>.json` : base chiffrée de comparaison.
+- [x] T005 Écrire `scripts/measure_input_baseline.py` : nombre d'appels système par clic, cadence réelle des pas, écart au `dt` prévu, latence down→up. → `scripts/measure_input_baseline.py` (suivi par git), modes `--dry-run` et `--json`.
+- [x] T006 Figer `evidence/input_baseline_<date>.json` : base chiffrée de comparaison. → `evidence/input_baseline_2026-12-02.json` : win32 60 appels/courbe (1311,6 ms médiane), sendinput 1 appel (0,0 ms), hid simulé 1 appel (0,009 ms) — la mesure hid porte sur l'horloge virtuelle du simulateur et le dit.
 
 ## Phase 1: Contrat v2 et refactor neutre (aucun changement de comportement)
 
@@ -17,7 +17,7 @@
 - [x] T008 Déplacer `Win32Backend` vers `src/bot/input/backends/win32.py` ; `action_controller.py` importe le contrat, plus d'appels Win32 directs.
 - [x] T009 Créer `src/bot/input/__init__.py` + `factory.py` : sélection depuis la config, erreur explicite si le palier est indisponible.
 - [x] T010 Créer `RecorderBackend` (enregistre, sérialise, rejoue) pour les tests et le rejeu.
-- [ ] T011 Router le clic time-bank (`src/runtime/loop.py`) par le contrat. *Déjà couvert : il passe par `action_controller.click_at`, qui utilise le backend injecté.*
+- [x] T011 Router le clic time-bank (`src/runtime/loop.py`) par le contrat. → `loop.py:406` appelle `action_controller.click_at`, qui passe par `click_strategy` → `_foreground_click_at` → `self._backend()` : le backend injecté est bien traversé.
 - [x] T012 `pytest` : 6 398 tests verts **avant** la Phase 2 (preuve de refactor neutre).
 
 ## Phase 2: Palier SendInput

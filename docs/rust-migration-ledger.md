@@ -40,6 +40,7 @@ sur rejeux → suppression de l'ancien chemin.
 
 | Composant | Raison |
 |---|---|
+| Injection d'entrées (souris, clavier) | Couche Windows et pilotes (SendInput, Interception), plus un protocole binaire vers un microcontrôleur (série/UDP) : c'est de l'E/S et du transport, pas un calcul. Reste en Python par construction (spec `021`) ; aucun calcul chaud n'y est dupliqué |
 | Capture DXcam/WGC | API Windows, bindings natifs |
 | Inférence YOLO/ONNX | Écosystème Python, GPU |
 | Entraînement des modèles | Recherche, notebooks |

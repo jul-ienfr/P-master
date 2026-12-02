@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Brouillon — D1–D3 tranchées le 2026-12-02, D4 (conformité) ouverte
+**Status**: Phases 1–8 livrées (02/12/2026) — 45/56 tâches cochées. **Restent ouverts** : D4 (conformité, décision opérateur), le firmware RP2040 (T020–T023, matériel requis) et les vérifications HIL/live (T025, T034). Le palier `win32` reste le défaut de configuration ; les paliers `sendinput`, `interception` et `hid` existent et sont sélectionnables par `humanization.input_backend`.
 
 **Input**: « passer au plus bas niveau possible les mouvements de souris et les frappes de clavier »
 
