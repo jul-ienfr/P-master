@@ -104,6 +104,7 @@ from src.bot.active_learning import HumanInTheLoop
 from src.bot.decision_maker import DecisionMaker
 from src.bot.gate_flow import GateFlowMixin
 from src.bot.humanization import HumanizationProfile
+from src.bot.input.factory import build_backend
 from src.bot.live_execution import (
     LiveExecutionMixin,
 )
@@ -314,9 +315,11 @@ class SuperBotController(
         self.runtime_sanity = SanityChecker()
 
         # --- 5. Exécuteur Stealth ---
+        humanization_profile = HumanizationProfile.from_config(bot_cfg.get("humanization"))
         self.action_controller = ActionController(
             window_title_keywords=bot_cfg.get("window_title_keywords", "VirtualBox"),
-            humanization=HumanizationProfile.from_config(bot_cfg.get("humanization")),
+            humanization=humanization_profile,
+            input_backend=build_backend(humanization_profile.input_backend),
             site_profiles=bot_cfg.get("site_profiles", {}) or {},
             ghost_clicks_enabled=bool(bot_cfg.get("ghost_clicks_enabled", False)),
         )

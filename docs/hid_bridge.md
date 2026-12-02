@@ -1,15 +1,29 @@
-# Pont HID — crochets d'extension de l'injection d'entrées
+# Pont HID — échelle des paliers d'injection d'entrées
 
-> **Statut : crochet prêt, implémentation matérielle reportée.** Le switch
-> `bot.humanization.input_backend = "hid"` lève volontairement une erreur
-> explicite au boot (`ValueError` pointant vers ce document) : jamais de
-> fallback silencieux. L'implémentation future d'un `SerialHidBackend`
-> n'exigera **aucune** modification ailleurs que dans
-> `src/bot/action_controller.py` (nouvelle classe backend) + cette doc.
+> **Statut (2026-12-02)** : paliers 1 (`win32`) et 2 (`sendinput`) implémentés ;
+> paliers 3 (`interception`) et 4 (`hid`) refusés au boot avec un message
+> explicite — jamais de fallback silencieux. Le plan complet (protocole,
+> firmware RP2040, calibration, arrêt d'urgence) est dans
+> [`specs/021-input-injection-bas-niveau/`](../specs/021-input-injection-bas-niveau/plan.md).
+>
+> **Emplacement du code** : `src/bot/input/` (contrat, fabrique, backends).
+> `src/bot/action_controller.py` réexporte le contrat pour les call-sites
+> historiques ; il ne contient plus de d'appel Win32 direct.
+
+## Échelle des paliers
+
+| Palier | Valeur `input_backend` | Mécanisme | État |
+|---|---|---|---|
+| 0 | — (`ghost_clicks_enabled`) | `SendMessage` WM_* | isolé, désactivé par défaut |
+| 1 | `win32` | `SetCursorPos` / `mouse_event` / `keybd_event` | **implémenté**, défaut |
+| 2 | `sendinput` | `SendInput` en lot + scan codes + Unicode | **implémenté** |
+| 3 | `interception` | pilote filtre noyau | refusé au boot |
+| 4 | `hid` | périphérique USB réel (RP2040) | refusé au boot |
 
 ## Contrat à respecter : `InputBackend`
 
-Défini dans `src/bot/action_controller.py` :
+Défini dans `src/bot/input/contract.py` (réexporté par
+`src/bot/action_controller.py`) :
 
 ```python
 class InputBackend(Protocol):
@@ -23,31 +37,45 @@ class InputBackend(Protocol):
 `keybd_event`. Les primitives absolues (`mouse_down_abs`, `mouse_up_abs`,
 `get_cursor_pos`) sont des extensions concrètes utilisées par le clic.
 
+`SendInputBackend` (palier 2) ajoute `move_batch(points)` : toute la courbe en
+un seul appel `SendInput`, `type_char` par point de code Unicode (indépendant
+du layout), et `close()` qui relâche les touches et boutons encore actifs.
+
 Pour brancher le HID plus tard :
 
-1. écrire `SerialHidBackend(InputBackend)` dans `action_controller.py`
-   (liaison série via `pyserial`, mêmes méthodes async) ;
-2. étendre la sélection dans `HumanizationProfile.from_config`
-   (`input_backend == "hid"` → instancier le backend au lieu de lever) ;
+1. écrire `HidBackend(InputBackendV2)` dans
+   `src/bot/input/backends/hid.py` (transport série / HID brut / réseau) ;
+2. l'ajouter à `IMPLEMENTED_BACKENDS` (`src/bot/input/contract.py`) et à
+   `build_backend` (`src/bot/input/factory.py`) ;
 3. rien d'autre : `ActionController`, gate_flow et la boucle runtime ne
-   connaissent que le protocole.
+   connaissent que le contrat.
 
-## Solutions matérielles candidates
+## Matériel retenu : RP2040 + TinyUSB (D2, 2026-12-02)
 
-### 1. Arduino Pro Micro / Leonardo (~5 €) — recommandation
+- Cible retenue contre Pro Micro (mémoire et débit limités), KMBox Net (aucun
+  contrôle du firmware) et PiKVM (latence vidéo incompatible avec la boucle
+  vision).
+- HID composite : souris absolue + clavier 6KRO + collection *vendor-defined*.
+- **Pico W** pour le transport réseau : les trois topologies (même hôte,
+  hôte→VM, machine distante) doivent rester possibles sans reflash (D1).
+- Le firmware rejoue une **macro horodatée** à 1 kHz ; l'hôte n'envoie pas
+  chaque pas en temps réel.
+
+## Autres solutions matérielles (comparaison)
+
+### Arduino Pro Micro / Leonardo (~5 €)
 
 - Émulation USB HID native (ATmega32U4) : la VM voit un vrai clavier/souris.
 - Liaison série COM depuis l'hôte (baud 115200 suffisant).
-- Sketch côté carte : parser les trames et injecter via la lib `Keyboard.h` /
-  `Mouse.h`.
-- Limite : débit et pas de retour d'état riche ; suffisant pour move/click/type.
+- Limite : débit et mémoire réduits ; suffisant pour move/click/type, pas pour
+  une collection vendor riche ni le réseau.
 
-### 2. KMBox / KMBox Net
+### KMBox / KMBox Net
 
 - Boîtier dédié plug-and-play, liaison réseau (KMBox Net) ou USB.
-- Plus cher (~30–60 €), latence réseau faible, API texte déjà documentée par
-  le fournisseur.
-- Intérêt : pas de sketch à maintenir ; protocole propriétaire simple.
+- Plus cher (~30–60 €), latence réseau faible, protocole fournisseur.
+- Intérêt : pas de firmware à maintenir ; limite : aucune maîtrise du
+  comportement interne.
 
 ## Protocole série cible (esquisse pour le sketch Arduino)
 

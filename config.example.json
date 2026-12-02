@@ -30,6 +30,7 @@
     "window_title_keywords": "NLHE|Hold'em No Limit|Connecté en tant que|PokerStars",
     "humanization": {
       "enabled": true,
+      "_comment_input_backend": "Palier d'injection : 'win32' (défaut, historique), 'sendinput' (lot atomique + scan codes), 'interception' et 'hid' pas encore implémentés — refusés au boot, jamais de repli. Voir docs/hid_bridge.md.",
       "input_backend": "win32",
       "seed": null,
       "mouse": {

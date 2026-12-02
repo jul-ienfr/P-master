@@ -51,7 +51,7 @@ def test_backend_names_are_case_and_space_insensitive():
     assert validate_backend_name(" WIN32 ") == BACKEND_WIN32
 
 
-@pytest.mark.parametrize("name", [BACKEND_SENDINPUT, BACKEND_INTERCEPTION, BACKEND_HID])
+@pytest.mark.parametrize("name", [BACKEND_INTERCEPTION, BACKEND_HID])
 def test_unimplemented_backends_are_refused_without_fallback(name):
     with pytest.raises(ValueError) as excinfo:
         validate_backend_name(name)
@@ -69,8 +69,8 @@ def test_unknown_backend_lists_known_paliers():
         assert known in message
 
 
-def test_only_win32_is_implemented_for_now():
-    assert IMPLEMENTED_BACKENDS == (BACKEND_WIN32,)
+def test_implemented_paliers_are_win32_and_sendinput():
+    assert IMPLEMENTED_BACKENDS == (BACKEND_WIN32, BACKEND_SENDINPUT)
 
 
 # --- Contrats -----------------------------------------------------------------

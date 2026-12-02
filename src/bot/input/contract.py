@@ -5,7 +5,7 @@ Paliers, du plus haut au plus bas :
 - ``win32`` : ``SetCursorPos`` / ``mouse_event`` / ``keybd_event`` — palier 1,
   comportement historique, inchangé ;
 - ``sendinput`` : ``SendInput`` en lot atomique avec scan codes — palier 2,
-  **non implémenté** ;
+  implémenté (sans matériel) ;
 - ``interception`` : pilote filtre noyau (``kbdclass``/``mouclass``) —
   palier 3, transitoire, **non implémenté** ;
 - ``hid`` : périphérique USB réel (RP2040 + TinyUSB) — palier 4, **non
@@ -33,7 +33,7 @@ BACKEND_HID = "hid"
 KNOWN_BACKENDS = (BACKEND_WIN32, BACKEND_SENDINPUT, BACKEND_INTERCEPTION, BACKEND_HID)
 
 #: Paliers dont l'implémentation existe. Les autres sont refusés au boot.
-IMPLEMENTED_BACKENDS = (BACKEND_WIN32,)
+IMPLEMENTED_BACKENDS = (BACKEND_WIN32, BACKEND_SENDINPUT)
 
 STATUS_OK = "ok"
 STATUS_DEGRADED = "degraded"
