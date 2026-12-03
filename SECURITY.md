@@ -29,7 +29,8 @@ immédiatement, puis purger l'historique git si nécessaire.
 
 - `eval()` interdit sur les payloads distants (`ast.literal_eval` uniquement)
 - Tous les appels HTTP sortants ont un `timeout` + retry borné (`tenacity`)
-- CI : gate `ruff --select E9,F63,F7,F82`, coverage minimale, `pip-audit`
+- CI : lint complet `ruff check src tests scripts poker/tools`, seuils de
+  couverture (52 % global, 80 % sur `src/` seul), `pip-audit`
   **bloquant** (le `continue-on-error` a été retiré le 26/08/2026 ; l'étape
   passe depuis le 20/11/2026 — 143 avis de sécurité ramenés à zéro par montée
   ciblée des dépendances, voir F-17), secrets exclus du tracking (`.gitignore`)

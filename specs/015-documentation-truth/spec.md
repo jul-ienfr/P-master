@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-01
 
-**Status**: Livrée (01/12/2026) — `tasks.md` 27/27 tâches et 6/6 critères de fin cochés, preuves dans `docs/ETAT_DES_LIEUX_2026-12-01.md` ; aucun fichier de `src/` modifié, `pytest`/`ruff` verts.
+**Status**: Livrée (01/12/2026) — `tasks.md` 27/27 tâches et 6/6 critères de fin cochés, preuves dans `docs/ETAT_DES_LIEUX.md` ; aucun fichier de `src/` modifié, `pytest`/`ruff` verts.
 
 **Input**: « Donne un état des lieux exact à l'instant T du projet, puis mets à jour tout pour que tout soit cohérent » — audit du 2026-12-01 sur l'arbre `f1197c3`.
 

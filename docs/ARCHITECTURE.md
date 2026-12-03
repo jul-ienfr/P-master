@@ -1,6 +1,6 @@
 # Architecture
 
-Ce document décrit **ce qui existe**, pas ce qu'on aimerait faire. Chaque affirmation est vérifiable par une commande citée. L'état daté du projet est dans [`ETAT_DES_LIEUX_2026-12-01.md`](ETAT_DES_LIEUX_2026-12-01.md) ; la répartition Rust/Python ligne à ligne dans [`rust-migration-ledger.md`](rust-migration-ledger.md).
+Ce document décrit **ce qui existe**, pas ce qu'on aimerait faire. Chaque affirmation est vérifiable par une commande citée. L'état daté du projet est dans [`ETAT_DES_LIEUX.md`](ETAT_DES_LIEUX.md) ; la répartition Rust/Python ligne à ligne dans [`rust-migration-ledger.md`](rust-migration-ledger.md).
 
 ## 1. La règle qui ordonne tout
 

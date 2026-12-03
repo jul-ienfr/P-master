@@ -38,7 +38,7 @@
 ## Phase 5: Plans hors dépôt et état des lieux
 
 - [x] T021 [US4] Créer `docs/PLANS_REGISTRY.md` : statut vérifié des six plans `.kilo/plans/*.md` et cible SpecKit.
-- [x] T022 [US3] Créer `docs/ETAT_DES_LIEUX_2026-12-01.md` : statut par spec, chiffres + commandes, écarts, restes ouverts, non vérifié.
+- [x] T022 [US3] Créer `docs/ETAT_DES_LIEUX.md` : statut par spec, chiffres + commandes, écarts, restes ouverts, non vérifié.
 - [x] T023 [US3] Lier l'état des lieux depuis `README.md` et depuis le tableau du programme (audit §9).
 
 ## Phase 6: Validation

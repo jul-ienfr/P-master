@@ -39,7 +39,7 @@ specs/015-documentation-truth/
 ├── tasks.md         # tâches ordonnées
 └── audit.md         # tableau des écarts : affirmation → réalité vérifiée → correctif
 
-docs/ETAT_DES_LIEUX_2026-12-01.md   # état daté, chiffres + commandes
+docs/ETAT_DES_LIEUX.md   # état daté, chiffres + commandes
 ```
 
 ## Phase 0 — Mesure (avant toute écriture)
@@ -111,7 +111,7 @@ Le registre (`docs/PLANS_REGISTRY.md`) enregistre ce constat. La migration des p
 
 ## Phase 5 — État des lieux (FR-006)
 
-`docs/ETAT_DES_LIEUX_2026-12-01.md` : statut par spec, chiffres mesurés avec commandes, écarts doc/code, restes ouverts, et ce qui n'a pas été vérifié.
+`docs/ETAT_DES_LIEUX.md` : statut par spec, chiffres mesurés avec commandes, écarts doc/code, restes ouverts, et ce qui n'a pas été vérifié.
 
 ## Validation
 

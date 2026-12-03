@@ -2,7 +2,7 @@
 
 Ces plans ont été écrits hors dépôt, dans `.kilo/plans/` (ignoré par git). La constitution §IX exige qu'ils vivent dans le dépôt : ces copies sont versionnées, statut daté en tête, contenu d'origine préservé.
 
-Un plan est un **document daté**, pas une documentation vivante : ses chemins et numéros de ligne sont ceux du moment où il a été écrit. Pour l'état courant, voir [`docs/ETAT_DES_LIEUX_2026-12-01.md`](../ETAT_DES_LIEUX_2026-12-01.md).
+Un plan est un **document daté**, pas une documentation vivante : ses chemins et numéros de ligne sont ceux du moment où il a été écrit. Pour l'état courant, voir [`docs/ETAT_DES_LIEUX.md`](../ETAT_DES_LIEUX.md).
 
 | Plan | Statut (vérifié 2026-12-01) | Sujet | Renvoi |
 |---|---|---|---|

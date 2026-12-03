@@ -1,16 +1,16 @@
-# État des lieux — 2026-12-01
+# État des lieux
 
-> Mesuré le 2026-12-01 sur l'arbre local `f1197c3` (`main...origin/main [ahead 1]`). Les chiffres ci-dessous sont ceux des commandes exécutées ce jour-là, pas des valeurs héritées.
+> **Document vivant.** Chaque chiffre ci-dessous est celui d'une commande exécutée le jour de la dernière mise à jour ; les commandes sont citées pour qu'il soit reproductible. Dernière mesure : 2026-12-03.
 
 ## Commandes de référence
 
 | Mesure | Résultat | Commande |
 |---|---:|---|
-| Tests Python hors intégration | **1 447 passés, 4 ignorés, 2 désélectionnés** (94,5 s) | `.\.venv\Scripts\python.exe -m pytest -q -m "not integration"` |
+| Tests Python hors intégration | **6 551 passés, 10 ignorés, 2 désélectionnés** (342,7 s) | `.\.venv\Scripts\python.exe -m pytest -q -m "not integration"` |
 | Test intégration WGC réel | **1 échec local** : `test_wgc_real_smoke_local` — aucune fenêtre VS Code capturable dans la session courante | `pytest tests/test_wgc_real_capture_orchestrator.py -k wgc_real_smoke_local` |
-| Tests Rust (`lib`) | **82 passés, 4 ignorés** | `cargo test --lib` |
-| Couverture globale (`src` + `poker`) | **58 %** (28 660 stmts, 12 153 miss) | `pytest -q -m "not integration" --cov=src --cov=poker --cov-report=term` |
-| Couverture `src/` seul | **84 %** (18 740 stmts, 3 020 miss) | `coverage report --include="src/*"` |
+| Tests Rust (`lib`) | **108 passés, 4 ignorés** | `cargo test --lib` |
+| Couverture globale (`src` + `poker`) | **59 %** (30 475 stmts, 12 480 miss) | `pytest -q -m "not integration" --cov=src --cov=poker --cov-report=term` |
+| Couverture `src/` seul | **84 %** (20 555 stmts, 3 347 miss) | `coverage report --include="src/*"` |
 | Ruff | **vert** | `.\.venv\Scripts\python.exe -m ruff check src tests scripts poker/tools` |
 | Gate exploitabilité | **OK** — 3 spots, écarts nuls vs baseline | `.\.venv\Scripts\python.exe scripts/check_exploitability_gate.py` |
 | Gate performance | **OK** — 0 fallback, 0 timeout ; backends `native_solver, preflop_precomputed, multiway_mccfr` | `.\.venv\Scripts\python.exe scripts/check_perf_gate.py` |
@@ -77,4 +77,4 @@ Backlog sans spec écrite : `006` (profilage adaptatif), `007` (LLM coach), `009
 
 ## Verdict
 
-Le noyau solveur, les gates, la suite de tests et le lint sont verts à la date du document. La documentation était en retard sur le code sur les statuts de spec et sur un point factuel important : le moteur de bankroll/session existe mais n'est pas branché. **Mise à jour du 01/12/2026 (soir)** : le branchement runtime est livré (specs `016` et `017`) — limites de bankroll actives dans la boucle, chaîne OCR sans chemin non validé. Suite complète : 1 447 passés, 4 ignorés.
+Le noyau solveur, les gates, la suite de tests et le lint sont verts à la date du document. La documentation était en retard sur le code sur les statuts de spec et sur un point factuel important : le moteur de bankroll/session existe mais n'est pas branché. **Mise à jour du 01/12/2026 (soir)** : le branchement runtime est livré (specs `016` et `017`) — limites de bankroll actives dans la boucle, chaîne OCR sans chemin non validé. Suite complète : **6 551 passés, 10 ignorés** (mesure du 2026-12-03).

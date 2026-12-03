@@ -49,6 +49,8 @@ __pycache__/
 /models/yolo26n.pt
 /models/pokerstars_6max_yolo.onnx
 /models/backup_before_zones_dry_run_*/
+# Cache de labels produit par Ultralytics : régénérable à chaque entraînement.
+*.cache
 
 # Phase 0 — secrets & runtime artefacts (ne jamais committer)
 config.local.json

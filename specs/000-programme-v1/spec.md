@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-17
 
-**Status**: Cadre (document de programme) — statut corrigé le 2026-12-01 (spec `015`) : ce document n'est pas une implémentation, il ordonne les specs `001`–`015`. État réel : `docs/ETAT_DES_LIEUX_2026-12-01.md`.
+**Status**: Cadre (document de programme) — statut corrigé le 2026-12-01 (spec `015`) : ce document n'est pas une implémentation, il ordonne les specs `001`–`015`. État réel : `docs/ETAT_DES_LIEUX.md`.
 
 **Input**: User description: "Reprendre tous les plans du projet avec SpecKit, auditer l'état actuel, puis construire un système aligné aux études scientifiques, rapide, fiable, maintenable, modulaire, couvrant vision, stratégie, bankroll et gestion du jeu, fonctionnant sur PokerStars et Winamax, avec un maximum de composants en Rust."
 

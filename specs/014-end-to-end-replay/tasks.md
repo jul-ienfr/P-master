@@ -24,7 +24,7 @@
 
 - [x] T012 [US1] Falsification rejouée : corpus altéré (board tronqué) → échec nommant la couture ; restauration → vert (SC-002). → `test_end_to_end_replay_falsification_board_truncation`.
 - [x] T013 [US1] Exécuter la suite complète et `ruff check` (verts) ; mesurer et documenter la durée du rejeu (SC-005). → **10 passés en 32,3 s** (2026-12-01), `ruff` vert.
-- [x] T014 [US2] Mettre à jour `research/README.md` (script générateur), l'audit (§3.4, §6.3, Sprint 4, fiche F-21) et `specs/014-end-to-end-replay/tasks.md`. → exécuté le 2026-12-01 dans le cadre de la spec `015` : `research/README.md` cite le générateur, l'audit §3.4/§6.3/Sprint 4 sont mis à jour, `docs/ETAT_DES_LIEUX_2026-12-01.md` porte la preuve.
+- [x] T014 [US2] Mettre à jour `research/README.md` (script générateur), l'audit (§3.4, §6.3, Sprint 4, fiche F-21) et `specs/014-end-to-end-replay/tasks.md`. → exécuté le 2026-12-01 dans le cadre de la spec `015` : `research/README.md` cite le générateur, l'audit §3.4/§6.3/Sprint 4 sont mis à jour, `docs/ETAT_DES_LIEUX.md` porte la preuve.
 
 ## Dépendances
 

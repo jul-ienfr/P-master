@@ -93,13 +93,15 @@ La CI (`.github/workflows/`) fait respecter quatre portes au-delà des tests :
 | Document | Contenu |
 |---|---|
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Frontières, flux de décision, contrats |
-| [`docs/ETAT_DES_LIEUX_2026-12-01.md`](docs/ETAT_DES_LIEUX_2026-12-01.md) | Où en est le projet, chiffres et commandes |
+| [`docs/ETAT_DES_LIEUX.md`](docs/ETAT_DES_LIEUX.md) | Où en est le projet, chiffres et commandes |
 | [`docs/rust-migration-ledger.md`](docs/rust-migration-ledger.md) | Ce qui est en Rust, ce qui reste en Python et pourquoi |
 | [`docs/AUDIT_COMPLET_2026-11-17.md`](docs/AUDIT_COMPLET_2026-11-17.md) | Audit par domaine, constats F-01 à F-21 |
 | [`docs/etudes.md`](docs/etudes.md) | Fiches C01–C27 : la base scientifique citée par le code |
 | [`docs/esperance.md`](docs/esperance.md), [`docs/probabilites.md`](docs/probabilites.md) | EV, risque de ruine, tables vérifiées par tests |
 | [`specs/`](specs/) | Specs SpecKit, avec statut et preuves |
 | [`docs/plans/`](docs/plans/README.md) | Plans d'architecture versionnés |
+| [`docs/PORTABLE.md`](docs/PORTABLE.md) | Bundle Windows autonome : ce qu'il embarque, ses limites |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Installation, commandes, marqueurs de test, style |
 | [`CHANGES.md`](CHANGES.md) | Ruptures d'API du crate solveur |
 
 ## Licence et composants tiers
