@@ -38,6 +38,7 @@ Dernier commit poussé : `b33e9b6` — workflows Python CI, Rust, Refonte V2 ver
 | `015-documentation-truth` | Livrée (01/12/2026) | statuts de spec, audit, README, `PLANS_REGISTRY` | — |
 | `016-bankroll-runtime-integration` | Livrée (01/12/2026) | `SessionManager` branché ; 74 tests des modules touchés | test dédié du déclencheur (T014) |
 | `017-ocr-hybrid-functional` | Livrée (01/12/2026) | fallback pot via `NumericReader`, reset pot par main, quarantaine stack consommée | tests dédiés (T009, T010) |
+| `018-plans-in-repo` | Livrée (01/12/2026) | 6 plans versionnés dans `docs/plans/`, index et registre concordants | migration des copies depuis `.kilo/` reste manuelle |
 | `019-strategy-core-to-rust` | Livrée (02/12/2026) | `src/range_update.rs`, `src/action_policy.rs`, 3 536 cas de parité (1 868 + 108 + 1 560), falsification rejouée | état canonique (spec `020` à écrire), vision, clé de cache |
 | `020-state-validators-to-rust` | Livrée (02/12/2026) | `src/state_validation.rs`, 1 193 cas de parité, falsification rejouée | réconciliation de pot et quarantaine de stack (état mutable) |
 | `021-input-injection-bas-niveau` | Phases 1–8 livrées (02/12/2026) | 51/54 tâches, `src/bot/input/`, firmware `firmware/pico_hid/` (non compilé), `evidence/input_comparison_2026-12-02.json` | D4 (conformité), compilation/flash firmware, HIL, multi-écran réel |

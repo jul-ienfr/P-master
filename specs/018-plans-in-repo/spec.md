@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-01
 
-**Status**: En cours
+**Status**: Livrée (2026-12-01) — `tasks.md` 12/12 cochées, 6/6 critères de fin. Six plans versionnés dans `docs/plans/` avec statut daté, index et registre concordants. Corrigé le 2026-12-03 : le statut était resté « En cours » alors que la livraison était faite.
 
 **Input**: Constitution §IX — « Les plans, specs, tâches et décisions d'architecture vivent dans le dépôt et sont versionnés avec le code. » Constat de la spec `015` : six plans vivent dans `.kilo/plans/`, ignoré par git (`.gitignore:48`).
 
