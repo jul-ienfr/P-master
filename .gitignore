@@ -1,6 +1,7 @@
 /target
 /gto_server/target
 /python_bindings/target
+/cockpit/target
 /website/src-tauri/target
 /website/node_modules
 /node_modules

@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-12-04T10:15:32Z",
+  "session_id": "runtime-20261204-101500",
+  "is_running": true,
+  "app_name": "PokerMaster",
+  "service": "PokerMaster",
+  "version": "v2",
+  "runtime_api_port": 8005,
+  "tracker": {
+    "street": "FLOP",
+    "board": ["2c", "7d", "Ts"],
+    "hero_cards": ["Ah", "Kd"],
+    "pot": 12.5,
+    "in_hand": true,
+    "legal_actions": ["CHECK", "BET", "FOLD"],
+    "state_confidence": 0.91,
+    "action_history": [{"player": "Villain", "action": "BET", "amount": 4.0}]
+  },
+  "gate": {
+    "allowed": true,
+    "status": "allowed",
+    "reasons": [],
+    "confidence": 0.91
+  },
+  "decision": {
+    "action": "RAISE",
+    "source": "GTO_RUST",
+    "confidence": 0.88,
+    "cache_hit": false,
+    "fallback_used": false,
+    "fallback_reason": null,
+    "warnings": [],
+    "incidents": [],
+    "elapsed_ms": 642.0,
+    "backend": "native_solver",
+    "spot_id": "live:FLOP:abc123",
+    "street": "FLOP",
+    "hero_position": "ip",
+    "effective_stack": 87.0,
+    "villain_name": "Villain"
+  },
+  "operator": {
+    "status": "ready",
+    "paused": false,
+    "assisted_mode_enabled": false,
+    "observation_mode_enabled": false,
+    "shadow_mode_enabled": false,
+    "manual_override_enabled": false,
+    "profile_name": "live-runtime",
+    "surface": "bot_cockpit",
+    "capture_source": "ocr",
+    "updated_at": "2026-12-04T10:15:31Z"
+  },
+  "go_live_gate": {"passed": true, "checks": []},
+  "slo": {
+    "evaluated_at": "2026-12-04T10:15:32Z",
+    "objectives": [
+      {
+        "name": "decision_latency_p95",
+        "metric": "decision_latency_p95_ms",
+        "operator": "<=",
+        "target": 1500.0,
+        "value": 642.0,
+        "samples": 120,
+        "status": "ok",
+        "reason": "",
+        "severity": "warning"
+      },
+      {
+        "name": "fallback_rate",
+        "metric": "fallback_rate",
+        "operator": "<=",
+        "target": 0.05,
+        "value": 0.01,
+        "samples": 120,
+        "status": "ok",
+        "reason": "",
+        "severity": "warning"
+      },
+      {
+        "name": "vision_confidence_p50",
+        "metric": "vision_confidence_p50",
+        "operator": ">=",
+        "target": 0.8,
+        "value": 0.86,
+        "samples": 118,
+        "status": "ok",
+        "reason": "",
+        "severity": "warning"
+      }
+    ],
+    "alerts": []
+  },
+  "health": {"ok": true},
+  "active_solver_backend": "native_solver",
+  "degraded_reasons": [],
+  "last_success_at": "2026-12-04T10:15:31Z",
+  "loop_stage": "decision_gate_flow",
+  "tables": [{"table_id": "Table_1", "active": true}],
+  "readiness": {},
+  "canonical_spot": {"spot_id": "live:FLOP:abc123"},
+  "history": {"events": [], "decisions": [], "incidents": [], "metrics": []}
+}

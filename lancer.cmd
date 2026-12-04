@@ -4,11 +4,18 @@ setlocal
 cd /d "%~dp0"
 title PokerMaster Runtime
 
-set "PYTHON_EXE=C:\Users\julie\AppData\Local\Programs\Python\Python312\python.exe"
+REM Le projet exige Python 3.11 et ses dependances sont dans .venv (uv sync).
+REM Ne pas utiliser un Python systeme : il n'a ni l'extension native ni les
+REM paquets du projet.
+set "PYTHON_EXE=%~dp0.venv\Scripts\python.exe"
 set "POWERSHELL_EXE=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
 
 if not exist "%PYTHON_EXE%" (
-    echo Python introuvable: "%PYTHON_EXE%"
+    echo Environnement introuvable: "%PYTHON_EXE%"
+    echo.
+    echo Creer l'environnement avec :
+    echo     pip install uv
+    echo     uv sync --extra dev
     echo.
     pause
     exit /b 1

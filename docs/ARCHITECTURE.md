@@ -29,6 +29,11 @@ Cette frontière n'est pas théorique : chaque calcul de cette nature a un **tes
 └──────────────────────────────┘      └───────────────────────┘
 ```
 
+Deux clients lisent le runtime, en plus des scripts : le site React
+(`website/`, analyse hors session) et le cockpit natif (`cockpit/`, Rust +
+egui, supervision en direct). Le cockpit est **en lecture seule** : il lit
+`/runtime-snapshot` sur la boucle locale et n'envoie aucune commande.
+
 Trois façons d'appeler le calcul, dans l'ordre de préférence :
 
 1. **Binding natif** (PyO3, `python_bindings/`) — pas de processus, pas de HTTP. `SolverProvider` l'utilise par défaut quand l'extension est présente (`src/solver/provider.py`).
@@ -47,6 +52,8 @@ Les étages sont ceux que la boucle publie réellement (`src/runtime/loop.py`, `
 | `build_snapshot` | `src/bot/live_execution.py` | État → contexte de décision | Python |
 | `decision_gate_flow` | `src/bot/gate_flow.py` | Porter, décider, exécuter | Python → **Rust** |
 | `publish_state` | `src/bot/operator_snapshot.py` | Publier l'état opérateur | Python |
+
+Le cockpit natif consomme ce dernier bloc via `/runtime-snapshot` ; aucune logique de décision n'y est dupliquée — il affiche les codes de motif produits par `src/state_validation.rs`.
 
 **Ce que fait le Rust dans la décision** : le solveur résout l'arbre ; `action_policy.rs` choisit entre GTO et exploitation ; `state_validation.rs` décide si l'action peut partir ; `range_update.rs` resserre la range villain avant le solve. Tout le reste de cet étage est de l'assemblage.
 

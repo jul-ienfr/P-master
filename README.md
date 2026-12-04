@@ -9,6 +9,7 @@ Ce dépôt contient trois pièces et un ensemble d'outils de recherche :
 | `src/` | Le runtime : capture → état → décision → action, et le cœur de calcul en Rust | **Canonique** |
 | `gto_server/` | Le solveur exposé en HTTP sur `127.0.0.1:8765` | Optionnel |
 | `website/` | Frontend Vite/React | Optionnel |
+| `cockpit/` | **Cockpit opérateur natif en Rust** (egui) : supervision en direct, lecture seule | Optionnel |
 | `poker/` | Bot V1 historique (GUI Qt, OCR) | **Archivé**, compatibilité seulement |
 
 L'OCR de `poker/` est remplacé dans `src/` par un pipeline hybride YOLO + RapidOCR. `poker/` est exclu du lint et des seuils de couverture (ADR-001).
@@ -45,6 +46,15 @@ Invoke-WebRequest http://127.0.0.1:8765/health   # attendu : gto_server OK
 
 Raccourcis Windows : `.\lancer.cmd`, `.\start_direct.ps1`, `.\start_vbox.ps1 -VmName w10`. Bundle autonome : `.\build_portable.ps1`.
 
+Cockpit natif (surveillance en direct, sans webview) :
+
+```powershell
+.\lancer_cockpit.cmd
+# ou : cargo run --release --manifest-path .\cockpit\Cargo.toml
+```
+
+Il lit `/runtime-snapshot` sur `127.0.0.1:8005` et refuse toute adresse non locale. Voir [`cockpit/README.md`](cockpit/README.md).
+
 ## Tests et portes de qualité
 
 ```bash
@@ -53,6 +63,10 @@ ruff check src tests scripts poker/tools
 cargo test --release --features zstd
 cargo clippy --release -- -D warnings
 cargo fmt --all --check
+
+# Cockpit natif (crate séparée)
+cargo test  --manifest-path cockpit/Cargo.toml
+cargo clippy --manifest-path cockpit/Cargo.toml --all-targets -- -D warnings
 ```
 
 Les marqueurs `integration`, `postgres`, `hil` et `live` excluent ce qui exige un service, une base, une carte RP2040 ou une session de jeu réelle.
@@ -93,6 +107,7 @@ La CI (`.github/workflows/`) fait respecter quatre portes au-delà des tests :
 | Document | Contenu |
 |---|---|
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Frontières, flux de décision, contrats |
+| [`cockpit/README.md`](cockpit/README.md) | Cockpit natif : ce qu'il affiche, comment le lancer, ses limites |
 | [`docs/ETAT_DES_LIEUX.md`](docs/ETAT_DES_LIEUX.md) | Où en est le projet, chiffres et commandes |
 | [`docs/rust-migration-ledger.md`](docs/rust-migration-ledger.md) | Ce qui est en Rust, ce qui reste en Python et pourquoi |
 | [`docs/AUDIT_COMPLET_2026-11-17.md`](docs/AUDIT_COMPLET_2026-11-17.md) | Audit par domaine, constats F-01 à F-21 |
